@@ -21,10 +21,35 @@ async function main() {
     await page.getByRole('textbox', { name: '输入你的校园问题' }).waitFor();
     assert(await page.getByRole('button', { name: '发送问题', exact: true }).isDisabled());
     await page.screenshot({ path: path.join(output, 'home-desktop.png'), fullPage: true });
+    // 自绘下拉：展开、键盘关闭、桌面端侧栏收起与展开
+    await page.getByRole('button', { name: '问答资料范围' }).click();
+    await page.getByRole('listbox', { name: '问答资料范围' }).waitFor();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(output, 'picker-composer.png') });
+    await page.keyboard.press('Escape');
+    await page.getByRole('listbox', { name: '问答资料范围' }).waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: '收起导航' }).click();
+    await page.waitForFunction(() => document.querySelector('.sidebar')?.classList.contains('is-collapsed'));
+    await page.waitForTimeout(350);
+    assert.equal(await page.locator('.sidebar').evaluate(el => Math.round(el.getBoundingClientRect().width)), 0);
+    await page.screenshot({ path: path.join(output, 'home-collapsed.png'), fullPage: true });
+    await page.getByRole('button', { name: '展开导航' }).click();
+    await page.waitForFunction(() => !document.querySelector('.sidebar')?.classList.contains('is-collapsed'));
+    results.picker_and_sidebar_collapse = true;
     await page.getByRole('button', { name: '浏览资料目录' }).click();
     const previews = await page.locator('.source-book img').evaluateAll(images => images.map(image => image.complete && image.naturalWidth > 0));
     assert.equal(previews.length, 3); assert(previews.every(Boolean));
     await page.screenshot({ path: path.join(output, 'library-desktop.png'), fullPage: true });
+    // 自绘下拉：目录页按来源筛选，再还原
+    await page.getByRole('button', { name: '筛选资料来源' }).click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(output, 'picker-filter.png') });
+    await page.getByRole('option', { name: /新学期班车运行表/ }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.document-row').length === 1);
+    await page.getByRole('button', { name: '筛选资料来源' }).click();
+    await page.getByRole('option', { name: /全部来源/ }).click();
+    assert(await page.locator('.document-row').count() > 1);
+    results.source_picker_filters = true;
     await page.getByRole('textbox', { name: '搜索制度或关键词' }).fill('班车');
     await page.getByRole('button', { name: /新学期班车运行表.*千字符/ }).click();
     await page.getByRole('dialog', { name: '资料原文' }).locator('table').waitFor();
@@ -53,7 +78,9 @@ async function main() {
     results.greeting_and_delete = true;
 
     if (process.argv.includes('--live')) {
-      await page.getByRole('combobox', { name: '问答资料范围' }).selectOption('student_2026');
+      await page.getByRole('button', { name: '问答资料范围' }).click();
+      await page.getByRole('option', { name: /2026学生版手册/ }).click();
+      assert((await page.locator('.picker-value').first().innerText()).includes('2026学生版手册'));
       await page.getByRole('textbox', { name: '输入你的校园问题' }).fill('2026学生手册中，蓝桥杯全国赛和江苏省赛分别属于什么级别？请简要回答。');
       await page.getByRole('button', { name: '发送问题', exact: true }).click();
       await page.getByRole('button', { name: '停止生成' }).waitFor({ state: 'hidden', timeout: 180000 });

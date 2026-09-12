@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Library, MessageSquare, Moon, PanelLeftClose, PencilLine, Plus, Search, Sun, Trash2, X } from "lucide-react";
+import { Library, MessageSquare, Moon, PanelLeftClose, PencilLine, Plus, Search, Sun, Trash2, X } from "lucide-react";
 import { useApp } from "./store";
+import Emblem from "./Emblem";
 
 export default function Sidebar() {
   const s = useApp();
@@ -18,9 +19,10 @@ export default function Sidebar() {
   };
   return <>
     {s.sidebar && <button className="sidebar-backdrop" aria-label="关闭导航" onClick={() => useApp.setState({ sidebar: false })} />}
-    <aside className={`sidebar ${s.sidebar ? "is-open" : ""}`}>
-      <div className="brand-row"><button className="brand" onClick={s.newChat}><span className="brand-icon"><BookOpen size={21} strokeWidth={1.7} /></span><span>徐海<span className="brand-small">学生手册</span></span></button>
-        <button className="icon-button mobile-only" title="收起导航" aria-label="收起导航" onClick={() => useApp.setState({ sidebar: false })}><PanelLeftClose size={18} /></button></div>
+    <aside className={`sidebar ${s.sidebar ? "is-open" : ""} ${s.collapsed ? "is-collapsed" : ""}`}>
+      <div className="brand-row"><button className="brand" onClick={s.newChat}><Emblem size={26} /><span>徐海<span className="brand-small">学生手册</span></span></button>
+        <button className="icon-button mobile-only" title="收起导航" aria-label="收起导航" onClick={() => useApp.setState({ sidebar: false })}><PanelLeftClose size={18} /></button>
+        <button className="icon-button desktop-only" title="收起导航" aria-label="收起导航" onClick={s.toggleSidebar}><PanelLeftClose size={18} /></button></div>
       <button className="new-chat" onClick={s.newChat}><Plus size={18} /><span>新对话</span><PencilLine size={15} /></button>
       <button className={`nav-row ${s.view === "library" ? "active" : ""}`} onClick={() => useApp.setState({ view: "library", sidebar: false })}><Library size={18} />资料目录<span className="nav-count">{s.sources.length}</span></button>
       <label className="history-search"><Search size={15} /><input aria-label="搜索对话" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索对话" /></label>

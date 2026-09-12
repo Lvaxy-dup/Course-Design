@@ -5,8 +5,9 @@ import type { Citation, Conversation, Health, Message, Section, Source, StreamEv
 interface State {
   ready: boolean; error: string; health: Health | null; conversations: Conversation[]; messages: Message[];
   sections: Section[]; sources: Source[]; activeId: string | null; streaming: boolean; status: string;
-  sourceId: string; view: "chat" | "library"; sidebar: boolean; theme: string; hasMore: boolean;
+  sourceId: string; view: "chat" | "library"; sidebar: boolean; collapsed: boolean; theme: string; hasMore: boolean;
   toast: string; reader: { sectionId: string; citation?: Citation } | null;
+  toggleSidebar(): void;
   init(): Promise<void>; refresh(): Promise<void>; open(id: string): Promise<void>; newChat(): void;
   send(text: string): Promise<void>; stop(): void; rename(id: string, title: string): Promise<void>;
   remove(id: string): Promise<void>; loadOlder(): Promise<void>; feedback(id: string, value: number): Promise<void>;
@@ -18,12 +19,13 @@ let generation = 0;
 let initialization: Promise<void> | null = null;
 let toastTimer: ReturnType<typeof setTimeout>;
 const storedTheme = (() => { try { return localStorage.getItem("xh:theme") || "light"; } catch { return "light"; } })();
+const storedCollapsed = (() => { try { return localStorage.getItem("xh:sidebar") === "collapsed"; } catch { return false; } })();
 document.documentElement.dataset.theme = storedTheme;
 
 export const useApp = create<State>((set, get) => ({
   ready: false, error: "", health: null, conversations: [], messages: [], sections: [], sources: [],
   activeId: null, streaming: false, status: "", sourceId: "", view: "chat", sidebar: false,
-  theme: storedTheme, hasMore: false, toast: "", reader: null,
+  collapsed: storedCollapsed, theme: storedTheme, hasMore: false, toast: "", reader: null,
   async init() {
     if (initialization) return initialization;
     initialization = (async () => {
@@ -117,6 +119,8 @@ export const useApp = create<State>((set, get) => ({
     catch(e) { get().notify((e as Error).message); }
   },
   notify(text) { clearTimeout(toastTimer); set({ toast: text }); toastTimer = setTimeout(() => set({ toast: "" }), 3500); },
+  toggleSidebar() { const collapsed = !get().collapsed;
+    try { localStorage.setItem("xh:sidebar", collapsed ? "collapsed" : "open"); } catch { /* Storage may be disabled. */ } set({ collapsed }); },
   toggleTheme() { const theme = get().theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = theme;
     try { localStorage.setItem("xh:theme", theme); } catch { /* Storage may be disabled. */ } set({ theme }); },
   openSource(sectionId, citation) { set({ reader: { sectionId, citation }, sidebar: false }); },
