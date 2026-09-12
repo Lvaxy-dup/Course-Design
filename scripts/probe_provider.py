@@ -20,17 +20,17 @@ async def main():
                           "listed_models": [m.get("id") for m in models]}, ensure_ascii=False))
         from handbook.tools import TOOL_DEFINITIONS
         spec = TOOL_DEFINITIONS[0]
-        planning = await provider.client.post("chat/completions", json={
-            **provider.payload([{"role": "user", "content": "请调用 list_catalog 查看转专业目录。"}]),
-            "tools": [{"type": "function", "function": {"name": spec["name"], "description": spec["description"], "parameters": spec["input_schema"]}}],
-        })
-        plan_data = planning.json() if planning.status_code == 200 else {}
-        msg = (plan_data.get("choices") or [{}])[0].get("message", {})
-        print(json.dumps({"plan_status": planning.status_code, "returned_model": plan_data.get("model"),
-                          "tool_names": [c.get("function", {}).get("name") for c in msg.get("tool_calls", [])]}, ensure_ascii=False))
+        tools = [{"type": "function", "function": {"name": spec["name"], "description": spec["description"], "parameters": spec["input_schema"]}}]
+        planned = None
+        async for event in provider.chat([{"role": "user", "content": "请调用 list_catalog 查看转专业目录。"}], tools):
+            if event["type"] == "message":
+                planned = event
+        print(json.dumps({"tool_names": [c["function"]["name"] for c in planned["message"].get("tool_calls", [])],
+                          "usage": planned.get("usage")}, ensure_ascii=False))
         text = ""
-        async for piece in provider.stream([{"role": "user", "content": "仅回复 OK"}]):
-            text += piece
+        async for event in provider.chat([{"role": "user", "content": "仅回复 OK"}]):
+            if event["type"] == "delta":
+                text += event["text"]
         print(json.dumps({"stream_ok": True, "response": text[:100]}, ensure_ascii=False))
     finally:
         await provider.close()

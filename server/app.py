@@ -53,6 +53,12 @@ class Feedback(BaseModel):
 def create_app(settings=None, provider=None):
     settings = settings or Settings.load()
     settings.validate()
+    if settings.environment != "test" and not log.handlers and not logging.getLogger().handlers:
+        # Uvicorn only configures its own loggers; give per-turn usage lines a place to go.
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(levelname)s:     %(name)s: %(message)s"))
+        log.addHandler(handler)
+        log.setLevel(logging.INFO)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -282,6 +288,8 @@ def create_app(settings=None, provider=None):
                             elif event["type"] == "answer_final":
                                 state.update({key: event[key] for key in ("content", "citations", "status")})
                             elif event["type"] in {"tool_start", "tool_end"}:
+                                if event["type"] == "tool_start":
+                                    state["content"] = ""  # prose before a tool call is a progress note, not the answer
                                 state["steps"].append(event)
                             await queue.put(event)
                 except asyncio.CancelledError:

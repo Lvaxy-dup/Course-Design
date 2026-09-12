@@ -1,4 +1,4 @@
-/* Browser acceptance: default reads local data; --live also makes one real answer. */
+/* Browser acceptance: reads local data plus one small-talk turn; --live also makes one real handbook answer. */
 const { chromium } = require('../frontend/node_modules/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -37,8 +37,7 @@ async function main() {
     await page.waitForFunction(() => !document.querySelector('.sidebar')?.classList.contains('is-collapsed'));
     results.picker_and_sidebar_collapse = true;
     await page.getByRole('button', { name: '浏览资料目录' }).click();
-    const previews = await page.locator('.source-book img').evaluateAll(images => images.map(image => image.complete && image.naturalWidth > 0));
-    assert.equal(previews.length, 3); assert(previews.every(Boolean));
+    await page.waitForFunction(() => { const images = [...document.querySelectorAll('.source-book img')]; return images.length === 3 && images.every(image => image.complete && image.naturalWidth > 0); });
     await page.screenshot({ path: path.join(output, 'library-desktop.png'), fullPage: true });
     // 自绘下拉：目录页按来源筛选，再还原
     await page.getByRole('button', { name: '筛选资料来源' }).click();
@@ -65,11 +64,15 @@ async function main() {
     await page.getByRole('button', { name: '新对话', exact: true }).click();
     results.library_and_pdf = true;
 
-    // Greeting is deterministic and does not invoke the paid model.
+    // Small talk goes to the model but must not open the handbook: no research card, no source chips.
     await page.getByRole('textbox', { name: '输入你的校园问题' }).fill('你好！');
     await page.getByRole('button', { name: '发送问题', exact: true }).click();
-    await page.locator('.answer').getByText(/你好，可以问我/).waitFor();
-    await page.getByRole('button', { name: '停止生成' }).waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: '停止生成' }).waitFor({ state: 'hidden', timeout: 120000 });
+    const greeting = page.locator('.answer').last();
+    assert((await greeting.locator('.markdown').innerText()).trim().length > 0);
+    assert.equal(await greeting.locator('.answer-error').count(), 0);
+    assert.equal(await greeting.locator('.research').count(), 0);
+    assert.equal(await greeting.locator('.citation-list').count(), 0);
     await page.locator('.conversation-row.active').hover();
     await page.locator('.conversation-row.active').getByRole('button', { name: /^删除/ }).click();
     await page.getByRole('button', { name: '删除', exact: true }).click();

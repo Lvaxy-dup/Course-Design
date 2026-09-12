@@ -81,7 +81,8 @@ export const useApp = create<State>((set, get) => ({
           case "status": set({ status: event.message }); break;
           case "delta": bot.content += event.text; break;
           case "citation": bot.citations = [...bot.citations, event.citation]; break;
-          case "tool_start": case "tool_end": bot.steps = [...bot.steps, event]; break;
+          case "tool_start": bot.content = ""; bot.steps = [...bot.steps, event]; break;
+          case "tool_end": bot.steps = [...bot.steps, event]; break;
           case "answer_final": bot.content = event.content; bot.citations = event.citations; bot.status = event.status; break;
           case "error": bot.content = event.message; bot.status = "failed"; break;
           case "done": bot = { ...bot, content: event.content, citations: event.citations, steps: event.steps, status: event.status }; break;

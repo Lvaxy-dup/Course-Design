@@ -69,10 +69,60 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/ready").json()["status"], "ready")
         self.assertEqual(self.client.get("/api/metrics").status_code, 403)
 
-    def test_simple_greeting_does_not_spend_model_calls(self):
-        response = self.ask(self.conversation(), message="你好！")
-        self.assertEqual(events(response)[-1]["status"], "completed")
-        self.assertEqual(self.provider.calls, 0)
+    def test_small_talk_is_answered_by_the_model_without_tools(self):
+        self.provider.direct = True
+        frames = events(self.ask(self.conversation(), message="你好！"))
+        self.assertEqual(frames[-1]["status"], "completed")
+        self.assertEqual(self.provider.calls, 1)
+        self.assertFalse(any(f["type"] in {"tool_start", "tool_end", "citation"} for f in frames))
+        self.assertEqual(frames[-1]["citations"], [])
+        self.assertIn("手册助手", frames[-1]["content"])
+
+    def test_system_prompt_inlines_only_readable_catalog(self):
+        agent = self.app.state.agent
+        catalog = agent.catalog()
+        self.assertIn("student_2026_09", catalog)
+        self.assertIn("转专业", catalog)
+        self.assertNotIn("teacher_2026", catalog)
+        prompt = agent.system()
+        self.assertIn(catalog, prompt)
+        self.assertNotIn("teacher_2026_", prompt)
+        self.assertNotIn("---\nname:", prompt)
+        scoped = agent.catalog("shuttle_20260907")
+        self.assertIn("shuttle_20260907_schedule", scoped)
+        self.assertNotIn("student_2026_09", scoped)
+
+    def test_missing_markers_keep_the_sources_actually_read(self):
+        self.provider.omit_markers = True
+        result = events(self.ask(self.conversation()))[-1]
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual([c["section_id"] for c in result["citations"]], ["student_2026_09"])
+
+    def test_prose_before_tool_calls_becomes_status_not_answer(self):
+        self.provider.preface = True
+        frames = events(self.ask(self.conversation()))
+        self.assertIn("我先去读一下原文。", [f["message"] for f in frames if f["type"] == "status"])
+        self.assertTrue(frames[-1]["content"].startswith("根据学生手册"))
+        self.assertNotIn("我先去读", frames[-1]["content"])
+
+    def test_empty_model_reply_is_a_failed_turn(self):
+        self.provider.empty = True
+        result = events(self.ask(self.conversation()))[-1]
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(self.provider.calls, 2)
+
+    def test_round_budget_forces_a_final_answer_without_tools(self):
+        app = create_app(replace(self.settings, max_rounds=1), self.provider)
+        with TestClient(app) as client:
+            csrf = client.get("/api/session").json()["csrf_token"]
+            headers = {"X-CSRF-Token": csrf, "Origin": "http://127.0.0.1:5173"}
+            conv_id = client.post("/api/conversations", headers=headers).json()["id"]
+            response = client.post(f"/api/conversations/{conv_id}/stream", headers=headers,
+                                   json={"message": "转专业有什么条件？", "request_id": str(uuid.uuid4())})
+        result = events(response)[-1]
+        self.assertEqual(result["status"], "completed")
+        self.assertIsNone(self.provider.last_tools)
+        self.assertEqual(self.provider.calls, 2)
 
     def test_csrf_and_origin_required(self):
         self.assertEqual(self.client.post("/api/conversations").status_code, 403)
@@ -122,11 +172,12 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(previous, self.provider.calls)
         self.assertEqual(len(self.client.get(f"/api/conversations/{conv_id}").json()["messages"]), 2)
 
-    def test_invalid_citation_fails_closed(self):
+    def test_unknown_citation_marker_is_dropped_but_real_sources_are_kept(self):
         self.provider.invalid_citation = True
         result = events(self.ask(self.conversation()))[-1]
-        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["status"], "completed")
         self.assertNotIn("S999", result["content"])
+        self.assertEqual([c["section_id"] for c in result["citations"]], ["student_2026_09"])
 
     def test_provider_failure_persisted_and_slot_released(self):
         self.provider.error = True
