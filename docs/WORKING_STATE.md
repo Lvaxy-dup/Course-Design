@@ -7,7 +7,7 @@
 - 项目根目录：`E:/chat.lovexh.me/student-handbook`。
 - 交付校园学生手册问答平台，采用Skill目录导航和原文读取，不使用向量RAG。
 - React/TypeScript前端与FastAPI后端分离，界面参考旁边的agent项目和Claude设计资料。
-- 用户明确禁止使用本地Docker。不要启动、检查或操作Docker。
+- 用户禁止操作本地Docker，但已要求目标服务器采用Docker部署，域名为`chat.lovexh.me`。不要在开发电脑启动、检查或操作Docker。
 - `Date/`、原PDF及参考`agent/`项目不修改。密钥仅后端读取，不打印、不放前端。
 - 当前没有学校服务器信息、部署授权和目标同时提问人数，不能宣称公网已上线或生产并发达标。
 
@@ -16,7 +16,15 @@
 - 目录、原文、关键词三个只读工具，版本与来源白名单。
 - 流式问答、引用与原文侧栏、表格、PDF、历史、重命名、删除、反馈、停止生成。
 - 签名浏览器会话、CSRF、限流、生成任务上限。没有学校SSO或跨设备账号。
-- 独立`.venv`与`requirements.lock`，前端`package-lock.json`，无容器部署说明。
+- 独立`.venv`与`requirements.lock`、前端`package-lock.json`；同时提供服务器Docker和原systemd部署说明。
+
+## Docker交付新增
+
+- 基于`f183028`保留现有业务代码，新增`Dockerfile`、`.dockerignore`、`compose.yaml`和`deploy/docker/`：Caddy自动HTTPS、非root API、独立数据库角色、Redis认证、持久卷与健康检查。
+- `scripts/configure_docker.py`校验三份公开PDF并独占创建`.env.docker`，不调用Docker、不输出密钥、不自动读取开发机配置。
+- 全量83项测试和前端构建通过，Compose官方JSON Schema校验通过；三个公开PDF哈希一致。尚未执行Docker构建、Compose运行或Caddy运行时解析。
+- 目标服务器系统/IP/SSH、80/443占用和DNS状态仍待用户提供；没有发布域名或申请证书。本轮无付费模型调用，变更未提交Git。
+- 服务器操作与验收步骤在`docs/DOCKER_DEPLOYMENT.md`；升级后的“你好”也调用模型，勿用旧浏览器脚本宣称无付费调用。
 
 ## 本轮最新变更（2026-09-12 下午）
 

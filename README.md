@@ -2,13 +2,17 @@
 
 独立于旁边 `agent/` 参考项目的新平台。React / TypeScript 前端与 FastAPI 后端分离，采用“目录导航 + 按需阅读”的 Skill Agent，不使用向量数据库或 Embedding。支持流式问答、来源引用、原文表格、PDF 查阅、独立浏览器会话、历史对话、重命名、删除、反馈和停止生成。
 
-页面借鉴参考项目，设计说明按提供的设计集合要求复制到 `DESIGN.md`，MIT 许可保留在 `docs/DESIGN-LICENSE.txt`。本应用采用中性浅色阅读界面、衬线标题、陶土色操作按钮和少量青绿状态色；不使用 Claude 品牌名、标志或专有字体冒充官方服务。
+页面借鉴参考项目，设计说明按提供的设计集合要求复制到 `DESIGN.md`，MIT 许可保留在 `docs/DESIGN-LICENSE.txt`。本应用采用中性浅色阅读界面、衬线标题、陶土色操作按钮和少量青绿状态色，不冒充 Claude 官方服务。后续改版引入了 Anthropic Serif 字体文件，其使用授权需在公开发布前另行确认，不能以设计文档的MIT许可替代字体授权。
 
 ## Git 交付边界
 
 仓库包含应用代码、部署模板和整理后的 `knowledge/`，其中也包含教师版资料。HTTP 的学生来源白名单不会限制 Git 仓库访问者；上传前应确认远程仓库的可见性和学校资料的共享范围，未确认前使用私有仓库。
 
 原始 `Date/`、原 PDF 和本地密钥文件位于项目外，不随仓库提交。换机器后需要另行配置后端密钥；重新导入、依赖原件的测试及 PDF 查阅还需要按原目录结构提供相应文件。虚拟环境、依赖、构建产物、数据库、日志和验收截图不提交，验收结论保留在 `docs/ACCEPTANCE.md`。
+
+## Docker 与 HTTPS 部署
+
+面向服务器的 Docker Compose 配置位于 `compose.yaml`，默认域名为 `chat.lovexh.me`。Caddy 提供静态前端和自动 HTTPS，API、PostgreSQL、Redis 不发布宿主机端口。配置生成、原 PDF 上传、DNS、启动与备份步骤见 [Docker 部署说明](docs/DOCKER_DEPLOYMENT.md)。不会调用或依赖你的本地 Docker；公网证书和容器运行需在目标服务器验收。
 
 ## 启动平台
 

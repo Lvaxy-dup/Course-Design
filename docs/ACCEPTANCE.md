@@ -1,5 +1,11 @@
 # 当前验收记录
 
+## Docker部署准备复验
+
+2026-09-12，基于`f183028`新增服务器Docker Compose与`chat.lovexh.me` HTTPS配置。全量83项测试及前端生产构建通过，包含13项部署约束、配置密钥保护、HTTPS Cookie/CSRF及代理IP信任测试；Compose文件通过官方JSON Schema纯文件校验。三个公开PDF与知识清单哈希一致。
+
+本次未执行任何本地Docker操作、未新增付费模型调用，未连接服务器或修改DNS。容器镜像构建、Caddy配置运行时解析、公开证书、多worker PostgreSQL/Redis实测仍需在目标服务器完成。这一结果不是已上线证明。详细步骤见`docs/DOCKER_DEPLOYMENT.md`。
+
 检查日期：2026-09-12。项目：`student-handbook/`。这是本地可用版本的验收记录，不是学校生产环境上线证明。
 
 ## 2026-09-12 下午：Agent 循环重构复验

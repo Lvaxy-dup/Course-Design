@@ -1,0 +1,159 @@
+name: xuhai-handbook
+
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      proxy:
+        ipv4_address: ${CADDY_INTERNAL_IP:-172.30.84.2}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 300s
+    logging: *logging
+
+  api:
+    build:
+      context: .
+      target: api
+    restart: unless-stopped
+    init: true
+    environment:
+      APP_ENV: production
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.deepseek.com}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Run scripts/configure_docker.py first}
+      AGENT_MODEL: ${AGENT_MODEL:-deepseek-v4-flash}
+      DATABASE_URL: postgresql+asyncpg://handbook:${HANDBOOK_DB_PASSWORD:?Configure the app database password}@postgres:5432/handbook
+      REDIS_URL: redis://:${REDIS_PASSWORD:?Configure Redis authentication}@redis:6379/0
+      SESSION_SECRET: ${SESSION_SECRET:?Configure a persistent session secret}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Configure an operations token}
+      COOKIE_SECURE: "1"
+      ALLOWED_ORIGINS: https://chat.lovexh.me
+      HANDBOOK_SOURCES: student_2026,competitions_2024,shuttle_20260907
+      KNOWLEDGE_PATH: /app/knowledge
+      SOURCE_ROOT: /sources
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      FORWARDED_ALLOW_IPS: ${CADDY_INTERNAL_IP:-172.30.84.2}
+      MAX_CONCURRENT_GENERATIONS: ${MAX_CONCURRENT_GENERATIONS:-32}
+      REQUESTS_PER_MINUTE: ${REQUESTS_PER_MINUTE:-12}
+      IP_REQUESTS_PER_MINUTE: ${IP_REQUESTS_PER_MINUTE:-300}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      TURN_TIMEOUT: "240"
+      MODEL_TIMEOUT: "90"
+      MAX_AGENT_ROUNDS: "8"
+      MAX_OUTPUT_TOKENS: "3072"
+    volumes:
+      - type: bind
+        source: ${SOURCE_ROOT:?Configure the absolute directory containing the original PDFs}
+        target: /sources
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [proxy, data]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/ready', timeout=8).close()"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 300s
+    logging: *logging
+
+  postgres:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: handbook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure the database administrator password}
+      HANDBOOK_DB_PASSWORD: ${HANDBOOK_DB_PASSWORD:?Configure the app database password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - type: bind
+        source: ./deploy/docker/init-db.sh
+        target: /docker-entrypoint-initdb.d/10-handbook.sh
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d handbook"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    shm_size: 128mb
+    stop_grace_period: 60s
+    logging: *logging
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Configure Redis authentication}
+    command:
+      - /bin/sh
+      - -ec
+      - 'exec docker-entrypoint.sh redis-server --appendonly yes --appendfsync everysec --maxmemory 256mb --maxmemory-policy noeviction --requirepass "$$REDIS_PASSWORD"'
+    volumes:
+      - redis_data:/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -qx PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    stop_grace_period: 30s
+    logging: *logging
+
+networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.30.84.0/24}
+  data:
+    internal: true
+
+volumes:
+  postgres_data:
+  redis_data:
+  caddy_data:
+  caddy_config:

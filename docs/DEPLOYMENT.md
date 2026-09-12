@@ -1,8 +1,8 @@
 # 部署与容量
 
-## 不使用 Docker
+## 部署方式
 
-开发环境由 Python API 和 Vite 前端两个独立进程组成。生产环境使用 Nginx 静态站点、Uvicorn 多进程、PostgreSQL 和 Redis；不需要容器，也没有在本机创建容器、数据库服务或改动系统部署配置。
+开发环境仍由 Python API 和 Vite 前端两个独立进程组成，不操作本地 Docker。服务器现在可选 [Docker Compose 与 chat.lovexh.me HTTPS](DOCKER_DEPLOYMENT.md)；本页保留原有的 Nginx、systemd、PostgreSQL、Redis 非容器部署方式。两种入口不能同时占用同一服务器的80/443端口。
 
 ## 数据与隐私
 

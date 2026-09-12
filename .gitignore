@@ -27,4 +27,5 @@ deepseek.txt
 node_modules/
 frontend/dist/
 artifacts/
+backups/
 *.tsbuildinfo

@@ -17,18 +17,23 @@ def main():
                        if hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest() != expected]
     changed_artifacts = [name for name, expected in manifest["artifacts"].items()
                          if hashlib.sha256((ROOT / "knowledge" / name).read_bytes()).hexdigest() != expected]
-    secrets = [value.encode() for file in [ROOT.parent / "deepseek.txt", ROOT / ".env"] if file.is_file()
-               for name, value in dotenv_values(file).items() if value and any(key in name for key in ("KEY", "SECRET", "TOKEN")) and len(value) > 16]
+    secrets = [value.encode() for file in [ROOT.parent / "deepseek.txt", ROOT / ".env", ROOT / ".env.docker"] if file.is_file()
+               for name, value in dotenv_values(file, interpolate=False).items()
+               if value and any(key in name for key in ("KEY", "SECRET", "TOKEN", "PASSWORD")) and len(value) > 16]
     leaks = []
     inspected = 0
-    for folder in ("frontend/src", "frontend/dist", "server", "handbook", "docs", "deploy", "scripts", "knowledge", "artifacts"):
-        for path in (ROOT / folder).rglob("*"):
-            if not path.is_file() or path.suffix not in {".js", ".css", ".html", ".json", ".md", ".txt", ".py", ".ts", ".tsx", ".cjs", ".conf", ".example"}:
-                continue
-            inspected += 1
-            raw = path.read_bytes()
-            if any(secret in raw for secret in secrets):
-                leaks.append(path.relative_to(ROOT).as_posix())
+    paths = [ROOT / name for name in ("Dockerfile", ".dockerignore", "compose.yaml", ".env.example", "README.md")]
+    for folder in ("frontend/src", "frontend/dist", "server", "handbook", "docs", "deploy", "scripts", "tests", "knowledge", "artifacts"):
+        paths.extend((ROOT / folder).rglob("*"))
+    for path in paths:
+        if not path.is_file() or (path.name not in {"Dockerfile", "Caddyfile", ".dockerignore"} and path.suffix not in {
+            ".js", ".css", ".html", ".json", ".md", ".txt", ".py", ".ts", ".tsx", ".cjs", ".conf", ".example", ".yaml", ".yml", ".sh"
+        }):
+            continue
+        inspected += 1
+        raw = path.read_bytes()
+        if any(secret in raw for secret in secrets):
+            leaks.append(path.relative_to(ROOT).as_posix())
     report = {"original_sources_unchanged": not changed_sources, "knowledge_artifacts_valid": not changed_artifacts,
               "frontend_and_deliverable_key_scan_passed": not leaks, "scanned_files": inspected,
               "changed_sources": changed_sources, "changed_artifacts": changed_artifacts, "key_exposure_paths": leaks}
