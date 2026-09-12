@@ -1,0 +1,43 @@
+"""Check source integrity, generated artifacts and accidental key exposure."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from dotenv import dotenv_values
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    manifest = json.loads((ROOT / "knowledge/build_manifest.json").read_text(encoding="utf-8"))
+    changed_sources = [name for name, expected in manifest["sources"].items()
+                       if hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest() != expected]
+    changed_artifacts = [name for name, expected in manifest["artifacts"].items()
+                         if hashlib.sha256((ROOT / "knowledge" / name).read_bytes()).hexdigest() != expected]
+    secrets = [value.encode() for file in [ROOT.parent / "deepseek.txt", ROOT / ".env"] if file.is_file()
+               for name, value in dotenv_values(file).items() if value and any(key in name for key in ("KEY", "SECRET", "TOKEN")) and len(value) > 16]
+    leaks = []
+    inspected = 0
+    for folder in ("frontend/src", "frontend/dist", "server", "handbook", "docs", "deploy", "scripts", "knowledge", "artifacts"):
+        for path in (ROOT / folder).rglob("*"):
+            if not path.is_file() or path.suffix not in {".js", ".css", ".html", ".json", ".md", ".txt", ".py", ".ts", ".tsx", ".cjs", ".conf", ".example"}:
+                continue
+            inspected += 1
+            raw = path.read_bytes()
+            if any(secret in raw for secret in secrets):
+                leaks.append(path.relative_to(ROOT).as_posix())
+    report = {"original_sources_unchanged": not changed_sources, "knowledge_artifacts_valid": not changed_artifacts,
+              "frontend_and_deliverable_key_scan_passed": not leaks, "scanned_files": inspected,
+              "changed_sources": changed_sources, "changed_artifacts": changed_artifacts, "key_exposure_paths": leaks}
+    (ROOT / "artifacts").mkdir(exist_ok=True)
+    (ROOT / "artifacts/release-integrity.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False))
+    return 1 if changed_sources or changed_artifacts or leaks else 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    raise SystemExit(main())

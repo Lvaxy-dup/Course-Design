@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Knowledge manifests verify exact bytes, including original line endings.
+knowledge/** -text
