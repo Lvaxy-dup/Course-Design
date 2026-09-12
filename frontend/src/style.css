@@ -76,6 +76,7 @@
   /* 文字 */
   --ink: #141413;
   --body: #3d3d3a;
+  --answer-ink: #292723; /* 回答正文墨色，取自 408 项目的 --ink */
   --muted: #6c6a64;
   --faint: #918e86;
 
@@ -137,6 +138,7 @@
 
   --ink: #f2efe7;
   --body: #ddd9d0;
+  --answer-ink: #f0eee6;
   --muted: #a5a199;
   --faint: #86827a;
 
@@ -1015,6 +1017,37 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .markdown pre code { display: block; padding: 0; border: 0; background: none; color: inherit; font-size: 12px; line-height: 1.65; }
 .markdown hr { margin: 1em 0; border: 0; border-top: 1px solid var(--line-soft); }
+
+/* 回答正文排版对齐 408 项目（web/src/refresh.css 与 App.css 的 .message-content）：
+   14.5px、1.65 行高、微负字距、更柔和的墨色、固定字号的衬线标题、更松的段落与列表间距。
+   只作用于问答回答；资料原文侧栏保持自己的阅读字号。 */
+.answer .markdown {
+  color: var(--answer-ink);
+  font-size: 14.5px;
+  line-height: 1.65;
+  letter-spacing: -.003em;
+}
+.answer .markdown > :first-child { margin-top: 0; }
+.answer .markdown > :last-child { margin-bottom: 0; }
+.answer .markdown p { margin: 0 0 11px; }
+.answer .markdown h1, .answer .markdown h2, .answer .markdown h3,
+.answer .markdown h4, .answer .markdown h5, .answer .markdown h6 {
+  margin: 20px 0 8px;
+  color: var(--answer-ink);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.answer .markdown h1 { font-size: 24px; }
+.answer .markdown h2 { font-size: 20px; }
+.answer .markdown h3, .answer .markdown h4, .answer .markdown h5, .answer .markdown h6 { font-size: 17px; }
+.answer .markdown ul, .answer .markdown ol { margin: 0 0 12px; padding-left: 20px; }
+.answer .markdown li { margin: 0 0 4px; }
+.answer .markdown strong { color: inherit; font-weight: 700; }
+.answer .markdown blockquote { margin: 10px 0; padding: 6px 12px; }
+.answer .table-scroll table { font-size: 14px; }
+/* 失败提示保持警示色；改版前 .markdown 未设颜色，此前 .answer-error 被正文墨色盖掉 */
+.answer-error .markdown { color: var(--danger); }
 
 .citation-inline {
   display: inline-flex;
