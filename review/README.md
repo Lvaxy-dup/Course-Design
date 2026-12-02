@@ -46,15 +46,15 @@
 
 ## 清单
 
-| 文件 | 管什么 | 状态 |
+| 文件 | 管什么 | 什么时候用 |
 |---|---|---|
-| [`security-privacy.md`](security-privacy.md) | 密钥、公开仓库、个人数据、接口安全、日志 | 已写 |
-| `code.md` | 代码正确性、结构、和现有代码保持一致 | 待写 |
-| `api-compat.md` | 接口向后兼容（老版本 App 还在用） | 待写 |
-| `testing.md` | 测试够不够、测得对不对 | 待写 |
-| `ai-tools.md` | 新增 Agent 工具：说明、参数 Schema、执行位置、确认、超时 | 待写 |
-| `docs.md` | 文档和代码一致，计划进度表已更新 | 待写 |
-| `commit.md` | 提交粒度、提交信息格式 | 待写 |
+| [`security-privacy.md`](security-privacy.md) | 密钥、公开仓库、个人数据、接口安全、日志 | 每次提交 |
+| [`code.md`](code.md) | 正确性、AI 写代码的常见问题、和现有代码一致、简单、依赖 | 改了代码 |
+| [`testing.md`](testing.md) | 有没有测、测得对不对、不花钱、测试结果 | 改了代码 |
+| [`api-compat.md`](api-compat.md) | 接口向后兼容（老版本 App 还在用） | 改了接口或 SSE 事件 |
+| [`ai-tools.md`](ai-tools.md) | Agent 工具：说明、参数 Schema、执行、隐私、配套 | 新增或修改工具 |
+| [`docs.md`](docs.md) | 文档和代码一致、计划和记录、写得清楚、能公开 | 每次提交 |
+| [`commit.md`](commit.md) | 什么时候提交、提交里有什么、提交信息、推送 | 每次提交 |
 
 ## 评审记录
 

@@ -4,7 +4,7 @@
 
 ## 范围与前提
 
-- 项目当前基于 `f183028`：保留升级后的界面及模型自主选工具的单循环 Agent。
+- 项目当前基于 `f183028`：保留升级后的界面及模型自主选工具的单循环 Agent。（2026-12-02 公开仓库前改写过 git 历史，这个提交在 XHAgent 里的新编号是 `775dda9`。）
 - `web` 是 Caddy 加前端生产构建；`api` 是非 root 的 Uvicorn，默认2个 worker；另有 PostgreSQL 16 和带密码的 Redis 7.4。
 - 只有 Caddy 发布80/TCP、443/TCP和443/UDP。数据库与Redis处于内部网络；API不发布宿主机端口，仅信任Caddy固定内部IP转发的客户端地址。
 - 需要目标服务器安装 Docker Engine 与 Compose 插件，另需 Python 3.11+ 运行无第三方依赖的配置脚本。没有自动安装系统组件的脚本。

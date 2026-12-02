@@ -31,5 +31,5 @@ backups/
 *.tsbuildinfo
 
 # 仓库公开（老师要看）。整理好的手册全文（含教师版）是学校资料，不放进仓库；
-# 本机和服务器上用 `python -m handbook` 从原始资料生成。
+# 本机用 `python -m handbook build --source-root <原始资料目录>` 生成（不写参数会去仓库上一级找资料）。
 /knowledge/

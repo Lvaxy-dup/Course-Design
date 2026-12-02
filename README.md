@@ -13,7 +13,7 @@
 
 ## Git 交付边界
 
-仓库是公开的（https://github.com/Lvaxy-dup/Course-Design），只包含应用代码、部署模板和文档。整理后的 `knowledge/`（含教师版资料）是学校资料，**不入库**，已经从全部 git 历史中移除；本机和服务器上用 `python -m handbook build` 从原始资料生成。
+仓库是公开的（https://github.com/Lvaxy-dup/Course-Design），只包含应用代码、部署模板和文档。整理后的 `knowledge/`（含教师版资料）是学校资料，**不入库**，已经从全部 git 历史中移除；在本机用 `python -m handbook build --source-root <原始资料目录>` 从原始资料生成（`--source-root` 不写时默认是仓库上一级目录，不读 `SOURCE_ROOT`）。
 
 原始 `Date/`、原 PDF 和本地密钥文件位于项目外，不随仓库提交。换机器后需要另行配置后端密钥；重新导入、依赖原件的测试及 PDF 查阅还需要按原目录结构提供相应文件。虚拟环境、依赖、构建产物、数据库、日志和验收截图不提交，验收结论保留在 `docs/ACCEPTANCE.md`。
 
@@ -86,7 +86,7 @@ python -m handbook tools
 默认从父目录的 `Date/` 和原始 PDF 读取，输出到本项目的 `knowledge/`。可显式指定：
 
 ```powershell
-python -m handbook --knowledge knowledge-review build --source-root ..
+python -m handbook --knowledge artifacts/knowledge-review build --source-root ..   # 输出放 artifacts/，它被 git 忽略；放别处可能把教师版提交上去
 ```
 
 这是针对本批四类资料的受校验导入器，不是任意 PDF / 任意目录结构的通用解析器。目录页、版本和班车来源发生变化时，应先更新导入配置和测试，再构建。遇到 MD / JSON 正文不一致、目录与正文不匹配、表格结构异常或竞赛序号断档时停止构建，不猜测补齐。

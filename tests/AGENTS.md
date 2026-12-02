@@ -28,7 +28,7 @@
    - 要写文件就写到临时目录。
 3. **说清楚依赖了哪些不在仓库里的资料。**
    - `test_handbook.py` 要用原始资料：先读环境变量 `SOURCE_ROOT`，再读 `.env`。
-   - `test_server.py` 要用本机生成的 `knowledge/`：它不入库，换电脑要先 `python -m handbook build`。
+   - `test_server.py` 要用本机生成的 `knowledge/`：它不入库，换电脑要先 `python -m handbook build --source-root <原始资料目录>`（参数不能省，见 `handbook/AGENTS.md` 第 1 条）。
    - 新测试尽量别再加这类依赖。实在要加，就写进上面的表格。
 4. **扩展假模型，不改它的默认剧本。**
    - 默认剧本「查目录 → 读转专业 → 带引用回答」被很多测试用着，改了会牵连一片。
