@@ -29,3 +29,7 @@ frontend/dist/
 artifacts/
 backups/
 *.tsbuildinfo
+
+# 仓库公开（老师要看）。整理好的手册全文（含教师版）是学校资料，不放进仓库；
+# 本机和服务器上用 `python -m handbook` 从原始资料生成。
+/knowledge/

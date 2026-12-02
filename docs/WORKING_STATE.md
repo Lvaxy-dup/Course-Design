@@ -4,7 +4,7 @@
 
 ## 目标与边界
 
-- 项目根目录：`E:/chat.lovexh.me/student-handbook`。
+- 项目根目录：`E:/chat.lovexh.me/student-handbook`（手册时期）。2026-12-02 起在 `E:/APP/XHAgent` 继续开发，新进度看 `docs/XHAGENT_PLAN.md`。
 - 交付校园学生手册问答平台，采用Skill目录导航和原文读取，不使用向量RAG。
 - React/TypeScript前端与FastAPI后端分离，界面参考旁边的agent项目和Claude设计资料。
 - 用户禁止操作本地Docker，但已要求目标服务器采用Docker部署，域名为`chat.lovexh.me`。不要在开发电脑启动、检查或操作Docker。

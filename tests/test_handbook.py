@@ -1,17 +1,22 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+from dotenv import dotenv_values
 
 from handbook.build import Builder, digest, outline, parse_toc
 from handbook.store import KnowledgeStore
 from handbook.tables import compact, parse_table, split_units
 from handbook.tools import HandbookTools, TOOL_DEFINITIONS
 
-SOURCE_ROOT = Path(__file__).resolve().parents[2]
+# 原始资料（Date/、PDF）不在仓库里。和后端一样先看环境变量、再看 .env 的 SOURCE_ROOT，都没有才用仓库的上一级目录。
+_ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ROOT = Path(os.environ.get("SOURCE_ROOT") or dotenv_values(_ROOT / ".env").get("SOURCE_ROOT") or _ROOT.parent)
 
 
 class TableTests(unittest.TestCase):

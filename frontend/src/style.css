@@ -2,57 +2,8 @@
    色板/字阶/圆角/间距取自 DESIGN.md（暖奶油画布 + 珊瑚主色 + 衬线正文）。
    组件形态与交互细节对齐同仓库的 agent 参考项目。 */
 
-/* Anthropic Serif：权重映射沿用 agent 项目（Text Light 承担正文常规重量，保持通透）。
-   该字体为授权字体，随项目自托管，仅用于本学院内部平台。 */
-@font-face {
-  font-family: "Anthropic Serif Display";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Display-Light-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Anthropic Serif Display";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Display-Regular-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Anthropic Serif Display";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Display-Medium-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Anthropic Serif Text";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Text-Light-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Anthropic Serif Text";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Text-Regular-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Anthropic Serif Text";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Text-Medium-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Anthropic Serif Text";
-  src: url("/fonts/anthropic-serif/AnthropicSerif-Text-Semibold-Static.otf") format("opentype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
+/* 字体：全部用系统自带字体，不再随项目打包字体文件（原来的 Anthropic Serif 授权不明，仓库公开前移除）。
+   中文本来就落在雅黑 / 苹方 / 宋体上，主要变化是英文和数字。 */
 
 :root {
   /* 画布与表面：奶油基调，层级靠“越抬升越暖”推进 */
@@ -107,9 +58,9 @@
   --measure-wide: 1060px;
   --sidebar-width: 268px;
 
-  --font-sans: "Anthropic Serif Text", "Segoe UI Variable Text", "Segoe UI", "PingFang SC",
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "PingFang SC",
     "Microsoft YaHei UI", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Anthropic Serif Display", Georgia, "Times New Roman", "Noto Serif SC",
+  --font-display: Georgia, "Times New Roman", "Noto Serif SC",
     "Source Han Serif SC", "Songti SC", STSong, serif;
   --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
 

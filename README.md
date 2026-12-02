@@ -1,12 +1,19 @@
+# XHAgent：徐海校园智能助手 Agent 平台
+
+> 2026-12-02 起，本仓库是软件工程课程设计项目 XHAgent。它由下面的「徐海学生手册问答平台」演进而来，目标是升级成能查课表、考试、充电桩等的校园助手。
+> 接手先读 [`AGENTS.md`](AGENTS.md)，再读 [`docs/XHAGENT_PLAN.md`](docs/XHAGENT_PLAN.md)。以下是手册平台时期的说明，对现有代码仍然有效；本机路径以 `AGENTS.md` 为准。
+
+---
+
 # 徐海学生手册问答平台
 
 独立于旁边 `agent/` 参考项目的新平台。React / TypeScript 前端与 FastAPI 后端分离，采用“目录导航 + 按需阅读”的 Skill Agent，不使用向量数据库或 Embedding。支持流式问答、来源引用、原文表格、PDF 查阅、独立浏览器会话、历史对话、重命名、删除、反馈和停止生成。
 
-页面借鉴参考项目，设计说明按提供的设计集合要求复制到 `DESIGN.md`，MIT 许可保留在 `docs/DESIGN-LICENSE.txt`。本应用采用中性浅色阅读界面、衬线标题、陶土色操作按钮和少量青绿状态色，不冒充 Claude 官方服务。后续改版引入了 Anthropic Serif 字体文件，其使用授权需在公开发布前另行确认，不能以设计文档的MIT许可替代字体授权。
+页面借鉴参考项目，设计说明按提供的设计集合要求复制到 `DESIGN.md`，MIT 许可保留在 `docs/DESIGN-LICENSE.txt`。本应用采用中性浅色阅读界面、衬线标题、陶土色操作按钮和少量青绿状态色，不冒充 Claude 官方服务。后续改版曾引入 Anthropic Serif 字体文件；因授权不明，2026-12-02 仓库公开前已从代码和全部 git 历史中移除，现在只用系统自带字体。
 
 ## Git 交付边界
 
-仓库包含应用代码、部署模板和整理后的 `knowledge/`，其中也包含教师版资料。HTTP 的学生来源白名单不会限制 Git 仓库访问者；上传前应确认远程仓库的可见性和学校资料的共享范围，未确认前使用私有仓库。
+仓库是公开的（https://github.com/Lvaxy-dup/Course-Design），只包含应用代码、部署模板和文档。整理后的 `knowledge/`（含教师版资料）是学校资料，**不入库**，已经从全部 git 历史中移除；本机和服务器上用 `python -m handbook build` 从原始资料生成。
 
 原始 `Date/`、原 PDF 和本地密钥文件位于项目外，不随仓库提交。换机器后需要另行配置后端密钥；重新导入、依赖原件的测试及 PDF 查阅还需要按原目录结构提供相应文件。虚拟环境、依赖、构建产物、数据库、日志和验收截图不提交，验收结论保留在 `docs/ACCEPTANCE.md`。
 
@@ -19,7 +26,7 @@
 需要 Python 3.11+、Node.js 20+。不用 Docker。
 
 ```powershell
-cd E:\chat.lovexh.me\student-handbook
+cd E:\APP\XHAgent
 python -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r requirements.lock
 cd frontend

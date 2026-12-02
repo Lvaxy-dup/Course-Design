@@ -30,7 +30,7 @@ npm run build
 3. 创建独立 PostgreSQL 数据库、最小权限数据库用户及 Redis ACL / 密码。数据库和 Redis 不对公网开放。使用受信连接或 TLS 连接到远程托管实例。
 4. 参照 `deploy/production.env.example` 创建 `/etc/handbook/production.env`，填入真实密钥、数据库密码、域名和共享 `SESSION_SECRET`。文件只允许服务账号读取。不同 API worker / 节点必须使用相同会话密钥、Redis 和数据库。
 5. 生成随机会话密钥：`.venv/bin/python -c 'import secrets; print(secrets.token_hex(32))'`。不要使用示例占位值。创建 `/srv/student-handbook/.runtime` 并让服务账号拥有写权限。
-6. 将原始 PDF 按知识清单中的相对路径放入 `SOURCE_ROOT`：`学生手册类数据/2026学生版.pdf`、`科技竞赛目录（2024）.pdf`、`徐海新学期班车运行表.pdf`。仅放需要公开的 PDF，给服务账号只读权限。知识构建产物已经在 `knowledge/`，生产查询不需要原始 OCR JSON。
+6. 将原始 PDF 按知识清单中的相对路径放入 `SOURCE_ROOT`：`学生手册类数据/2026学生版.pdf`、`科技竞赛目录（2024）.pdf`、`徐海新学期班车运行表.pdf`。仅放需要公开的 PDF，给服务账号只读权限。知识构建产物 `knowledge/` 不在 git 仓库里，在本机用 `python -m handbook build` 生成后上传；生产查询不需要原始 OCR JSON。
 7. 检查 `deploy/handbook.service` 的账号与路径，再由管理员安装到 systemd；检查 `deploy/nginx.conf` 的域名与 TLS 证书，再安装至 Nginx。**仅将 `frontend/dist` 设为静态站点根目录，不要托管整个仓库。**
 8. `nginx -t` 通过后启动服务。API 只监听回环地址，由 Nginx 转发 `/api/`。保留 SSE 的 `proxy_buffering off`，并确保所有负载均衡器空闲超时大于心跳间隔。
 9. 验证 `/api/health`、新会话、真实问题、引用侧栏、PDF、停止生成、跨浏览器隔离，再开放学校域名。

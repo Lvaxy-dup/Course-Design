@@ -21,7 +21,7 @@ Caddy根据域名申请、续期公开证书，并将HTTP重定向到HTTPS。无
 
 ## 2. 项目与资料
 
-把项目上传到 `/srv/student-handbook`，不要上传 `.venv`、`node_modules`、`.runtime`、`artifacts`、本地 `.env` 或 `deepseek.txt`。仓库还没有配置远程时，可以使用你已有的SFTP工具上传，不假定 `git clone` 可用。
+把项目上传到 `/srv/student-handbook`，不要上传 `.venv`、`node_modules`、`.runtime`、`artifacts`、本地 `.env` 或 `deepseek.txt`。可以使用你已有的SFTP工具上传，不假定 `git clone` 可用。注意：`knowledge/` 不在 git 仓库里（仓库公开），要从本机把生成好的 `knowledge/` 一起上传到 `/srv/student-handbook/knowledge/`，镜像构建时 `COPY knowledge/` 才有东西可拷。
 
 另外在 `/srv/handbook-sources` 放入以下三个原PDF，保留名称和目录层级：
 
@@ -34,7 +34,7 @@ Caddy根据域名申请、续期公开证书，并将HTTP重定向到HTTPS。无
 
 该目录只放本项目允许查阅的PDF，不要把含有模型密钥或其他项目的整个工作区挂载进去。API容器UID为10001，需要可遍历目录、可读取PDF；挂载为只读，不需要赋予写权限。原始OCR JSON、MD不参与生产查询。
 
-`knowledge/` 内含教师版，HTTP白名单仍只开放学生版、竞赛目录、班车表。后台镜像和仓库本身也应保持私有；HTTP白名单不能限制获得镜像的人。新增字体文件的使用授权及学校资料公开范围需由项目方确认。
+`knowledge/` 内含教师版，HTTP白名单仍只开放学生版、竞赛目录、班车表。git 仓库是公开的，所以 `knowledge/` 不入库；但打出来的镜像里有它，镜像不要推到公开的镜像仓库，HTTP白名单不能限制获得镜像的人。
 
 ## 3. 生成配置
 
