@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, BookOpen, Bus, Check, CheckCircle2, ChevronDown, Copy, GraduationCap, LoaderCircle, Menu, PanelLeft, RotateCcw, Square, ThumbsDown, ThumbsUp, Trophy } from "lucide-react";
+import { ArrowDown, ArrowUp, BookOpen, Calculator, Check, CheckCircle2, ChevronDown, Copy, GraduationCap, LoaderCircle, Menu, PanelLeft, RotateCcw, Square, ThumbsDown, ThumbsUp, Trophy } from "lucide-react";
 import { useApp } from "./store";
 import type { Message } from "./types";
 import Sidebar from "./Sidebar";
@@ -30,10 +30,10 @@ function Home() {
     { icon: GraduationCap, label: "转专业有哪些申请条件？", category: "学业管理" },
     { icon: Trophy, label: "蓝桥杯属于什么竞赛级别？", category: "科技竞赛" },
     { icon: BookOpen, label: "挂科会影响奖学金评选吗？", category: "评奖评优" },
-    { icon: Bus, label: "周末文昌校区的班车几点发车？", category: "校园生活" },
+    { icon: Calculator, label: "平均学分绩点怎么计算？", category: "学业管理" },
   ];
   return <div className="home"><div className="home-heading"><span className="home-eyebrow">中国矿业大学徐海学院</span>
-      <div className="home-heading-row"><Emblem size={44} /><h1>徐海 · 学生手册</h1></div><p>关于校园，你想了解什么？</p></div><Composer home />
+      <div className="home-heading-row"><Emblem size={44} /><h1>徐海校园助手</h1></div><p>关于校园，你想了解什么？</p></div><Composer home />
     <div className="suggestions">{suggestions.map(({ icon: Icon, ...s }) => <button key={s.label} onClick={() => void send(s.label)}><span className="suggestion-icon"><Icon size={17} strokeWidth={1.6} /></span><span className="suggestion-copy">{s.label}<small>{s.category}</small></span><ArrowUp size={14} className="suggestion-arrow" /></button>)}</div>
     <button className="home-library-link" onClick={() => useApp.setState({ view: "library" })}><BookOpen size={14} />浏览资料目录 <span>→</span></button>
   </div>;
@@ -47,7 +47,7 @@ function Answer({ message, live, retry }: { message: Message; live: boolean; ret
     try { await navigator.clipboard.writeText(message.content.replace(/\[\[(S\d+)\]\]/g, (_, id: string) => `[${id.slice(1)}]`) + (message.citations.length ? "\n\n资料来源：\n" + message.citations.map(c => `[${c.id.slice(1)}] ${c.title}（${c.edition}）`).join("\n") : "")); setCopied(true); setTimeout(() => setCopied(false), 1800); }
     catch { notify("复制失败，请检查浏览器权限。"); }
   };
-  return <article className="answer"><div className="answer-brand"><BookOpen size={18} /><span>手册助手</span>{live && <LoaderCircle size={14} className="spin" />}</div>
+  return <article className="answer"><div className="answer-brand"><BookOpen size={18} /><span>徐海校园助手</span>{live && <LoaderCircle size={14} className="spin" />}</div>
     {(message.steps.length > 0 || (live && !message.content)) && <details className="research" open={live && !message.content}><summary>{live ? <LoaderCircle size={14} className="spin" /> : <CheckCircle2 size={14} />}<span>{live ? status || "正在查阅" : `已完成 ${steps.length} 次资料查阅`}</span><ChevronDown size={13} /></summary><div className="research-steps">{steps.map(step => <div key={step.id}><Check size={12} /><span>{step.label}</span><strong>{step.title}</strong></div>)}{live && <div className="muted">{status}</div>}</div></details>}
     {message.content && <div className={message.status === "failed" ? "answer-error" : ""}><Markdown text={message.content} citations={message.citations} /></div>}
     {!live && message.citations.length > 0 && <div className="citation-list">{message.citations.map(c => <button key={c.id} onClick={() => openSource(c.section_id, c)} title={c.title}><span>{c.id.slice(1)}</span><BookOpen size={13} /><strong>{c.title.replace("中国矿业大学徐海学院", "")}</strong><small>{c.edition}</small></button>)}</div>}
@@ -65,7 +65,7 @@ export default function App() {
   useEffect(() => { stick.current = true; }, [s.activeId]);
   const onScroll = () => { const el = scroll.current; if (!el) return; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 100; setJump(!stick.current); };
   const title = s.conversations.find(c => c.id === s.activeId)?.title || "新对话";
-  return <div className="app-shell"><Sidebar /><main className="main-stage"><header className="topbar"><div className="topbar-left"><button className="icon-button mobile-only" title="打开导航" aria-label="打开导航" onClick={() => useApp.setState({ sidebar: true })}><Menu size={20} /></button>{s.collapsed && <button className="icon-button desktop-only" title="展开导航" aria-label="展开导航" onClick={s.toggleSidebar}><PanelLeft size={19} /></button>}<span>{s.view === "library" ? "资料目录" : s.activeId ? title : "学生手册问答"}</span></div><span className="edition-label"><span className={`service-dot ${s.health?.model_configured ? "online" : ""}`} /><span>{s.sources.find(source => source.id === s.sourceId)?.title || "全部校园资料"}</span></span></header>
+  return <div className="app-shell"><Sidebar /><main className="main-stage"><header className="topbar"><div className="topbar-left"><button className="icon-button mobile-only" title="打开导航" aria-label="打开导航" onClick={() => useApp.setState({ sidebar: true })}><Menu size={20} /></button>{s.collapsed && <button className="icon-button desktop-only" title="展开导航" aria-label="展开导航" onClick={s.toggleSidebar}><PanelLeft size={19} /></button>}<span>{s.view === "library" ? "资料目录" : s.activeId ? title : "校园问答"}</span></div><span className="edition-label"><span className={`service-dot ${s.health?.model_configured ? "online" : ""}`} /><span>{s.sources.find(source => source.id === s.sourceId)?.title || "全部校园资料"}</span></span></header>
     {!s.ready ? <div className="connection-state"><LoaderCircle className="spin" size={24} /><p>正在连接校园资料</p></div> : s.error ? <div className="connection-state"><BookOpen size={30} /><h2>暂时无法连接服务</h2><p>{s.error}</p><button className="primary-button" onClick={() => void s.init()}>重新连接</button></div> : <>
       <div className="main-scroll" ref={scroll} onScroll={onScroll}>{s.view === "library" ? <Library /> : !s.messages.length ? <Home /> : <div className="transcript">{s.hasMore && <button className="text-button older-button" onClick={() => void s.loadOlder()}>更早的消息</button>}{s.messages.map((m, i) => m.role === "user" ? <div className="user-message" key={m.id}><div>{m.content}</div></div> : <Answer key={m.id} message={m} live={s.streaming && i === s.messages.length - 1} retry={s.messages[i - 1]?.content} />)}</div>}</div>
       {jump && s.view === "chat" && s.messages.length > 0 && <button className="jump-button icon-button" aria-label="回到最新消息" title="回到最新消息" onClick={() => { stick.current = true; scroll.current?.scrollTo({ top: scroll.current.scrollHeight, behavior: "smooth" }); }}><ArrowDown size={18} /></button>}

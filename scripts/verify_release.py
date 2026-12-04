@@ -1,23 +1,44 @@
-"""Check source integrity, generated artifacts and accidental key exposure."""
+"""Check source integrity, generated artifacts and accidental key exposure.
+
+Does not call any model or spend API quota. Reads SOURCE_ROOT and PROVIDER_CONFIG_FILE
+from environment or .env (falling back to parent directory) to compare hashes and scan
+deliverables without printing secret values. Writes artifacts/release-integrity.json.
+"""
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
 from dotenv import dotenv_values
 
-ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ROOT = Path(__file__).resolve().parents[1]
+ROOT = DEFAULT_ROOT
 
 
 def main():
+    env_values = dotenv_values(ROOT / ".env", interpolate=False)
+    use_process_env = ROOT == DEFAULT_ROOT
+    source_root = Path(
+        (os.environ.get("SOURCE_ROOT") if use_process_env else None)
+        or env_values.get("SOURCE_ROOT")
+        or ROOT.parent
+    )
+    provider_file = Path(
+        (os.environ.get("PROVIDER_CONFIG_FILE") if use_process_env else None)
+        or env_values.get("PROVIDER_CONFIG_FILE")
+        or (ROOT.parent / "deepseek.txt")
+    )
     manifest = json.loads((ROOT / "knowledge/build_manifest.json").read_text(encoding="utf-8"))
     changed_sources = [name for name, expected in manifest["sources"].items()
-                       if hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest() != expected]
+                       if not (source_root / name).is_file()
+                       or hashlib.sha256((source_root / name).read_bytes()).hexdigest() != expected]
     changed_artifacts = [name for name, expected in manifest["artifacts"].items()
-                         if hashlib.sha256((ROOT / "knowledge" / name).read_bytes()).hexdigest() != expected]
-    secrets = [value.encode() for file in [ROOT.parent / "deepseek.txt", ROOT / ".env", ROOT / ".env.docker"] if file.is_file()
+                         if not (ROOT / "knowledge" / name).is_file()
+                         or hashlib.sha256((ROOT / "knowledge" / name).read_bytes()).hexdigest() != expected]
+    secrets = [value.encode() for file in [provider_file, ROOT / ".env", ROOT / ".env.docker"] if file.is_file()
                for name, value in dotenv_values(file, interpolate=False).items()
                if value and any(key in name for key in ("KEY", "SECRET", "TOKEN", "PASSWORD")) and len(value) > 16]
     leaks = []

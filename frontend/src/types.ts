@@ -14,6 +14,9 @@ export type StreamEvent =
   | { type: "delta"; text: string }
   | { type: "citation"; citation: Citation }
   | Step
+  // Emitted only when the request advertises the corresponding phone tool.
+  | { type: "tool_request"; call_id: string; step_id: string; name: string; label: string; arguments: Record<string, unknown>; requires_confirmation: boolean }
   | { type: "answer_final"; content: string; citations: Citation[]; status: string }
   | { type: "error"; message: string }
-  | { type: "done"; message_id: string; content: string; citations: Citation[]; steps: Step[]; status: string };
+  // Opted-in phone clients can receive status "waiting_tool" before continuing in another stream.
+  | { type: "done"; message_id: string; content: string; citations: Citation[]; steps: Step[]; status: string; saved?: boolean };

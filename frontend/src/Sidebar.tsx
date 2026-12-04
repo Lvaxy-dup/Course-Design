@@ -20,7 +20,7 @@ export default function Sidebar() {
   return <>
     {s.sidebar && <button className="sidebar-backdrop" aria-label="关闭导航" onClick={() => useApp.setState({ sidebar: false })} />}
     <aside className={`sidebar ${s.sidebar ? "is-open" : ""} ${s.collapsed ? "is-collapsed" : ""}`}>
-      <div className="brand-row"><button className="brand" onClick={s.newChat}><Emblem size={26} /><span>徐海<span className="brand-small">学生手册</span></span></button>
+      <div className="brand-row"><button className="brand" onClick={s.newChat}><Emblem size={26} /><span>徐海<span className="brand-small">校园助手</span></span></button>
         <button className="icon-button mobile-only" title="收起导航" aria-label="收起导航" onClick={() => useApp.setState({ sidebar: false })}><PanelLeftClose size={18} /></button>
         <button className="icon-button desktop-only" title="收起导航" aria-label="收起导航" onClick={s.toggleSidebar}><PanelLeftClose size={18} /></button></div>
       <button className="new-chat" onClick={s.newChat}><Plus size={18} /><span>新对话</span><PencilLine size={15} /></button>

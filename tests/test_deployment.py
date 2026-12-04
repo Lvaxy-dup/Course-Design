@@ -126,6 +126,32 @@ class SecretSetupTests(unittest.TestCase):
                         self.assertEqual(report["key_exposure_paths"], [name])
                         path.unlink()
 
+    def test_release_scan_uses_dotenv_source_and_provider_paths(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            root = base / "repo"
+            ext_sources = base / "external_sources"
+            ext_sources.mkdir(parents=True)
+            (root / "knowledge").mkdir(parents=True)
+            sample = b"sample-pdf-bytes"
+            (ext_sources / "sample.pdf").write_bytes(sample)
+            digest = hashlib.sha256(sample).hexdigest()
+            (root / "knowledge/build_manifest.json").write_text(
+                json.dumps({"sources": {"sample.pdf": digest}, "artifacts": {}}), encoding="utf-8"
+            )
+            secret = "synthetic-provider-key-abcdefghijklmnopqrstuvwxyz"
+            key_file = base / "custom_provider.txt"
+            key_file.write_text(f"OPENAI_API_KEY={secret}\n", encoding="utf-8")
+            (root / ".env").write_text(
+                f"SOURCE_ROOT={ext_sources.as_posix()}\nPROVIDER_CONFIG_FILE={key_file.as_posix()}\n", encoding="utf-8"
+            )
+            with patch.object(verify_release, "ROOT", root), redirect_stdout(io.StringIO()):
+                self.assertEqual(verify_release.main(), 0)
+                (root / "README.md").write_text(f"leaked {secret}", encoding="utf-8")
+                self.assertEqual(verify_release.main(), 1)
+                report = json.loads((root / "artifacts/release-integrity.json").read_text(encoding="utf-8"))
+                self.assertEqual(report["key_exposure_paths"], ["README.md"])
+
     def test_secrets_are_random_url_safe_and_literal(self):
         key = "test-only-key-${NOT_INTERPOLATED}-'quote'"
         first = dotenv_values(stream=io.StringIO(make_config(ROOT, key)), interpolate=False)

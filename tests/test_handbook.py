@@ -4,11 +4,14 @@ import json
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 from dotenv import dotenv_values
 
+from handbook import __main__ as handbook_cli
 from handbook.build import Builder, digest, outline, parse_toc
 from handbook.store import KnowledgeStore
 from handbook.tables import compact, parse_table, split_units
@@ -71,6 +74,27 @@ class TableTests(unittest.TestCase):
         self.assertEqual((article["start"], article["end"]), (2, 7))
         self.assertEqual(exception["parent_id"], article["id"])
         self.assertEqual(exception["title_path"], ["第一章 总则", "第一条 申请条件", "二、例外情况"])
+
+
+class HandbookCliTests(unittest.TestCase):
+    def test_build_source_root_precedence(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(handbook_cli, "ROOT", Path(temp)):
+            root = Path(temp)
+            (root / ".env").write_text("SOURCE_ROOT=dotenv-source\n", encoding="utf-8")
+            for env, extra, expected in (
+                ({"SOURCE_ROOT": "env-source"}, ["--source-root", "explicit-source"], Path("explicit-source")),
+                ({"SOURCE_ROOT": "env-source"}, [], Path("env-source")),
+                ({}, [], Path("dotenv-source")),
+            ):
+                with self.subTest(expected=expected), patch.dict(os.environ, env, clear=True), patch.object(
+                    handbook_cli, "Builder"
+                ) as builder, patch("sys.argv", ["handbook", "build", *extra]), redirect_stdout(StringIO()):
+                    builder.return_value.prepare.return_value.write.return_value = {}
+                    self.assertEqual(handbook_cli.main(), 0)
+                    builder.assert_called_once_with(expected)
+            (root / ".env").unlink()
+            with patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(handbook_cli.default_source_root(), root.parent)
 
 
 class PreparedDataTests(unittest.TestCase):
@@ -221,6 +245,17 @@ class PreparedDataTests(unittest.TestCase):
 
     def test_regex_is_not_executed(self):
         self.assertEqual(self.store.search_text("(?s).*" )["total"], 0)
+
+    def test_search_rejects_section_from_another_source(self):
+        with self.assertRaisesRegex(ValueError, "Section does not belong to the requested source"):
+            self.store.search_text("奖学金", source_id="competitions_2024", section_id="student_2026_09")
+
+    def test_tool_call_does_not_treat_internal_key_error_as_missing_file(self):
+        with patch.object(self.store, "list_catalog", side_effect=KeyError("missing internal field")):
+            with self.assertRaises(KeyError):
+                HandbookTools(self.store).call("list_catalog", {})
+        with patch.object(self.store, "list_catalog", side_effect=FileNotFoundError):
+            self.assertEqual(HandbookTools(self.store).call("list_catalog", {})["error"], "knowledge_unavailable")
 
     def test_allowlist_applies_to_all_tools_and_metadata(self):
         store = KnowledgeStore(self.output, allowed_source_ids=["student_2026"])

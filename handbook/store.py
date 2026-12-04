@@ -9,9 +9,13 @@ from pathlib import Path
 from handbook.tables import compact, visible_text
 
 
+class HandbookRequestError(ValueError):
+    """Invalid query input, distinct from an unexpected data or code error."""
+
+
 def integer(value, name: str, minimum: int, maximum: int) -> int:
     if type(value) is not int or not minimum <= value <= maximum:
-        raise ValueError(f"{name} must be an integer in [{minimum}, {maximum}]")
+        raise HandbookRequestError(f"{name} must be an integer in [{minimum}, {maximum}]")
     return value
 
 
@@ -47,13 +51,19 @@ class KnowledgeStore:
             raise ValueError("Knowledge artifacts changed; finish rebuilding and reopen the store")
         return json.loads(data)
 
+    def load_shuttle(self):
+        return self._load("shuttle.json")
+
     def _section(self, section_id: str):
         if not isinstance(section_id, str) or section_id not in self.sections:
-            raise ValueError("Unknown or unavailable section ID")
+            raise HandbookRequestError("Unknown or unavailable section ID")
         return self.sections[section_id]
 
     def _source(self, source_id: str, as_of: str | None):
-        target = date.fromisoformat(as_of) if as_of is not None else datetime.now(timezone(timedelta(hours=8))).date()
+        try:
+            target = date.fromisoformat(as_of) if as_of is not None else datetime.now(timezone(timedelta(hours=8))).date()
+        except ValueError as exc:
+            raise HandbookRequestError(str(exc)) from exc
         source = self.sources[source_id]
         start, end = source["effective_from"], source["effective_until"]
         status = "not_established"
@@ -67,18 +77,18 @@ class KnowledgeStore:
         integer(offset, "offset", 0, 1_000_000)
         integer(limit, "limit", 1, 50)
         if source_id is not None and source_id not in self.allowed:
-            raise ValueError("Unknown or unavailable source ID")
+            raise HandbookRequestError("Unknown or unavailable source ID")
         if section_id is not None:
             section = self._section(section_id)
             if source_id is not None and section["source_id"] != source_id:
-                raise ValueError("Section does not belong to the requested source")
+                raise HandbookRequestError("Section does not belong to the requested source")
             document = self._load(section["path"])
             entries = document["subsections"]
         else:
             entries = [s for s in self.sections.values() if source_id is None or s["source_id"] == source_id]
         if query is not None:
             if not isinstance(query, str) or not 1 <= len(query.strip()) <= 100:
-                raise ValueError("query must contain 1 to 100 characters")
+                raise HandbookRequestError("query must contain 1 to 100 characters")
             needle = compact(query).casefold()
             entries = [s for s in entries if needle in compact(s["title"] + s.get("description", "")).casefold()
                        or any(compact(k).casefold() in needle for k in s.get("keywords", []))]
@@ -95,7 +105,7 @@ class KnowledgeStore:
         if subsection_id is not None:
             subsection = next((s for s in document["subsections"] if s["id"] == subsection_id), None)
             if not subsection:
-                raise ValueError("Unknown subsection ID")
+                raise HandbookRequestError("Unknown subsection ID")
             start, end = subsection["start"], subsection["end"]
         cursor = start if cursor is None else integer(cursor, "cursor", start, end)
         blocks = []
@@ -123,14 +133,18 @@ class KnowledgeStore:
 
     def search_text(self, query, source_id=None, section_id=None, offset=0, limit=10, as_of=None):
         if not isinstance(query, str) or not 1 <= len(query.strip()) <= 100:
-            raise ValueError("query must contain 1 to 100 characters")
+            raise HandbookRequestError("query must contain 1 to 100 characters")
         integer(offset, "offset", 0, 1_000_000)
         integer(limit, "limit", 1, 30)
         if source_id is not None and source_id not in self.allowed:
-            raise ValueError("Unknown or unavailable source ID")
-        sections = [self._section(section_id)] if section_id is not None else list(self.sections.values())
-        if source_id is not None:
-            sections = [s for s in sections if s["source_id"] == source_id]
+            raise HandbookRequestError("Unknown or unavailable source ID")
+        if section_id is not None:
+            section = self._section(section_id)
+            if source_id is not None and section["source_id"] != source_id:
+                raise HandbookRequestError("Section does not belong to the requested source")
+            sections = [section]
+        else:
+            sections = [s for s in self.sections.values() if source_id is None or s["source_id"] == source_id]
         needle = compact(query).casefold()
         matches = []
         for section in sections:

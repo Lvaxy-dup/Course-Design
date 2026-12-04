@@ -76,7 +76,7 @@ async function main() {
     await page.locator('.conversation-row.active').hover();
     await page.locator('.conversation-row.active').getByRole('button', { name: /^删除/ }).click();
     await page.getByRole('button', { name: '删除', exact: true }).click();
-    await page.getByRole('heading', { name: '徐海 · 学生手册' }).waitFor();
+    await page.getByRole('heading', { name: '徐海校园助手' }).waitFor();
     assert.equal(await page.locator('.answer').count(), 0);
     results.greeting_and_delete = true;
 

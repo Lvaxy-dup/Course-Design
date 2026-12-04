@@ -1,7 +1,7 @@
 """Model-independent tool definitions; the caller owns authorization and execution."""
 from __future__ import annotations
 
-from handbook.store import KnowledgeStore
+from handbook.store import HandbookRequestError, KnowledgeStore
 
 STRING = {"type": "string"}
 AS_OF = {"type": "string", "description": "问题针对的日期 YYYY-MM-DD；不填按中国标准时间今天判断资料日期范围。"}
@@ -35,7 +35,7 @@ class HandbookTools:
             return {"error": "invalid_arguments", "message": "工具参数必须是对象。"}
         try:
             return self.handlers[name](**arguments)
-        except (ValueError, TypeError) as exc:
+        except (HandbookRequestError, TypeError) as exc:
             return {"error": "invalid_request", "message": str(exc)}
-        except (OSError, KeyError):
+        except OSError:
             return {"error": "knowledge_unavailable", "message": "知识文件缺失或构建未完成，请检查数据构建结果。"}

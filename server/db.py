@@ -39,6 +39,27 @@ class Message(Base):
     __table_args__ = (UniqueConstraint("conversation_id", "request_id", "role"), Index("ix_conversation_created", "conversation_id", "created_at"))
 
 
+class PendingToolTurn(Base):
+    __tablename__ = "pending_tool_turns"
+    conversation_id: Mapped[str] = mapped_column(String(36), ForeignKey("conversations.id", ondelete="CASCADE"), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(36))
+    message_id: Mapped[str] = mapped_column(String(36))
+    source_id: Mapped[str | None] = mapped_column(String(80))
+    client_tools: Mapped[list] = mapped_column(JSON)
+    client_context: Mapped[dict] = mapped_column(JSON)
+    messages: Mapped[list] = mapped_column(JSON)
+    pending_calls: Mapped[list] = mapped_column(JSON)
+    citations: Mapped[list] = mapped_column(JSON)
+    steps: Mapped[list] = mapped_column(JSON)
+    warnings: Mapped[dict] = mapped_column(JSON)
+    usage: Mapped[dict] = mapped_column(JSON)
+    round_index: Mapped[int] = mapped_column(Integer)
+    call_count: Mapped[int] = mapped_column(Integer)
+    context_chars: Mapped[int] = mapped_column(Integer)
+    nudged: Mapped[bool] = mapped_column(Boolean)
+    created_at: Mapped[float] = mapped_column(Float)
+
+
 def conversation_dict(row: Conversation):
     return {"id": row.id, "title": row.title, "created_at": row.created_at, "updated_at": row.updated_at, "generating": bool(row.active_turn)}
 
@@ -142,10 +163,74 @@ class Database:
                 Message.role == "assistant").values(content=content, status=status, citations=citations, steps=steps))
         return True
 
+    async def pause_turn(self, conv_id, request_id, message_id, snapshot, wait_ttl):
+        async with self.sessions.begin() as session:
+            owned = await session.execute(update(Conversation).where(
+                Conversation.id == conv_id, Conversation.active_turn == request_id,
+                Conversation.lease_until >= self.epoch(), Conversation.cancel_requested.is_(False),
+            ).values(lease_until=self.epoch() + wait_ttl, updated_at=time.time()))
+            if not owned.rowcount:
+                return False
+            await session.execute(delete(PendingToolTurn).where(PendingToolTurn.conversation_id == conv_id))
+            session.add(PendingToolTurn(conversation_id=conv_id, request_id=request_id, message_id=message_id,
+                                        created_at=self.epoch(), **snapshot))
+            await session.execute(update(Message).where(Message.id == message_id).values(
+                content="", status="waiting_tool", citations=snapshot["citations"], steps=snapshot["steps"],
+            ))
+        return True
+
+    async def pending_calls(self, owner, conv_id):
+        async with self.sessions() as session:
+            return await session.scalar(select(PendingToolTurn.pending_calls).join(
+                Conversation, PendingToolTurn.conversation_id == Conversation.id,
+            ).where(
+                Conversation.id == conv_id, Conversation.owner == owner,
+                Conversation.active_turn == PendingToolTurn.request_id,
+                Conversation.lease_until >= self.epoch(), Conversation.cancel_requested.is_(False),
+            ))
+
+    async def take_pending_turn(self, owner, conv_id, turn_ttl, call_ids):
+        async with self.sessions.begin() as session:
+            # Serialize all transitions on the conversation row before reading the pending snapshot.
+            # A conditional write also takes SQLite's writer lock before any read in this transaction.
+            request_id = await session.scalar(update(Conversation).where(
+                Conversation.id == conv_id, Conversation.owner == owner, Conversation.active_turn.is_not(None),
+                Conversation.lease_until >= self.epoch(), Conversation.cancel_requested.is_(False),
+            ).values(lease_until=Conversation.lease_until).returning(Conversation.active_turn))
+            if request_id is None:
+                return None
+            pending = await session.get(PendingToolTurn, conv_id)
+            if pending is None or pending.request_id != request_id or {call["call_id"] for call in pending.pending_calls} != call_ids:
+                return None
+            # Recheck the deadline after locking in case another transaction held the row.
+            renewed = await session.execute(update(Conversation).where(
+                Conversation.id == conv_id, Conversation.lease_until >= self.epoch(),
+            ).values(lease_until=self.epoch() + turn_ttl, updated_at=time.time()))
+            if not renewed.rowcount:
+                return None
+            await session.execute(update(Message).where(Message.id == pending.message_id).values(status="generating"))
+            await session.delete(pending)
+        return pending
+
     async def stop(self, owner, conv_id):
         async with self.sessions.begin() as session:
-            return (await session.execute(update(Conversation).where(Conversation.id == conv_id, Conversation.owner == owner)
-                .values(cancel_requested=True))).rowcount > 0
+            row = (await session.execute(update(Conversation).where(
+                Conversation.id == conv_id, Conversation.owner == owner,
+            ).values(cancel_requested=True).returning(Conversation.active_turn))).one_or_none()
+            if row is None:
+                return False
+            request_id = row.active_turn
+            if request_id is not None:
+                removed = await session.execute(delete(PendingToolTurn).where(
+                    PendingToolTurn.conversation_id == conv_id, PendingToolTurn.request_id == request_id,
+                ))
+                if removed.rowcount:
+                    await session.execute(update(Conversation).where(Conversation.id == conv_id)
+                                          .values(active_turn=None, lease_until=0, cancel_requested=False))
+                    await session.execute(update(Message).where(
+                        Message.conversation_id == conv_id, Message.request_id == request_id, Message.status == "waiting_tool",
+                    ).values(status="cancelled", content="生成已停止。"))
+        return True
 
     async def cancelled(self, conv_id, request_id):
         async with self.sessions() as session:
@@ -158,8 +243,10 @@ class Database:
                 Conversation.active_turn.is_not(None), Conversation.lease_until < self.epoch())
                 .values(active_turn=None, cancel_requested=False, lease_until=0))
             if result.rowcount:
-                await session.execute(update(Message).where(Message.conversation_id == conv_id, Message.status == "generating")
-                    .values(status="failed", content="上次生成已中断，请重新提问。"))
+                await session.execute(delete(PendingToolTurn).where(PendingToolTurn.conversation_id == conv_id))
+                await session.execute(update(Message).where(
+                    Message.conversation_id == conv_id, Message.status.in_(("generating", "waiting_tool")),
+                ).values(status="failed", content="上次生成已中断，请重新提问。"))
 
     async def feedback(self, owner, message_id, value):
         async with self.sessions.begin() as session:
