@@ -10,11 +10,12 @@
 |---|---|---|---|---|
 | `dev.ps1` | 在后台启动本机后端（8010）和前端（5173），返回两个进程号；端口被占就拒绝启动；日志写到 `.runtime/` | 启动不花钱；但后端连的是真实模型，在网页里提问就花钱 | 后端读（开发模式经 `PROVIDER_CONFIG_FILE`） | 本机 |
 | `load_test.py` | 压测（模拟很多人同时访问）：临时起一个本机服务 + 临时 SQLite + 假模型，测并发读取、32 个生成名额、停止和断线清理。要本机有 `knowledge/`。结果写 `artifacts/load-test.json` | 不花钱 | 不读 | 本机 |
-| `live_qa.py` | 真实模型验收：对运行中的后端（`--base`，默认 `http://127.0.0.1:8010`）问 8 个问题，检查闲聊不调工具、制度问题引用了对的章节。结果写 `artifacts/live-qa.json` | **花钱**：8 轮问答；`--cases N` 只跑前 N 条 | 脚本不读，后端读 | 本机，先启动后端 |
+| `eval_suite.py` | 54 题校园助手评测集（覆盖闲聊、手册、班车、10 项手机只读工具、跨源多跳、2 项确认操作）。默认离线用假模型与合成手机回传跑通全链路，结果写 `artifacts/eval-report.json` | 默认不花钱；加 `--live` 才调真实模型 | 默认不读 | 本机 |
+| `live_qa.py` | 对运行中的后端（`--base` 默认 `http://127.0.0.1:8010`）问 9 个问题，检查闲聊、制度引用、班车工具和过期提醒。结果写入 `artifacts/live-qa.json` | **花钱**，默认 9 轮问答。用 `--cases N` 只跑前 N 条 | 脚本不读，后端读 | 本机，先启动后端 |
 | `browser_test.cjs` | 浏览器验收（`npm run test:e2e`）：用 Playwright（自动操作浏览器的工具）点网页、截图，结果写 `artifacts/` | **花钱**：每次都发一句「你好！」；加 `--live` 再问一条手册问题 | 脚本不读，后端读 | 本机，先启动前后端 |
 | `probe_provider.py` | 检查模型接口通不通：查模型列表，再调 2 次模型（一次带工具，一次只回 OK） | **花钱**（少量） | 读（经 `Settings.load()`） | 本机 |
 | `configure_docker.py` | 生成服务器的 `.env.docker`：核对 3 份公开 PDF 的哈希，拿到模型 Key，再生成 5 个随机密钥（数据库、Redis、会话签名、运维令牌） | 不花钱，不联网 | Key 从环境变量 `OPENAI_API_KEY` 或隐藏输入拿，写进 `.env.docker` | **只在服务器** |
-| `verify_release.py` | 发布前自检：原始资料和 `knowledge/` 有没有被改；密钥有没有混进仓库文件和前端打包结果。结果写 `artifacts/release-integrity.json` | 不花钱 | 读（只拿来比对，不打印） | 本机（现在有问题，见第 7 条） |
+| `verify_release.py` | 发布前自检：按 `SOURCE_ROOT` 和 `PROVIDER_CONFIG_FILE`（或 `.env`）核对原始资料和 `knowledge/` 哈希，扫描密钥是否混进仓库文件和前端打包结果。结果写 `artifacts/release-integrity.json` | 不花钱 | 读（只拿来比对，不打印） | 本机 |
 
 常用跑法（在仓库根目录）：
 
@@ -48,7 +49,7 @@ cd frontend && npm run test:e2e                           # 花钱，先问用�
    - `live-qa.json` 里有完整的模型回答，同样不能提交。
 7. **路径从配置读，不假设目录结构。**
    - 找原始资料用 `SOURCE_ROOT`，找密钥文件用 `PROVIDER_CONFIG_FILE`（或者直接用 `Settings.load()`）。
-   - 反面例子：`verify_release.py` 写死了「原始资料和 `deepseek.txt` 在仓库的上一级目录」，这是仓库还放在 `E:\chat.lovexh.me\student-handbook` 时的习惯。搬到 `E:\APP\XHAgent` 后，上一级是 `E:\APP`，找不到原始资料就会报错，也扫不到真正的 Key。修好之前别拿它当发布检查。
+   - 历史教训：`verify_release.py` 早期曾写死「原始资料和 `deepseek.txt` 在仓库上一级目录」，搬到 `E:\APP\XHAgent` 后会找不到文件；现已修复为优先读取环境变量和 `.env` 中的 `SOURCE_ROOT`、`PROVIDER_CONFIG_FILE`。新脚本照此处理。
 8. **新脚本开头写说明。**Python 写 docstring（文件开头的说明字符串），其他语言写注释，讲清：
    - 用途；花不花钱、大概调几轮模型；读不读密钥；
    - 要什么前提（运行中的后端、本机 `knowledge/`、`SOURCE_ROOT`）；会写哪些文件。

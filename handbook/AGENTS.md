@@ -2,7 +2,7 @@
 
 > 全局规约见根目录 [`AGENTS.md`](../AGENTS.md)，评审清单见 [`review/`](../review/README.md)。本文件只写在这个目录里干活要守的规矩。
 
-这个模块做两件事：把学校的原始资料（OCR 识别出的 Markdown / JSON，加上 PDF）整理成 `knowledge/`；再提供 3 个**只读**工具，让模型「先看目录，再按需读原文」。它只用 Python 标准库，不依赖 `server/`。
+这个模块把学校的原始资料（OCR 识别出的 Markdown / JSON，加上 PDF）整理成 `knowledge/`，并提供 3 个**只读**工具供模型按目录读原文。知识库实现只用 Python 标准库。构建命令默认路径读取使用已安装的 `python-dotenv`。
 
 ## 这个目录有什么
 
@@ -17,14 +17,14 @@
 和本模块相关、但不在这个目录的：
 - `knowledge/`：构建产物，不入库。后端启动时用 `KnowledgeStore` 加载。
 - `skills/student-handbook/SKILL.md`：写给模型看的「资料说明和工具语义」。`server/app.py` 读进来，`server/agent.py` 去掉开头的 YAML 后放进系统提示词。
-- 调用方：`server/agent.py`（模型调工具，裁剪结果、生成引用）；`server/app.py` 的 `/api/knowledge/catalog`、`/api/knowledge/sections/{section_id}`（网页读原文，直接调 `KnowledgeStore`）。
+- 模型经 `server/tools/handbook_tools.py` 调手册工具，`server/agent.py` 裁剪给模型的结果并生成引用。网页经 `server/app.py` 的 `/api/knowledge/catalog`、`/api/knowledge/sections/{section_id}` 直接读 `KnowledgeStore`。
 
 ## 规约
 
 1. **`knowledge/` 不入库，用命令生成。**
    - 为什么：仓库公开，`knowledge/` 里有教师版全文，`catalog.json` 等汇总文件也混着教师版。`.gitignore` 已写 `/knowledge/`。
    - 生成：`./.venv/Scripts/python.exe -m handbook --knowledge <输出目录> build --source-root <原始资料目录>`。`--knowledge` 必须写在 `build` 前面，不写就输出到仓库的 `knowledge/`。
-   - `--source-root` 不写时是仓库的上一级目录，**不读 `SOURCE_ROOT`**。本机资料在 `E:/chat.lovexh.me`，要显式写上。
+   - 省略 `--source-root` 时，先查环境变量 `SOURCE_ROOT`，再查项目根目录 `.env` 的同名设置，最后用仓库上一级目录。本机资料路径已写在 `.env`。
    - 临时输出只放 `artifacts/` 下面或仓库外。`.gitignore` 只忽略 `/knowledge/`，建个 `knowledge-new/` 就可能被提交上去。
 2. **原始资料只读。**`Builder` 只读不写，并把每个输入文件的 SHA-256 记进清单的 `sources`。`Builder.write` 写之前再核对一遍，资料中途被改就报错；也拒绝把输出写进资料目录（`test_no_output_over_source_or_untracked_file`）。
 3. **构建宁可失败，不猜。**
@@ -47,21 +47,21 @@
    - 每个工具对应 `KnowledgeStore` 的同名方法（`HandbookTools` 按名字 `getattr` 取），不写文件、不联网。
    - `HandbookTools.call` 不按 Schema 校验，直接 `**arguments` 传给方法。所以方法的每个参数模型都碰得到：范围要在方法里自己查（参照 `integer()`），也不准加能扩大权限的参数。多传参数会变成 `TypeError`，被挡成错误。
    - `section_id` 只认目录里的 ID，不认文件路径；`search_text` 是字面匹配，不执行正则（`test_invalid_arguments_and_path_traversal`、`test_regex_is_not_executed`）。
-8. **定义和实现一一对应；出错返回 `{"error": ...}`，不抛异常。**
+8. **定义和实现一一对应，已知错误返回 `{"error": ...}`。**
    - `TOOL_DEFINITIONS` 每项有 `name`、`description`、`input_schema`，`additionalProperties` 都是 `False`（`test_tool_definitions_match_dispatcher`）。
-   - `HandbookTools.call` 的错误码：`unknown_tool`、`invalid_arguments`（参数不是对象）、`invalid_request`（`ValueError` / `TypeError`）、`knowledge_unavailable`（`OSError` / `KeyError`）。为什么：模型看到错误能自己改参数重试，一轮对话不会因此中断。
+   - `HandbookTools.call` 返回 `unknown_tool`、`invalid_arguments`（参数不是对象）、`invalid_request`（`HandbookRequestError` 或 `TypeError`）或 `knowledge_unavailable`（`OSError`）。模型可以据此调整参数。内部 `KeyError` 等意外错误会交给调用方处理。
    - 改了工具行为或返回字段，同一次改动里更新 `SKILL.md` 和 `README.md` 的「三个工具」。
 9. **不用向量检索：目录导航 + 按需阅读。**
    - 可读目录直接写进系统提示词；模型按 ID 读整段原文，`search_text` 只做导航。
    - 为什么：资料只有几十份制度，放得下目录；按整段、整表读，条件和例外不会被切掉，引用能落到原文块。不要引入 Embedding（把文字变成向量做相似度搜索）或向量库；表格整张返回，不截断（`test_large_table_is_not_truncated`）。
 10. **返回字段只加不删。**`read_section` 的结果被 `server/agent.py` 用来生成引用，引用经 SSE 发给网页和 App；网页阅读器也直接读它（`frontend/src/types.ts` 的 `DocumentRead`）。删字段、改名会让老客户端坏掉。
-11. **接入 `server/tools/` 注册表时（计划第 1 阶段，目录还没建），本模块保持这些不变：**
+11. **注册表与手册模块的边界。**
     - `handbook/` 不 import `server/`；注册表去包装 `HandbookTools`，不在 `server/` 里另写一份实现。
-    - 工具名不变：`server/agent.py` 按名字定中文标签、`read_section` 的字数上限和引用；`tests/fake_provider.py` 的默认剧本也写死了 `list_catalog`、`read_section`。
-    - `TOOL_DEFINITIONS` 保持和模型厂商无关的格式（`input_schema`）。转成 OpenAI 的 `function` / `parameters` 格式由调用方做，现在在 `HandbookAgent.__init__`。
+    - 工具名沿用已有约定。`server/tools/handbook_tools.py` 管理步骤标签、`read_section` 的服务端字数上限和本轮资料范围，`server/agent.py` 根据正文生成引用。
+    - `TOOL_DEFINITIONS` 沿用与模型厂商无关的格式（`input_schema`）。注册表转成 OpenAI 的 `function` 和 `parameters`。
     - 白名单仍在 `KnowledgeStore` 里生效。注册表只能再收窄，不能绕开。
 12. **改了本模块要跑的测试。**
-    - `tests.test_handbook`（31 项）：`TableTests` 8 项不需要资料；`PreparedDataTests` 23 项会在临时目录完整构建一次，需要原始资料（先读环境变量 `SOURCE_ROOT`，再读 `.env`）。
+    - `tests.test_handbook` 有 34 项。`TableTests` 和 `HandbookCliTests` 共 9 项直接运行。`PreparedDataTests` 25 项会用 `SOURCE_ROOT` 指定的原始资料在临时目录构建知识库。
     - `tests.test_server` 用本机 `knowledge/`。改了 `build.py` 的输出，要先重建本机 `knowledge/` 才测得到。
     - 最后全量跑：`./.venv/Scripts/python.exe -m unittest discover -s tests -q`。
 

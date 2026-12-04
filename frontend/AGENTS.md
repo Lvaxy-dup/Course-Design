@@ -46,7 +46,7 @@ npm run build    # 类型检查 + 打包到 dist/，不花钱
    - 不准在前端拼来源、猜页码、补引用。理由：后端只把模型这一轮真正读过的原文算作引用，前端加的就可能是编的。
    - 查阅步骤的文字（`Step` 的 `label`、`title`）也由后端给，前端只显示。
 5. **模型写的内容当不可信文本。**只经 `react-markdown` 渲染；不用 `dangerouslySetInnerHTML`，不加允许原始 HTML 的插件（如 `rehype-raw`）。理由：模型可能写出 `<script>`，当 HTML 插进页面就是 XSS（跨站脚本攻击）。
-6. **网页不发 `client_tools` 字段（计划第 4 节，后端还没实现）。**按计划，App 用这个字段声明自己能执行哪些手机工具。网页执行不了，所以 `stream()` 的请求体保持只有 `request_id`、`message`、`source_id`，后端就不会让模型对网页调手机工具。
+6. **网页使用公共资料工具。**网页的 `stream()` 继续只发 `request_id`、`message` 和 `source_id`。只有声明了对应 `client_tools` 的请求才会收到 `tool_request`。
 7. **只用来源和许可清楚的素材。**
    - 仓库公开，`public/` 里的文件等于对外分发。Anthropic Serif 字体就因授权不明，已从代码和全部 git 历史中删掉。
    - 现在只用系统字体（`style.css` 的 `--font-sans`、`--font-display`、`--font-mono`）。不准加字体文件；`DESIGN.md` 里写的 Copernicus、Tiempos、StyreneB 不是开源字体，不能拿来用。

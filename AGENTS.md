@@ -26,9 +26,10 @@
 | `AGENTS.md`（本文件） | 总规约：边界、架构、开发流程、红线、环境 |
 | `server/` `handbook/` `frontend/` `tests/` `scripts/` `deploy/` 下的 `AGENTS.md` | 模块规约：在这个目录干活要守的规矩 |
 | [`review/`](review/README.md) | 评审规范：总则、7 份分类清单、评审记录 `records/` |
-| `CLAUDE.md` | Claude Code 的入口，内容就是引用本文件 |
+| `CLAUDE.md`、`.claude/` | Claude Code 入口、权限围栏（`settings.json`）与 `/review` 命令 |
 | [`docs/XHAGENT_PLAN.md`](docs/XHAGENT_PLAN.md) | 计划、阶段进度表、更新记录 |
-| `README.md`、`docs/WORKING_STATE.md`、`docs/ACCEPTANCE.md`、`docs/DEPLOYMENT.md`、`docs/DOCKER_DEPLOYMENT.md` | 「学生手册问答」时期的旧文档，描述现有代码时仍然有效 |
+| [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md)、[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)、[`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) | 课设需求规格（用例图）、架构与详细设计（类图/时序图/表设计）、测试与评测报告 |
+| `README.md`、`docs/WORKING_STATE.md`、`docs/ACCEPTANCE.md`、`docs/DEPLOYMENT.md`、`docs/DOCKER_DEPLOYMENT.md` | 文档总导航，以及「学生手册问答」时期延续至今的运行与部署说明 |
 
 ## 3. 和徐小助 App 的边界（重要）
 
@@ -47,8 +48,9 @@
 
 | 路径 | 作用 |
 |---|---|
-| `server/app.py` | FastAPI 路由：会话、对话历史、SSE 流式问答 `POST /api/conversations/{id}/stream` |
-| `server/agent.py` | **Agent 主循环**：系统提示词、调用工具、校验引用。现在写死只用手册的 3 个工具 |
+| `server/app.py` | FastAPI 路由、对话历史、提问 SSE 和手机工具回传 SSE |
+| `server/agent.py` | **Agent 主循环**，负责系统提示词、调用注册表和校验引用 |
+| `server/tools/` | 服务器及手机工具注册表、手册与班车查询、12 项手机工具声明 |
 | `server/provider.py` | 调模型（DeepSeek，OpenAI 兼容接口），支持流式输出和工具调用 |
 | `server/config.py` | 配置：先读 `.env`，再读环境变量 |
 | `server/db.py`、`security.py`、`limits.py`、`middleware.py` | 数据库；签名会话和 CSRF；限流；中间件 |
@@ -56,7 +58,7 @@
 | `knowledge/` | 整理好的手册、竞赛目录、班车表。构建产物，**不入库**，本机用 `python -m handbook build --source-root E:/chat.lovexh.me` 生成；`tests/test_server.py` 要用它 |
 | `skills/student-handbook/SKILL.md` | 给模型看的资料说明 |
 | `frontend/` | React + TypeScript 网页 |
-| `tests/` | 单元测试，83 项。`tests/fake_provider.py` 是假模型，跑测试不花钱 |
+| `tests/` | 121 项单元测试。`tests/fake_provider.py` 提供离线假模型 |
 | `scripts/` | 手动运行的脚本。`live_qa.py`、`browser_test.cjs`（即 `npm run test:e2e`）、`probe_provider.py` 会调真实模型（**花钱**）；`load_test.py` 压测，不花钱。详见 `scripts/AGENTS.md` |
 | `deploy/`、`Dockerfile`、`compose.yaml` | 服务器部署：Docker Compose + Caddy（为 chat.lovexh.me 准备）；另有备选的 systemd + Nginx 模板 |
 | `review/` | 评审规范和评审记录 |
@@ -64,8 +66,8 @@
 **工具放在哪（核心设计，细节见计划第 3、4 节）**
 
 - **服务器工具**：查公共数据（手册、班车、竞赛等）。
-  - 放在新建的 `server/tools/`，统一注册（第 1 阶段做）；
-  - 把 `handbook/tools.py` 的 3 个工具也接进来，`server/agent.py` 改成从注册表取工具。
+  - 定义统一放在 `server/tools/` 注册，`server/agent.py` 从注册表获取工具。
+  - 现有工具包括 `handbook/tools.py` 的 3 个手册工具和 `next_shuttle`。
 - **手机工具**：查个人数据（课表、考试、成绩、空闲教室、充电桩、校历）。
   - 后端只负责**声明**这些工具、**转发**模型的请求，真正执行在 App 里；
   - 原因：教务账号密码只存在手机上，服务器没有，也不该有；
@@ -137,7 +139,7 @@
 
 ```bash
 cd /e/APP/XHAgent
-./.venv/Scripts/python.exe -m unittest discover -s tests -q      # 83 项，不调模型
+./.venv/Scripts/python.exe -m unittest discover -s tests -q      # 121 项，使用假模型
 ./.venv/Scripts/python.exe -m uvicorn server.app:create_app --factory --host 127.0.0.1 --port 8010 --no-access-log
 cd frontend && npm run dev                                         # 打开 http://127.0.0.1:5173
 cd frontend && npm run build                                       # 检查前端能否构建

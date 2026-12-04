@@ -11,14 +11,15 @@
 | `GET` / `POST /api/conversations` | 列出、新建对话 |
 | `GET` / `PATCH` / `DELETE /api/conversations/{id}` | 读、改名、删除对话 |
 | `POST /api/conversations/{id}/stream` | 提问，返回 SSE 流 |
+| `POST /api/conversations/{id}/tool_results` | 回传待执行的手机工具结果，返回续跑 SSE 流 |
 | `POST /api/conversations/{id}/stop` | 停止生成 |
 | `POST /api/messages/{id}/feedback` | 点赞、点踩 |
 | `GET /api/knowledge/catalog`、`/api/knowledge/sections/{id}`、`/api/sources/{id}/pdf` | 资料目录、原文、PDF |
 | `GET /api/health`、`/api/ready`、`/api/metrics` | 健康检查和运维 |
 
-提问的请求体 `Question`：`request_id`（必填）、`message`（必填）、`source_id`（可选）。
+提问需要 `request_id`、`message`，可选 `source_id`、`client_tools` 和 `client_context`。网页和旧 App 可以继续只用原字段。
 
-SSE（服务器推送事件，回答一个字一个字流出来靠它）的事件类型：`meta`、`status`、`delta`、`tool_start`、`tool_end`、`citation`、`answer_final`、`error`、`done`。
+原有 SSE 事件包括 `meta`、`status`、`delta`、`tool_start`、`tool_end`、`citation`、`answer_final`、`error`、`done`。声明了对应手机工具的请求还可收到 `tool_request`，等待时以 `done` 的字符串状态 `waiting_tool` 收尾。
 
 ## 老 App 能容忍什么（已核对 App 代码）
 
@@ -35,14 +36,14 @@ App 仓库 `core/.../assistant/ChatProtocol.kt`（2026-11-28 版本）：
 - [ ] **没有删除或改名现有接口、字段、事件类型。**
   - 怎么查：`git diff` 里看 `server/app.py`、`server/agent.py` 中 `"type": "..."` 和 `BaseModel` 字段有没有减少或改名。
 - [ ] **请求体的新字段都是可选的，并且有默认值。**
-  - 例如计划里的 `client_tools`，要写成 `client_tools: list[str] = []` 这类形式。
+  - 例如 `client_tools` 的默认值为 `None`。
   - 不带这个字段的老 App 和网页，行为必须和以前完全一样。
 - [ ] **现有字段的含义没变。**比如 `answer_final` 的 `content` 还是最终回答全文，`status` 还是 `completed` / `failed`。
 - [ ] **新事件没有拿已有的字段名装别的类型。**例如新事件里的 `title` 也必须是字符串，不能是对象或数字。
 - [ ] **`Origin` 头保持可选。**后端只在请求带了 `Origin` 时才检查白名单，App 不带它。改成必填，所有 App 用户都会被 403。
 - [ ] **新事件类型对老客户端是「可以不懂」的。**
   - 老 App 忽略了新事件，也要能得到完整回答。
-  - 例外：计划中的 `tool_request` 只发给声明过 `client_tools` 的客户端，老 App 不会收到。
+  - `tool_request` 只发给声明了该工具的客户端。回传必须覆盖本批全部调用编号，续跑继续使用同一助手消息编号。
 - [ ] **状态码和错误格式没变。**
   - 现在出错大多返回 `{"detail": "中文提示"}`；
   - 401（会话没有或过期）、403（来源或令牌不对）、404（找不到或不属于你）、408 / 413（请求超时或太大）、409（重复提交、正在生成或资料版本已更新）、429（太频繁）、503（依赖服务不可用）的含义保持不变。

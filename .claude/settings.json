@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./.venv/Scripts/python.exe -m unittest*)",
+      "Bash(./.venv/Scripts/python.exe scripts/eval_suite.py)",
+      "Bash(./.venv/Scripts/python.exe scripts/load_test.py)",
+      "Bash(./.venv/Scripts/python.exe scripts/verify_release.py)",
+      "Bash(npm run build)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Read(**/deepseek.txt)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(*deepseek.txt*)",
+      "Bash(*scripts/live_qa.py*)",
+      "Bash(*scripts/probe_provider.py*)",
+      "Bash(*scripts/eval_suite.py*--live*)",
+      "Bash(*npm run test:e2e*)",
+      "Bash(*browser_test.cjs*)",
+      "Bash(docker *)",
+      "Bash(docker-compose *)",
+      "Bash(git push*)"
+    ]
+  }
+}

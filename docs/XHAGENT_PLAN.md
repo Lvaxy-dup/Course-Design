@@ -47,22 +47,22 @@
 | 代码在哪 | 本仓库 `server/tools/`（Python） | 定义在本仓库；执行在 App 仓库 `:core`（Kotlin，安卓和 iOS 共用） |
 | 网页能不能用 | 能 | 不能（网页没有用户的课表） |
 
-## 4. 手机工具往返协议（草案，第 2 阶段定稿）
+## 4. 手机工具往返协议（已定稿）
 
 1. **App 声明自己会什么**。
-   - 发问题时，在 `Question` 请求体里加一个可选字段 `client_tools`，例如 `["get_my_courses", "get_exams"]`。
-   - 老版本 App 和网页不带这个字段，行为和现在完全一样。
+   - 发问题时可选传 `client_tools`，例如 `["get_my_courses", "get_exams"]`。后端只向模型提供其中已注册的手机工具。网页和老版本 App 继续使用公共资料工具。
+   - 可选传 `client_context`，例如 `{"current_week":15,"campus":"文昌","jw_logged_in":true}`，用于说明环境状态。
 2. **后端只给模型看声明过的工具**。
-   - 手机工具的名称、说明、参数 Schema 统一写在后端 `server/tools/client.py`，App 只负责执行。
+   - `server/tools/client.py` 统一登记工具名称、说明、参数规则和确认要求。执行发生在手机上。
 3. **模型要调手机工具时**：
-   - 后端把这一轮做到一半的状态（已有消息、工具调用）存进数据库；
-   - 通过 SSE 发 `{"type": "tool_request", "call_id": "...", "name": "get_my_courses", "arguments": {"date": "2026-12-03"}}`；
-   - 本次流以「等待手机」状态结束。
-4. **App 在本机执行**，再调 `POST /api/conversations/{id}/tool_results` 回传 `{"call_id": "...", "result": {...}}`。
-   - 这个接口返回一条新的 SSE 流，后端从存好的状态接着跑循环，直到写出回答。
+   - 参数通过校验后，SSE 先发 `tool_start`，再发 `{"type":"tool_request","call_id":"...","step_id":"step-1","name":"get_my_courses","label":"查询课表","arguments":{"date":"2026-12-04"},"requires_confirmation":false}`。
+   - 服务器保存一轮的上下文、工具调用、引用和步骤到 `pending_tool_turns`，随后释放模型并发名额。对话保持占用，首条 SSE 流以 `done(status="waiting_tool", saved=true)` 结束。
+4. **收到已保存的等待状态后在手机执行，再回传结果。**
+   - 调用 `POST /api/conversations/{id}/tool_results`。单条可以发 `{"call_id":"...","result":{"courses":[]}}`。批量通过 `{"results":[...]}` 一次提交本批全部结果，每个 `call_id` 只能出现一次。
+   - 成功回传会打开新 SSE 流，先用同一对话和助手消息编号发 `meta`，再用原来的 `step_id` 发 `tool_end`。模型随后可以请求另一批工具，或用 `answer_final` 和 `done` 结束整轮。
 5. **出错的情况**：
-   - App 执行失败、超时，或用户拒绝，就回传 `{"error": "..."}`，由模型向用户说明；
-   - 后端等待超时就把这一轮标成失败。
+   - 执行失败、超时或用户拒绝时，回传该 `call_id` 和 `error`，可附 `message`。调用编号不匹配返回 422，可以修正后重试。没有待回传批次、重复提交或已过期返回 409。
+   - 每批等待租约为 180 秒，超时后下次访问该对话时回收并标记失败。`/stop` 可以立即取消等待并释放对话。
 6. **会改数据的操作**（调课、加提醒）：App 先弹确认卡片，用户点了才执行。用户拒绝就回传 `{"error": "user_declined"}`。
 
 为什么做成「结束流 → 回传 → 开新流」，而不是让一个请求一直挂着等手机：
@@ -72,53 +72,56 @@
 
 隐私：
 - 教务账号、密码、Cookie 永远不发给后端，只发这一次需要的结果（比如明天的 3 节课）；
-- 这些结果会进对话记录，删除对话时一起删。
+- 续跑所需的原始状态临时保存在 `pending_tool_turns`，在消费、取消或超时回收时清理。最终回答进入对话历史，删除对话时一起删除消息和关联状态。
 
-## 5. 工具清单（计划，最终 8～10 个）
+## 5. 工具清单（全能校园助手升级版：4 个服务器工具 + 12 个徐小助手机工具）
 
-| 工具 | 类型 | 数据从哪来 | 阶段 |
+| 工具 | 类型 | 数据从哪来（App 模块核对自 `CourseTableApp-20261203`） | 阶段 |
 |---|---|---|---|
-| `list_catalog` / `read_section` / `search_text` | 服务器 | `knowledge/`（已有） | 已有，第 1 阶段接入注册表 |
-| `next_shuttle`：下一班班车 | 服务器 | `knowledge/shuttle.json` | 1 |
-| `get_my_courses`：某天 / 某周的课 | 手机 | App `TimetableStore` + `TimetableData.coursesOn` | 2 |
-| `get_next_course`：下节课 | 手机 | App `timeRangeOf` / `isOngoing` | 3 |
-| `get_exams`：考试安排和倒计时 | 手机 | App `JwExamCountdown` | 3 |
-| `get_grades`：成绩、绩点 | 手机 | App `JwAcademic` | 3 |
-| `find_free_rooms`：空闲教室 | 手机 | App `JwRoomPlanner`（要教务登录） | 3 |
-| `get_charging_status`：充电桩空闲情况 | 手机 | App `ChargingBoard` | 3 |
-| `move_course_once`：单周调课（要确认） | 手机·操作 | App `CourseAdjustment` | 4 |
-| `add_reminder`：加提醒（要确认） | 手机·操作 | App `ReminderPlan` | 4 |
+| `list_catalog` / `read_section` / `search_text` | 服务器 | `knowledge/` 手册与竞赛目录 | ☑ 第 1 阶段已完成 |
+| `next_shuttle`：查询校区班车 | 服务器 | `knowledge/shuttle.json` | ☑ 第 1 阶段已完成 |
+| `get_my_courses`：查某天/某周课表与校历周次 | 手机·只读 | `TimetableStore` + `coursesOn` / `forWeek`（自动套用调课与停课） | 2 声明 / 3 接入 |
+| `get_next_course`：当前上课状态与下节课倒计时 | 手机·只读 | `TimetableQueries`（`timeRangeOf` / `isOngoing`）+ 本机作息 | 2 声明 / 3 接入 |
+| `get_exams`：考试安排与精准倒计时 | 手机·只读 | `JwCacheStore` / `JwProtocolClient.tables(exams=true)` + `JwExamCountdown` | 2 声明 / 3 接入 |
+| `get_grades`：各学期成绩单与绩点 | 手机·只读 | `JwCacheStore` / `JwProtocolClient.tables(exams=false)` + `JwAcademic` | 2 声明 / 3 接入 |
+| `get_academic_ranking`：专业/班级排名与学业预警 | 手机·只读 | `RankingRepository` / `RankingClient`（均分、GPA 排名、挂科学分预警） | 2 声明 / 3 接入 |
+| `get_charging_status`：全校充电桩实时空闲插口 | 手机·只读 | `ChargingRepository` / `ChargingBoard`（21 处 37 台 444 口） | 2 声明 / 3 接入 |
+| `find_free_rooms`：教务空闲教室查询 | 手机·只读 | `JwProtocolClient.freeRooms` / `JwRooms`（按校区、周次星期节次、教学楼、座位） | 2 声明 / 4 接入 |
+| `get_teaching_evaluations`：本学期未评教课程检查 | 手机·只读 | `JwProtocolClient.openEvaluation`（只读检查防漏评，不代交问卷） | 2 声明 / 4 接入 |
+| `query_course_selection`：选课开放状态、余量与冲突检查 | 手机·只读 | `JwProtocolClient.openSelection` + 本机课表冲突比对（只读，不代点提交） | 2 声明 / 4 接入 |
+| `get_social_availability`：好友课表与社团/组织全员空闲汇总 | 手机·只读 | `FriendStore` + `OrgStore` + `OrgAvailability.tableForWeek` | 2 声明 / 4 接入 |
+| `adjust_course_schedule`：单周/跨周临时调课与停课（要确认） | 手机·操作 | `CourseAdjustment` + `moveBlocker` 冲突检查 + App 确认卡片 | 2 声明 / 4 接入 |
+| `set_course_reminder`：设置课程提醒提前量与备注（要确认） | 手机·操作 | `Course.withEdits` + `ReminderScheduler` / `planReminders` + App 确认卡片 | 2 声明 / 4 接入 |
 
-注意：
-- 班车表只覆盖 2026-09-07 到 2026-10-07，**现在已经过期**。`next_shuttle` 必须如实告诉用户，等拿到新表再更新。
-- App 那几个类名来自 App 仓库 2026-11-28 的代码，开工前再核对一次。
+> 上表 12 个手机工具的后端声明已齐备。手机执行和确认卡片按第 3、4 棒接入。
+> 补充机制：对于正式抢课提交、逐题填评教问卷、重修/缓考报名等高风险教务写操作，AI 只负责查询状态与规则解读，并在 App 内提供页面快捷跳转入口（复用 `JwProfileMenu` 41 项教务路由与小工具页），绝不绕过用户向学校教务系统代交表单。
+> 注意：班车表只覆盖 2026-09-07 到 2026-10-07，**现在已经过期**。`next_shuttle` 必须如实告诉用户，等拿到新表再更新。
 
-## 6. 阶段与进度
+## 6. 阶段与进度（5 棒双仓推进路线图）
 
-| 阶段 | 内容 | 状态 |
-|---|---|---|
-| 0 定范围与工程规范 | 问老师这个范围行不行；确认结课 / 答辩时间；需求分析（用例图）；架构与技术选型；项目规约（根目录和各子目录 `AGENTS.md`）；评审规范 `review/`；AI 工具配置 `.claude/`；测试覆盖率基线和测试报告。**先立规矩再写代码**，后面每个阶段都按这些规范开发、评审、留记录 | ◐ |
-| 1 工具框架 | 建 `server/tools/` 注册表（名称、说明、参数、执行位置、是否要确认、超时）；三个手册工具接入；`agent.py` 改成从注册表取工具；提示词从「手册助手」改成「校园助手」（放开闲聊）；加 `next_shuttle`；补单元测试 | ☐ |
-| 2 打通手机工具 | 按第 4 节定稿协议；后端实现 `tool_request`、中间状态保存、`tool_results` 接口；用假客户端写测试；App 安卓先只接 `get_my_courses`，iOS 只同步源码 | ☐ |
-| 3 铺开工具 | 下节课、考试、成绩、空闲教室、充电桩；回答里的结构化卡片（加分项） | ☐ |
-| 4 带确认的操作 | 单周调课、加提醒；App 确认卡片；拒绝和失败的处理 | ☐ |
-| 5 工程化与交付 | 评测集 50～100 题（看模型有没有选对工具、有没有答对，自动跑出报告）；工具调用日志和花费统计；部署；报告和答辩材料 | ☐ |
+| 阶段（棒次） | 仓库 | 内容 | 状态 |
+|---|---|---|---|
+| 0 定范围与工程规范 | `XHAgent` | 工程规约 `AGENTS.md`、模块规约、评审体系 `review/`、AI 工具配置 `.claude/`、需求分析、架构设计与测试报告、README 总导航均已完成 | ☑ |
+| 1 工具框架（第 1 棒） | `XHAgent` | 工具注册和参数校验、三个手册工具、班车查询、校园助手提示词和网页文案、老 App 兼容修复、离线回归验证（101 项单测通过） | ☑ |
+| 2 手机工具协议与全量声明（第 2 棒） | `XHAgent` | 手机工具请求与续跑流、`pending_tool_turns` 暂存表、12 个工具声明及假手机客户端回归验证 | ☑ |
+| 3 App 授权与首批核心工具（第 3 棒） | `CourseTableApp` | 助手页加「AI 权限与教务登录引导面板」；打通 `tool_request → 本机执行 → tool_results` 闭环；首批接通课表、下节课、考试倒计时、成绩单、专业排名与预警、充电桩 | ☑ Android（iOS 只同步源码，不执行手机工具） |
+| 4 App 进阶协同与确认操作（第 4 棒） | `CourseTableApp` | 接通空闲教室、未评教检查、选课查询、好友课表与社团组织空闲汇总；实现调课/停课与设提醒的原生确认卡片（含拒绝处理）及页面一键跳转卡片 | ☑ Android（同上） |
+| 5 工程化与课设交付（第 5 棒） | `XHAgent` | 54 题智能体评测集 `scripts/eval_suite.py`、`/api/metrics` 工具与花费统计、`verify_release.py` 修复、需求规格/架构设计/测试报告全套文档与 README 导航收口 | ☑（真实模型在线评测待用户授权花额度时按需运行） |
 
 ## 7. 课设交付物对照（软件工程）
 
-| 交付物 | 素材从哪来 |
+| 交付物 | 对应仓库文件 |
 |---|---|
-| 需求规格说明 | 第 2 节的效果清单 → 用例图；非功能需求：隐私、限流、响应时间 |
-| 概要设计 | 第 3 节架构图 |
-| 详细设计 | 手机工具往返的**时序图**；工具注册表**类图**；数据库表设计 |
-| 实现 | 本仓库的 git 提交历史，按阶段提交 |
-| 测试 | 单元测试（现有 83 项，接着加）；评测集报告；压测 `scripts/load_test.py` |
-| 部署与运维 | `docs/DOCKER_DEPLOYMENT.md`；日志和花费统计 |
-| 项目管理 | 本文件的阶段计划和更新记录 |
-| 项目规约 | 根目录 `AGENTS.md`（全局规约和红线）；各子目录 `AGENTS.md`（模块规约） |
-| 评审规范与记录 | `review/`：分文件的评审清单，加上每个阶段的评审记录 |
-| AI 工具配置 | `CLAUDE.md`、`.claude/`（权限、规则、命令） |
-| 和 AI 协作的过程 | 以上规约和配置；本文件的更新记录；git 提交历史 |
+| 需求规格说明 | [`docs/REQUIREMENTS.md`](REQUIREMENTS.md)（角色、Mermaid 用例图、16 项工具边界、隐私/限流非功能需求） |
+| 概要与详细设计 | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md)（技术取舍、架构图、注册表与 Agent 类图、手机工具确认时序图、数据库 ER 图） |
+| 实现 | 本仓库 `server/`、`handbook/`、`frontend/` 代码及按阶段组织的 git 提交历史 |
+| 测试与评测 | [`docs/TEST_REPORT.md`](TEST_REPORT.md)（121 项单元测试、54 题评测集 `scripts/eval_suite.py`、压测 `scripts/load_test.py`、真机模拟器联调） |
+| 部署与运维 | [`docs/DOCKER_DEPLOYMENT.md`](DOCKER_DEPLOYMENT.md)、[`docs/DEPLOYMENT.md`](DEPLOYMENT.md)、`/api/metrics` 工具计数与花费估算 |
+| 项目管理 | 本文件（`docs/XHAGENT_PLAN.md`）的阶段进度表和更新记录 |
+| 项目规约 | 根目录 [`AGENTS.md`](../AGENTS.md)（全局规约和红线）及 6 个子目录 `AGENTS.md`（模块规约） |
+| 评审规范与记录 | [`review/README.md`](../review/README.md)、7 份分类评审清单、[`review/records/`](../review/records/) 5 份阶段评审记录 |
+| AI 工具配置 | [`CLAUDE.md`](../CLAUDE.md)、[`.claude/settings.json`](../.claude/settings.json)、[`.claude/commands/review.md`](../.claude/commands/review.md) |
+| 和 AI 协作的过程 | 以上规约与配置、本文件第 9 节的多模型协作记录、评审记录与 git 提交历史 |
 
 课程评审主要看仓库里的文档（需求分析、开发计划、运行环境和部署、架构和技术选型、测试、项目规约、评审规范、AI 工具配置），所以上表每一项都要有对应的文件。
 
@@ -130,6 +133,7 @@
 - ~~Anthropic Serif 字体授权~~：已解决，字体已移除，改用系统字体。
 - ~~别人 clone 下来没有 `knowledge/`，`tests/test_server.py` 会失败~~：不处理。课程评审看文档，不在本机运行项目。
 - 新学期班车表从哪拿。
+- 什么时候用真实模型（DeepSeek）跑一次评测集 `scripts/eval_suite.py --live`？会花一点额度，要用户同意。到目前为止 16 个工具只用假模型测过，真实模型会不会选对工具还没验证。
 - `frontend/public/` 的 4 张图怎么办：学院院徽；三份学校资料（学生手册、竞赛目录、班车表）的首页截图，班车那张印着学校服务电话。仓库公开后，这些图等于对外分发，来源和许可都没记录。可选：保留并在文档里注明来源；换成自己画的图标；删掉。（见 `review/records/2026-12-02-module-rules.md` 第 16 条）
 
 ## 9. 更新记录
@@ -193,3 +197,38 @@
     - App 的两条约束（不带 `Origin`、字段类型写死）来自子代理阅读 App 代码，主会话核对了 `ChatProtocol.kt` 的 `ignoreUnknownKeys` 和 `else -> this`；
     - 文档里的相对链接都检查过能打开；83 项单元测试通过。
   - 第 0 阶段还剩：AI 工具配置 `.claude/`、需求分析、架构与技术选型、覆盖率和测试报告、README 改成文档导航。
+- **2026-12-04 完成第 1 阶段**
+  - 统一注册和执行三个手册工具及 `next_shuttle`。模型参数先校验，资料范围由服务端按本轮选择限制，防止模型越过资料范围。手机工具定义只在显式声明时可见。
+  - 提示词和网页升级为校园助手。班车查询按中国标准时间选择日期和时段，超出有效期时把警告保留到最终回答。能点开的来源继续只使用本轮读到的手册原文。
+  - 修复了工具步骤标题的类型、意外错误的提示、手册构建路径和手册查询的一致性。详见[第 1 阶段检查记录](../review/records/2026-12-04-stage-1.md)。
+  - 使用假模型通过 101 项单元测试，并通过网页类型检查和打包。工作区留待代码审查。
+- **2026-12-04 完成第 2 阶段**
+  - 声明 12 项手机工具，按 App 上报的名单开启。调课、停课和设置提醒向手机标明需要确认。
+  - 初次生成与回传共用工具循环。把待回传状态放进独立表，所以续跑可以由另一个后端进程接手。每批回传只消费一次，等待期间释放模型并发名额。
+  - 修复第 1 阶段评审发现的两个边界问题。可选参数的 `null` 按省略处理。回答已提供失效日期并说明历史参考时，保留模型已有表述。
+  - 118 项离线单元测试和网页构建通过，详见[第 2 阶段检查记录](../review/records/2026-12-04-stage-2.md)。后续阶段接入手机真实执行。
+- **2026-12-04 第 3、4 阶段复查与端到端联调（Claude Code）**
+  - 起因：徐小助 App 一侧（`CourseTableApp-20261204`，分支 `feat/work-20261204`）已经接好 12 个手机工具、授权面板和确认卡片，但只和假的 MockWebServer 对过，从没连过真正的 XHAgent 后端。
+  - 怎么验证的：
+    - 本机跑暂存区版本的 XHAgent 后端，配一个按关键词出招的假模型（不花钱、不联网），App Debug 包用 `-PhandbookTestBaseUrl` 连它，在模拟器上逐项提问；
+    - 走通：查课表、下节课、充电桩、同一批两个工具、调课确认、停课取消（回传 `user_declined`）、恢复原课表、时段冲突和找不到课程的即时报错、没授权的工具不会交给模型。
+  - 发现并修复的问题（App 仓库，详见[评审记录](../review/records/2026-12-04-stage-3-4-app.md)）：
+    - 隔几秒再提问偶发「暂时连接不上」：App 复用了服务器正好在关的空闲连接，而它又设置了不自动重发。改成空闲连接只留 10 秒，低于服务器的 15 秒；
+    - 学校拒绝过密码后，AI 的教务工具还会反复用旧密码登录，可能锁号；
+    - 选课冲突拿错学期的课表比较、和自己冲突；
+    - 考试缓存是几周前的空表也一直用、不说明时间；
+    - 设提醒遇到教务拆成两行的同一节课会一直说「有歧义」；
+    - 充电页正在刷新时，充电工具读到空数据；
+    - 周五晚上问「下节课」答不出下周一；
+    - 组织空闲结果带本人姓名；授权面板没写清数据会发给服务器和 DeepSeek；
+    - iOS 推荐问题指向 iOS 做不了的手机工具。
+  - 为什么这样分工：先用独立子代理只读评审 App 的 12 个工具（不让写代码的会话评自己），再由主会话逐条读代码核实、修复、补测试；联调用真后端而不是 MockWebServer，因为协议两端的问题只有接在一起才看得出来。
+  - 结果：后端 121 项单元测试、离线评测集 54 题全过（后端代码这次没改）；App 单元测试 638 项全过，Debug 和测试版 Release 构建成功。
+  - 还没做：线上 chat.lovexh.me 仍是旧后端，手机工具要等 XHAgent 部署后才在真机生效；真实模型评测要用户同意后再跑。
+- **2026-12-04 完成第 5 阶段与第 0 阶段课设工程化交付物收口**
+  - 做了什么：
+    - 运维可观测性与脚本完善：`HandbookAgent` 与 `/api/metrics` 新增工具调用次数、错误次数、累计 Token 与估算花费（人民币）统计（不记录任何用户问题或个人数据）；新增 54 题结构化智能体评测集 `scripts/eval_suite.py`（默认离线零费用）；修复遗留问题 #13（`scripts/verify_release.py` 支持从环境变量与 `.env` 读取 `SOURCE_ROOT` 和 `PROVIDER_CONFIG_FILE`）。
+    - 补齐课设核心软件工程文档：`docs/REQUIREMENTS.md`（需求规格说明与用例图）、`docs/ARCHITECTURE.md`（技术选型对比、架构图、类图、跨流确认时序图、数据库 ER 图）、`docs/TEST_REPORT.md`（121 项单测与 54 题评测集完整报告）。
+    - AI 工具配置与总导航：新增 `.claude/settings.json`（白名单放行离线测试，黑名单拦截读取密钥、付费脚本、Docker 与未授权推送）和 `.claude/commands/review.md`；将 `README.md` 顶部整理为清晰的课设交付物导航表。
+  - 为什么这样设计：课程评审主要阅读仓库文档而不直接运行代码，因此将测试覆盖矩阵、54 题离线评测结果、设计取舍（如不采用向量数据库、教务凭据留存手机、跨进程数据库挂起恢复）全部写成与真实代码逐一对应的图文文档，既满足软件工程交付规范，也能直接作为结课报告与答辩提纲。
+  - 怎么验证的：逐一核对文档中的所有文件路径、相对链接、类名、表名与测试项数（`53 + 34 + 15 + 14 + 5 = 121` 项单测，54 道评测题 Schema 与隐私校验全绿），并执行安全与密钥泄露扫描，详见[第 5 阶段检查记录](../review/records/2026-12-04-stage-5-delivery.md)。
