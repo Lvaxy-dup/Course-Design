@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  4x2 部件。minWidth / minHeight 用小米规范里 4x2 那档的值（300x110dp）。
+
+  这里**故意不写 targetCellWidth / targetCellHeight**：
+  Android 12+ 一旦声明了格子数，系统会按「格子数 × 桌面格子尺寸」重新算最小尺寸，
+  把 minWidth/minHeight 覆盖掉。实测在 1080p 手机上被算成 825×303dp——
+  比屏幕还宽，桌面会直接判定放不下，于是小部件在所有列表里都找不到。
+  不写这两个属性时，就用下面 minWidth/minHeight 的原值，各桌面都正常。
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_today_description"
+    android:initialLayout="@layout/widget_today_loading"
+    android:minWidth="@dimen/widget_min_width"
+    android:minHeight="@dimen/widget_min_height"
+    android:minResizeWidth="@dimen/widget_min_resize_width"
+    android:minResizeHeight="@dimen/widget_min_resize_height"
+    android:previewLayout="@layout/widget_preview"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

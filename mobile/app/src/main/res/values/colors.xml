@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 自适应图标背景：和小猫素材一致的纯白 -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="window_background">#FAF9F5</color>
+    <!-- 与 DesignTokens.BG_BASE 一致，启动过渡不再闪旧版蓝底。 -->
+    <color name="splash_background">#FAF9F5</color>
+
+    <!-- 桌面小组件配色。深色版本放在 values-night 里，系统会按当前模式自动选。 -->
+    <color name="widget_card">#FFFEFA</color>
+    <color name="widget_ink">#141413</color>
+    <color name="widget_ink_soft">#66645E</color>
+    <color name="widget_accent">#A84F32</color>
+</resources>

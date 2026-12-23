@@ -26,7 +26,7 @@ def coverage():
     data = read("coverage.json")
     result = {"coverage.py": data["meta"]["version"], "python": data["totals"],
               "modules": {k.replace("\\", "/"): v["summary"] for k, v in data["files"].items()}}
-    for module in ("app",):
+    for module in ("app", "core"):
         report = ElementTree.parse(WORK / "jacoco" / (module + ".xml"))
         counts = Counter()
         for f in (ROOT / "mobile" / module / "build/test-results").glob("*/TEST-*.xml"):

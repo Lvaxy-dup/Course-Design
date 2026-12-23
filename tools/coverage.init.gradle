@@ -2,7 +2,7 @@
 def jacocoRoot = new File(gradle.startParameter.projectProperties['coverageDir'])
 gradle.beforeProject { project ->
     project.tasks.withType(Test).configureEach { task ->
-        if (task.path == ':app:testDebugUnitTest') {
+        if (task.path in [':core:jvmTest', ':app:testDebugUnitTest']) {
             def data = new File(jacocoRoot, project.name + '.exec')
             def agent = new File(jacocoRoot, 'agent.jar')
             task.jvmArgs "-javaagent:${agent}=destfile=${data},includes=com.dshaness.coursetable.*,append=true"

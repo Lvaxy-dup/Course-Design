@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 用户真机反馈：软件名改成「徐小助」。app_name 同时是桌面 launcher 名和
+         JwImportActivity / JwWebActivity / 小组件之外的应用内自称；**不要改包名**。 -->
+    <string name="app_name">徐小海 Agent</string>
+
+    <string name="tab_timetable">课表</string>
+    <string name="tab_courses">课程</string>
+    <string name="tab_import">导入</string>
+    <string name="tab_settings">设置</string>
+
+    <string name="widget_today_title">今日课程</string>
+    <string name="widget_today_description">在桌面上显示今天的课程安排</string>
+    <string name="widget_tomorrow_title">明日课程</string>
+    <string name="widget_tomorrow_description">在桌面上显示明天的课程安排</string>
+</resources>

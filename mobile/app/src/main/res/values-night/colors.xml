@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#22211E</color>
+    <!-- 与 DesignTokens.DARK_BG_BASE 一致。 -->
+    <color name="splash_background">#22211E</color>
+    <color name="widget_card">#2B2A26</color>
+    <color name="widget_ink">#F2F0E8</color>
+    <color name="widget_ink_soft">#BEBAB0</color>
+    <color name="widget_accent">#E8A083</color>
+</resources>

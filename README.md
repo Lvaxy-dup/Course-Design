@@ -14,7 +14,7 @@ Android 版打开即进入聊天。点击“查校园卡余额、宿舍电量和
 | --- | --- | --- |
 | 代码规模与归属 | [贡献与范围](docs/contributions.md) · [分类统计](docs/evidence/lines.json) | 迁移来源、署名、统计方法、第三方边界 |
 | 需求与计划 | [需求规格](docs/requirements.md) · [开发计划](docs/plan.md) | 角色、优先级、验收场景和里程碑 |
-| 架构与实现 | [架构决策](docs/architecture.md) · [手机协议](mobile/integration/README.md) | 4 个服务端工具、12 个手机工具和暂停恢复 |
+| 架构与实现 | [架构决策](docs/architecture.md) · [手机协议](mobile/README.md) | 4 个服务端工具、12 个手机工具和暂停恢复 |
 | 运行与测试 | [环境和部署](docs/deployment.md) · [测试报告](docs/testing.md) | 本地启动、离线场景、覆盖率、构建与压力测试 |
 | 自编技能 | [学习规划](backend/skills/campus-planner/SKILL.md) · [课表操作](backend/skills/schedule-actions/SKILL.md) · [资料查阅](backend/skills/student-handbook/SKILL.md) · [演示验收](skills/course-demo/SKILL.md) | 三项服务端技能与一项开发验收技能 |
 | 工程协作 | [根规约](AGENTS.md) · [评审入口](review/README.md) · [CodeBuddy](CODEBUDDY.md) | 模块规约、专题加载、复核记录 |
@@ -24,13 +24,13 @@ Android 版打开即进入聊天。点击“查校园卡余额、宿舍电量和
 
 ## 工程范围
 
-`backend/` 提供 FastAPI、知识工具、Web 和离线评测。`mobile/app/` 是独立 Android 聊天演示。`mobile/integration/` 保留手机工具协议和适配器供源码评审，依赖外部宿主，不参与独立 APK 编译。
+`backend/` 提供 FastAPI、知识工具、Web 及离线评测。移动端由 Android 应用、Kotlin 共享核心与 SwiftUI 客户端构成。详见 [功能与源码索引](mobile/README.md) 和 [协作来源](docs/contributions.md)。
 
-Android 演示不需要外部资料。在线 Web 助手需要本地知识库和模型服务。学校资料、协作 App 完整源码、真实个人信息和签名文件均未随仓库公开。
+Android 演示不需要外部资料。点“更多提问”选择“打开校园工具”或“打开本地课表”，核对回复后进入对应页面。在线助手需要本地知识库和模型服务。仓库不包含学校知识库、线上账号、生产签名和真实个人档案。
 
 ## 一次手机工具调用
 
-以下时序适用于接入在线工具的宿主客户端。独立演示通过本机规则展示操作确认。
+以下时序适用于连接本地后端的原生助手。默认离线会话通过规则和模拟数据完成查询、练习和确认。
 
 ```mermaid
 sequenceDiagram

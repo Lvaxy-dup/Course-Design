@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      小米 HyperOS 小部件只认这几档尺寸（《小部件技术规范与系统能力说明》3.2）：
+        2x2 = 110x110dp、4x2 = 300x110dp、4x4 = 300x250dp
+      我们用 4x2，允许用户缩到 2x2。
+    -->
+    <dimen name="widget_min_width">300dp</dimen>
+    <dimen name="widget_min_height">110dp</dimen>
+    <dimen name="widget_min_resize_width">110dp</dimen>
+    <dimen name="widget_min_resize_height">110dp</dimen>
+</resources>

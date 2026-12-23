@@ -74,3 +74,8 @@ backups/
 !production.env.example
 !env.example
 **/baselineProfiles/
+
+# Generated test timetables with synthetic identities only
+!mobile/core/src/jvmTest/resources/sample_timetable.pdf
+!mobile/core/src/jvmTest/resources/sample_multipage.pdf
+mobile/iosApp/*.xcodeproj/

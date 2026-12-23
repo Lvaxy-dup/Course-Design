@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ManagementAPIOrigin</key>
+    <string>$(MANAGEMENT_API_ORIGIN)</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>徐小海 Agent</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>徐小海 Agent</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array><dict><key>CFBundleURLName</key><string>me.lovexh.xhagent.course</string><key>CFBundleURLSchemes</key><array><string>xhagentcourse</string></array></dict></array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- 「我的组织 → 导入成员」扫码。只用于读取二维码，不拍照、不录像、不上传；
+	     被拒绝时扫码页会给可读提示，并提供「从相册选择」的替代路径。 -->
+	<key>NSCameraUsageDescription</key>
+	<string>扫同学的二维码，把他的姓名、班级和课表加入「我的组织」。相机只用于识别二维码，不拍照、不上传。</string>
+	<!-- 舍友呼噜分贝仪：只读环境音量，不保存、不上传音频。 -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>「舍友呼噜分贝仪」用麦克风读取环境音量，估算呼噜声有多响；不录音、不上传、不保存音频。</string>
+	<!-- 相机不可用时的兜底：从相册里选一张二维码截图来识别。
+	     缺这两个键时，一访问相册系统就会直接把进程杀掉。 -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>相机不可用时，从相册里选一张二维码截图来识别，只读取你选中的那张图片。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>把「我的课表二维码」保存到相册，方便发给同学扫。</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- 每天清晨查一次成绩 / 考试更新（BGAppRefreshTask，系统择机运行，不保证准点）。
+	     id 和 AcademicWatchCenter.swift 里的 academicRefreshTaskId 一致。 -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>me.lovexh.xhagent.course.academic-check</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+	<!-- App 的 Documents 出现在「文件」App 里（「我的 iPhone → 徐小海 Agent」）：
+	     用户可以自己把教务系统导出的 PDF 拖进去，导入页的文件选择器也就能选到它。 -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<!-- 教务系统是 http 明文（默认 http://jw.example.invalid，各校可在导入页改）。
+	     ATS 默认会拦明文，所以开两处例外：
+	     1) NSExceptionDomains 只给默认域名开（不动全局）；
+	     2) NSAllowsArbitraryLoadsInWebContent 只放行 WKWebView 里的请求——
+	        因为地址栏允许用户填别校的 http 域名，而它不影响 URLSession。
+	     刻意**不用** NSAllowsArbitraryLoads（那才是整个 App 一刀切）。 -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>jw.example.invalid</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
+			<!-- 本地假教务站（UI 测试 / 开发验证）走协议 URLSession，也需要明文例外；
+			     真机上不会有人填这两个地址。 -->
+			<key>127.0.0.1</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

@@ -16,9 +16,11 @@ foreach ($kind in 'agent','cli') {
 }
 Push-Location $projectDir
 try {
-    & .\mobile\build.ps1 --console=plain --max-workers=3 --offline --no-build-cache -I "$PSScriptRoot\coverage.init.gradle" "-PcoverageDir=$coverageDir" :app:testDebugUnitTest
+    & .\mobile\build.ps1 --console=plain --max-workers=3 --offline --no-build-cache -I "$PSScriptRoot\coverage.init.gradle" "-PcoverageDir=$coverageDir" :core:jvmTest :app:testDebugUnitTest
     if ($LASTEXITCODE -ne 0) { throw 'JVM tests failed' }
-    $classes = 'mobile\app\build\tmp\kotlin-classes\debug'
-    & "$jdkRoot\bin\java.exe" -jar "$coverageDir\cli.jar" report "$coverageDir\app.exec" --classfiles $classes --xml "$coverageDir\app.xml"
-    if ($LASTEXITCODE -ne 0) { throw 'JaCoCo reporting failed' }
+    foreach ($mod in 'app','core') {
+        $classes = if ($mod -eq 'app') {'mobile\app\build\tmp\kotlin-classes\debug'} else {'mobile\core\build\classes\kotlin\jvm\main'}
+        & "$jdkRoot\bin\java.exe" -jar "$coverageDir\cli.jar" report "$coverageDir\$mod.exec" --classfiles $classes --xml "$coverageDir\$mod.xml"
+        if ($LASTEXITCODE -ne 0) { throw "JaCoCo reporting failed for $mod" }
+    }
 } finally { Pop-Location }

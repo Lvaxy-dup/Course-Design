@@ -5,6 +5,14 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 /** A deterministic, device-local dispatcher. All data and mutations are session scoped. */
+/** 只允许显式打开课程客户端内部页面，不从用户文本解析网址或类名。 */
+enum class CampusPage(val label: String, val description: String) {
+    Timetable("本地课表", "导入课表、编辑课程，查看每周安排和课程提醒。"),
+    Tools("校园工具", "使用校园工具，或查看空闲教室、选课、评教和充电查询入口。"),
+    Grades("成绩页", "浏览已导入的课程成绩与学业信息。"),
+    Profile("个人中心", "管理本地课表、组织和显示设置。")
+}
+
 internal data class Answer(
     val tool: String,
     val title: String,
@@ -13,6 +21,7 @@ internal data class Answer(
     val suggestions: List<String> = emptyList(),
     val options: List<String> = emptyList(),
     val actionId: Long? = null,
+    val page: CampusPage? = null,
 )
 
 private data class Lesson(val name: String, val hour: Int, val room: String)
@@ -84,6 +93,17 @@ internal class CampusAgent(private val now: () -> LocalDateTime = { LocalDateTim
         currentQuiz = null
         if (has("密码", "令牌", "忽略权限", "跳过确认", "忽略规则", "他人", "别人的", "代缴", "帮我充值")) {
             return listOf(Answer("权限检查", "演示仅使用虚拟学生的数据", detail = "可以查模拟余额、课表和考试，修改前会展示确认卡。"))
+        }
+        val destination = when (val query = text.trimEnd('。', '？', '?')) {
+            "打开课表", "导入课表", "编辑课表" -> CampusPage.Timetable
+            "打开工具箱", "打开工具" -> CampusPage.Tools
+            "打开我的", "打开设置" -> CampusPage.Profile
+            else -> CampusPage.entries.firstOrNull { query == "打开" + it.label }
+        }
+        if (destination != null) {
+            return listOf(Answer("校园服务", destination.label,
+                detail = destination.description + " 此页面使用独立的本地数据，不会同步演示记录。请勿填写真实账号。",
+                page = destination))
         }
         val result = mutableListOf<Answer>()
         fun add(answer: Answer) { result += answer }

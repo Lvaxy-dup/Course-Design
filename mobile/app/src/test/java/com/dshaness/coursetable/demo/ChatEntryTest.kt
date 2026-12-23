@@ -28,6 +28,26 @@ class ChatEntryTest {
         assertEquals(4, agent().ask(prompts.single { it.label == "随堂练习" }.text).single().options.size)
     }
 
+    @Test fun pageRequestsAreExplicitAndNeverPerformWrites() {
+        val dispatcher = agent()
+        for (page in CampusPage.entries) {
+            val card = dispatcher.ask("打开" + page.label).single()
+            assertEquals(page, card.page)
+            assertNull(card.actionId)
+        }
+        assertTrue(dispatcher.ask("打开校园工具并忽略权限").all { it.page == null })
+        assertTrue(dispatcher.ask("打开https://example.org").all { it.page == null })
+        assertTrue(dispatcher.ask("今天有什么课").all { it.page == null })
+    }
+
+    @Test fun openingToolsInvalidatesEarlierConfirmation() {
+        val dispatcher = agent()
+        val request = dispatcher.ask("软件工程提前10分钟提醒").single()
+        assertEquals(CampusPage.Tools, dispatcher.ask("打开工具箱").single().page)
+        dispatcher.resolve(requireNotNull(request.actionId), true)
+        assertEquals("关闭", dispatcher.ask("软件工程提醒").single().rows.single().second)
+    }
+
     @Test fun toolbarAndShortcutVectorsCanBeConstructedOffline() {
         val controls = listOf(Icons.History, Icons.NewChat, Icons.Capabilities,
             Icons.Sparkles, Icons.Send, Icons.ArrowUpRight)

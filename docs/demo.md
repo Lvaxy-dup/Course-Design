@@ -16,9 +16,15 @@
 
 如果只剩一分钟，展示组合查询和提醒确认即可。现场无需输入长句，切回首页可点顶部“新对话”。模拟课表和考试日期随设备日期变化，以当日卡片为准。
 
+## 从聊天进入校园页面
+
+[聊天入口卡片](evidence/android/card-campus.png) · [校园工具页](evidence/android/campus-tools.png) · [本地课表示例](evidence/android/campus-schedule.png)
+
+选择“更多提问”中的“打开校园工具”，再点“进入校园工具”。这里能查看教室、评教、选课和充电等功能入口。返回对话后可试“打开本地课表”“打开成绩页”或“打开个人中心”。本机页面使用自己的存储，初次打开会显示空状态。默认模拟对话不写入这些页面，重置演示数据也不清理本机真实文件。答辩请勿使用真实账号。
+
 ## 答辩时可打开的实现
 
 - [聊天页面](../mobile/app/src/main/java/com/dshaness/coursetable/demo/ChatActivity.kt) 的快捷提问与键盘输入共用提交入口。[本地调度](../mobile/app/src/main/java/com/dshaness/coursetable/demo/CampusAgent.kt) 中的 `ChatSession.submit` 调用 `CampusAgent.ask`，根据关键词和当前状态生成卡片。超出支持范围时提供示例。
 - 离线数据在内存中。新建对话会终止未确认操作，保留模拟档案。重置或应用进程结束后恢复初始状态。展示前无需准备真实学生资料。
-- 选讲在线模式时，先按 [部署步骤](deployment.md) 配置后端、模型和端口转发，再从“演示设置”选择“打开在线助手”，浏览器会访问本机 5173 端口。后端不可用时按系统返回键回到离线聊天。[在线调用时序](../README.md#一次手机工具调用) 和 [54 个模拟评测场景](evidence/eval.json) 可用于解释服务端与手机如何协作。
+- 选讲在线模式时，先按 [部署步骤](deployment.md) 配置后端、模型和端口转发，再从“演示设置”选择“打开在线助手”，手机将连接本机 8010 端口。后端不可用时按系统返回键回到离线聊天。[在线调用时序](../README.md#一次手机工具调用) 和 [54 个模拟评测场景](evidence/eval.json) 可用于解释服务端与手机如何协作。
 - [需求与验收](requirements.md) 中 R09–R12 对应现场演示。另见 [测试报告](testing.md)、[四项安全扫描](../security/README.md) 及 [个人贡献和协作范围](contributions.md)。

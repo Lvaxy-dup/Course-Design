@@ -2,51 +2,51 @@
   "app": {
     "counters": {
       "BRANCH": [
-        236,
-        203
+        1195,
+        11307
       ],
       "CLASS": [
-        10,
-        5
+        122,
+        355
       ],
       "COMPLEXITY": [
-        170,
-        231
+        862,
+        8473
       ],
       "INSTRUCTION": [
-        4294,
-        4785
+        18633,
+        175561
       ],
       "LINE": [
-        289,
-        260
+        1531,
+        11506
       ],
       "METHOD": [
-        79,
-        107
+        483,
+        2971
       ]
     },
     "demo_classes": {
       "com/dshaness/coursetable/demo/CampusAgent": {
         "BRANCH": [
-          226,
-          66
+          231,
+          85
         ],
         "CLASS": [
           1,
           0
         ],
         "COMPLEXITY": [
-          108,
-          56
+          110,
+          69
         ],
         "INSTRUCTION": [
-          3590,
-          198
+          3694,
+          236
         ],
         "LINE": [
-          216,
-          4
+          223,
+          6
         ],
         "METHOD": [
           19,
@@ -84,7 +84,41 @@
       "errors": 0,
       "failures": 0,
       "skipped": 0,
-      "tests": 16
+      "tests": 162
+    }
+  },
+  "core": {
+    "counters": {
+      "BRANCH": [
+        4453,
+        3722
+      ],
+      "CLASS": [
+        272,
+        66
+      ],
+      "COMPLEXITY": [
+        3041,
+        3148
+      ],
+      "INSTRUCTION": [
+        55114,
+        18215
+      ],
+      "LINE": [
+        5136,
+        984
+      ],
+      "METHOD": [
+        1690,
+        473
+      ]
+    },
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 506
     }
   },
   "counter_order": [

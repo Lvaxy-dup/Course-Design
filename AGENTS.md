@@ -12,5 +12,5 @@
 ## 快速定位
 
 - backend/server 和 backend/handbook 分别负责接口、模型与资料读取。backend/frontend 是浏览器入口。
-- mobile/app 是独立 Android 演示，mobile/integration 保存依赖宿主的手机协议适配器。不得提交宿主工程、学校知识库、个人信息、原始资料、签名材料或本机运行文件。
+- mobile/app、mobile/core、mobile/iosApp 分别负责 Android、共享业务与 SwiftUI。演示会话与客户端本地数据隔离。保持学校知识库、真实身份信息、签名和生产配置不入库。
 - docs/evidence 与 security 保存机器结果摘要。更新时使用 tools 中的采集脚本，保留失败记录和修复依据。

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "mobile/integration/core/src/commonMain/kotlin/com/dshaness/coursetable/assistant"
+SOURCE = ROOT / "mobile/core/src/commonMain/kotlin/com/dshaness/coursetable/assistant"
 
 
 def check():

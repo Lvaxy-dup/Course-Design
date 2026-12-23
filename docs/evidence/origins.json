@@ -154,6 +154,56 @@
   "mobile": {
     "commit": "a337aa7618e991feeb2b3cd7db5ba2ff6ec8b095",
     "paths": {
+      "app/src/androidTest/java/com/dshaness/coursetable/TabDragInstrumentedTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/debug/java/com/dshaness/coursetable/academic/AcademicWatchDebugReceiver.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/AppContainer.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/JwBackgroundRunner.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/JwDiagnosticsExport.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/JwImportActivity.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/JwWebActivity.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/MainActivity.kt": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ScheduleApp.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/academic/AcademicNotifier.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/academic/AcademicWatchJobService.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/academic/AcademicWatchReceiver.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/academic/AcademicWatchScheduler.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/academic/AcademicWatcher.kt": [
+        "lvaxy"
+      ],
       "app/src/main/java/com/dshaness/coursetable/assistant/AndroidAssistantAdvancedTools.kt": [
         "lvaxy"
       ],
@@ -170,6 +220,102 @@
         "lvaxy"
       ],
       "app/src/main/java/com/dshaness/coursetable/assistant/HandbookSessionFile.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/charging/ChargingRepository.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/data/AndroidKeystoreSecretKey.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/data/FileTextFileStore.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/data/JwCredentialsStore.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/data/ProfileAvatarStore.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/management/AppManagement.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/management/ImportantAnnouncementPrompt.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/management/ManagementClient.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/management/ManagementScreen.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/management/MessageCenter.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/parse/PdfBoxTextReader.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/parse/PdfTimetableReader.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/privacy/PrivacyLoginConsent.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ranking/RankingClient.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ranking/RankingModels.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ranking/RankingRepository.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/reminder/BootReceiver.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/reminder/Notifications.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/reminder/ReminderReceiver.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/reminder/ReminderScheduler.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/reminder/SelectionReminder.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/AppViewModel.kt": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/CourseTableApp.kt": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/HomeShell.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/MenuPull.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/PrimaryTabBar.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/PrimaryTabGeometry.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/PrimaryTabPager.kt": [
         "lvaxy"
       ],
       "app/src/main/java/com/dshaness/coursetable/ui/assistant/AnswerDocument.kt": [
@@ -202,6 +348,165 @@
       "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantTimeline.kt": [
         "lvaxy"
       ],
+      "app/src/main/java/com/dshaness/coursetable/ui/charging/ChargingScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/courses/CourseEditSheet.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/courses/CoursesScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/imports/ImportScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/onboarding/OnboardingScreen.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/AcademicDesign.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/ClassImportFlow.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/ClassTimetableImport.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/GradesScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/JwDiagnosticsPanel.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/OrgScreens.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/OrgShareScreens.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/ProfileIcons.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/ProfileNav.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/ProfileScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/QrCodeAndroid.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/profile/RankingPanel.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/settings/ScheduleTemplateSheet.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/settings/SettingsScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/AndroidImageDecoder.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/AppIcons.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/CourseColors.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/Design.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/DesignScheme.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/Editorial.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/PageHeading.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/PrimaryTabIcons.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/SeedScheme.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/Theme.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/ToolIcons.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/theme/Typography.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/timetable/FriendViews.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/timetable/TimetableCellHitTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/timetable/TimetableDrag.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/timetable/TimetableScreen.kt": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/EvaluationModel.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/EvaluationScreen.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/RoomModel.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/RoomScreen.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/SelectionModel.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/SelectionParts.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/SelectionScreen.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/SnoreMeterScreen.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/tools/ToolsScreen.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/widget/CourseWidgetProviders.kt": [
+        "dshaness"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/widget/CourseWidgetRenderer.kt": [
+        "dshaness"
+      ],
       "app/src/test/java/com/dshaness/coursetable/assistant/AndroidAssistantToolsTest.kt": [
         "lvaxy"
       ],
@@ -211,10 +516,62 @@
       "app/src/test/java/com/dshaness/coursetable/assistant/ConversationHistoryTest.kt": [
         "lvaxy"
       ],
+      "app/src/test/java/com/dshaness/coursetable/assistant/HandbookClientTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/data/JwCredentialsStoreTest.kt": [
+        "dshaness"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/jw/JwClassProtocolTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/jw/JwProtocolClientTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/management/ImportantAnnouncementPromptTest.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/management/ManagementClientTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ranking/RankingTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/PrimaryTabGeometryTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/PrimaryTabPagerStateTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/TabDragTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
       "app/src/test/java/com/dshaness/coursetable/ui/assistant/AnswerDocumentTest.kt": [
         "lvaxy"
       ],
       "app/src/test/java/com/dshaness/coursetable/ui/assistant/AssistantTimelineTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/profile/ClassImportFlowTest.kt": [
+        "dshaness"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/profile/ProfileNavTest.kt": [
+        "dshaness"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/profile/QrRotationTest.kt": [
+        "dshaness"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/theme/SeedSchemeTest.kt": [
+        "dshaness"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/timetable/TimetableCellHitTestTest.kt": [
+        "lvaxy"
+      ],
+      "baselineprofile/src/main/java/com/dshaness/coursetable/baselineprofile/BaselineProfileGenerator.kt": [
         "lvaxy"
       ],
       "build.ps1": [
@@ -247,14 +604,410 @@
       "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/ChatProtocol.kt": [
         "lvaxy"
       ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/charging/Charging.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/charging/ChargingBoard.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/charging/ChargingCatalog.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/charging/ChargingPortParser.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/crypto/JwRsa.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/AppPrivacyPolicy.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/CourseAdjustment.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/CourseDisplay.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/CourseEditing.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/Friend.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/GzipCodec.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwAcademic.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwAcademicWatch.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwAutoSync.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwCacheStore.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwCredentials.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwExamCountdown.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwImportMode.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwMenuGlyph.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwPortal.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwProfileMenu.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwSession.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/JwUrl.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/Model.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/Onboarding.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/Org.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/OrgAvailability.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/OrgShare.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/OrgStore.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/ProfileHome.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/ReminderPlan.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/ScheduleTemplate.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/TextFileStore.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/TimeMath.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/TimetableQueries.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/TimetableStore.kt": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/data/TimetableWriteLock.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwClassTimetable.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwDataSync.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwDiagnostics.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwEvaluation.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwProtocolClient.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwRooms.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwSchoolCalendar.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwSelection.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwSelectionPlanner.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/jw/JwSelectionSchedule.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/management/ManagementProtocol.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/management/NoticeLinks.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/management/ReleaseVerification.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/net/JwCookieJar.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/net/JwHttp.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/net/UrlCodec.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/CourseParser.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/HtmlDocument.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/JwPortalParser.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/JwProtocolParser.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/JwTimetableParser.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/ParsedCourses.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/PdfTextLayout.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/PdfTextReader.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/PdfTimetableParser.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/parse/TextItem.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/BackExitGuard.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/MenuPullPhysics.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/AppIconGeometry.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/ColorMath.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/CoursePalettes.kt": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/DesignTokens.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/ImagePixelDecoder.kt": [
+        "dshaness"
+      ],
       "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/LucideIconGeometry.kt": [
         "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/ProfileIconGeometry.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/ThemeSeeds.kt": [
+        "dshaness"
       ],
       "core/src/commonTest/kotlin/com/dshaness/coursetable/assistant/ChatProtocolTest.kt": [
         "lvaxy"
       ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/charging/ChargingPortParserTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/crypto/JwRsaTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/CourseAdjustmentTest.kt": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/CourseDisplayTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/CourseEditingTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/FriendTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwAcademicTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwAcademicWatchTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwAutoSyncTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwCacheStoreTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwMenuCatalogTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwMenuGlyphTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwSessionTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/JwUrlTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/MemberQrCodeTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/OnboardingTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/OrgAvailabilityTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/OrgFixtures.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/OrgStoreTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/ProfileHomeTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/ReminderPlanTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/SemesterGridPeriodsTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/StoreMutationsTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/data/WeekDatesTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/jw/JwDiagnosticsTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/jw/JwRoomPlannerTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/jw/JwSelectionPlannerTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/jw/JwSelectionScheduleTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/management/ManagementProtocolTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/management/ReleaseVerificationTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/net/JwCookieJarTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/net/UrlCodecTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/parse/JwPortalFixtures.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/parse/JwPortalParserTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/parse/JwProtocolParserTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/parse/PastedTextTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/ui/BackExitGuardTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/ui/MenuPullPhysicsTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/ui/theme/AppIconGeometryTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/ui/theme/CourseColorsTest.kt": [
+        "dshaness"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/ui/theme/ProfileIconGeometryTest.kt": [
+        "lvaxy"
+      ],
       "core/src/iosMain/kotlin/com/dshaness/coursetable/assistant/IosAssistantTools.kt": [
         "lvaxy"
+      ],
+      "core/src/iosMain/kotlin/com/dshaness/coursetable/crypto/JwSecureRandom.ios.kt": [
+        "dshaness"
+      ],
+      "core/src/iosMain/kotlin/com/dshaness/coursetable/data/GzipCodec.ios.kt": [
+        "dshaness"
+      ],
+      "core/src/iosMain/kotlin/com/dshaness/coursetable/data/TimetableWriteLock.ios.kt": [
+        "lvaxy"
+      ],
+      "core/src/iosMain/kotlin/com/dshaness/coursetable/net/JwHttp.ios.kt": [
+        "dshaness"
+      ],
+      "core/src/iosMain/kotlin/com/dshaness/coursetable/parse/PdfKitTextReader.kt": [
+        "dshaness"
+      ],
+      "core/src/iosTest/kotlin/com/dshaness/coursetable/parse/PdfKitTextReaderTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmMain/kotlin/com/dshaness/coursetable/crypto/JwSecureRandom.jvm.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmMain/kotlin/com/dshaness/coursetable/data/GzipCodec.jvm.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmMain/kotlin/com/dshaness/coursetable/data/TimetableWriteLock.jvm.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmMain/kotlin/com/dshaness/coursetable/net/JwHttp.jvm.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/CorePurityTest.kt": [
+        "dshaness"
       ],
       "core/src/jvmTest/kotlin/com/dshaness/coursetable/assistant/AssistantAdvancedQueriesTest.kt": [
         "lvaxy"
@@ -265,7 +1018,110 @@
       "core/src/jvmTest/kotlin/com/dshaness/coursetable/assistant/AssistantTimetableEditsTest.kt": [
         "lvaxy"
       ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/charging/ChargingBoardTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/crypto/JwRsaJvmTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/data/OrgQrScanRoundTripTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/data/ScheduleTemplateTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/data/SemesterTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/data/TimetableStoreTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/jw/JwClassTimetableTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/jw/JwEvaluationTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/jw/JwProtocolFakeServerTest.kt": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/jw/JwRoomsTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/jw/JwSelectionTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/parse/CourseParserTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/parse/DesktopPdfText.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/parse/JwTimetableParserTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/parse/PdfLayoutTest.kt": [
+        "dshaness"
+      ],
+      "core/src/jvmTest/resources/rooms/options.html": [
+        "lvaxy"
+      ],
+      "iosApp/Shared/WidgetSnapshot.swift": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "iosApp/Sources/AcademicWatchCenter.swift": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
+      "iosApp/Sources/AppManagement.swift": [
+        "1nbuhuiwan",
+        "lvaxy"
+      ],
       "iosApp/Sources/AssistantView.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/ChargingView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/ClassTimetableImportView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/CourseEditSheet.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/CourseTableApp.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/DemoAccount.swift": [
+        "1nbuhuiwan"
+      ],
+      "iosApp/Sources/Design.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/EvaluationView.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/FloatingPrimaryTabBar.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/FriendViews.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/GradesView.swift": [
         "lvaxy"
       ],
       "iosApp/Sources/HandbookChat.swift": [
@@ -276,6 +1132,178 @@
       ],
       "iosApp/Sources/HandbookTools.swift": [
         "lvaxy"
+      ],
+      "iosApp/Sources/HomeShellView.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/ImportView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/JwAutoSyncCenter.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/JwCredentialStore.swift": [
+        "1nbuhuiwan",
+        "dshaness"
+      ],
+      "iosApp/Sources/JwDiagnosticsExport.swift": [
+        "dshaness"
+      ],
+      "iosApp/Sources/JwDiagnosticsView.swift": [
+        "dshaness"
+      ],
+      "iosApp/Sources/JwImportView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/JwLoginSheet.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/JwProfileFetcher.swift": [
+        "dshaness"
+      ],
+      "iosApp/Sources/JwProtocolSession.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/JwWebSheet.swift": [
+        "dshaness"
+      ],
+      "iosApp/Sources/MenuPullModel.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/OnboardingView.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/OrgScanView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/OrgViews.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/PrivacyLoginConsent.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/ProfileIcons.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/ProfileView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/PullScrollProbe.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/RankingCenter.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/ReminderScheduler.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/RoomView.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/SelectionView.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/SettingsView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/SnoreMeterView.swift": [
+        "dshaness"
+      ],
+      "iosApp/Sources/ThemeAccent.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/ToolsView.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Sources/WidgetSnapshotWriter.swift": [
+        "lvaxy"
+      ],
+      "iosApp/UITests/CourseEditingUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/DynamicColorUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/ImportAndBackgroundUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/JwAutoLoginUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/JwImportUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/NavigationUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/OrgUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/PdfImportUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/ProfileUITests.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/ReminderUITests.swift": [
+        "1nbuhuiwan",
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/SettingsUITests.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/UITests/UITestHelpers.swift": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "iosApp/Widgets/CourseWidgets.swift": [
+        "lvaxy"
+      ],
+      "tools/FakeJwKey.java": [
+        "lvaxy"
+      ],
+      "tools/fake_jw_server.py": [
+        "dshaness",
+        "lvaxy"
+      ],
+      "tools/make_lucide_icons.py": [
+        "lvaxy"
+      ],
+      "tools/make_sample_timetable_pdf.py": [
+        "dshaness"
+      ],
+      "tools/verify-jw-url-prefix.sh": [
+        "dshaness"
       ]
     }
   }

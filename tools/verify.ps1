@@ -20,6 +20,6 @@ try {
     & ..\.venv\Scripts\python.exe -m scripts.web_smoke
     if ($LASTEXITCODE) { throw 'Web acceptance failed' }
     Set-Location $repo
-    & .\mobile\build.ps1 :app:testDebugUnitTest :app:assembleDebug
+    & .\mobile\build.ps1 :core:jvmTest :app:testDebugUnitTest :app:assembleDebug
     if ($LASTEXITCODE) { throw 'Mobile build or JVM test failed' }
 } finally { Pop-Location }

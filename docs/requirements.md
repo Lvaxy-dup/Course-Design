@@ -20,8 +20,10 @@
 | R10 | 查询校园卡和宿舍用电 | 样例消费按分累计，剩余金额 126.50 元。剩余 38.6 度按近三天均值预测约 7 天。 | CampusAgent、组合查询设备截图 |
 | R11 | 查看考试重点、答题和复习 | 五道模拟练习，答错加入错题本，重做答对移出。规划时引用错题数量和考试日期。 | practiceRecordsWrongAnswerAndReviewClearsIt、examTopicsRespectSelectedCourse |
 | R12 | 调课、停课、提醒和重置 | 修改前显示原值和目标。取消和过期编号无效，冲突拒绝。重置清空历史与模拟变更。 | cancelClassThenRestore、moveRejectsConflictsAndOnlyChangesTheSelectedDay、historyAndResetHaveDifferentScope |
+| R13 | 在聊天中提出“打开本地课表”“打开校园工具”“打开成绩页”或“打开个人中心” | 回复显示目标和数据边界。点击按钮进入对应页面，不能由任意网址打开页面。新请求撤销待确认的操作。 | CampusPage、ChatEntryTest、CourseTableApp |
+| R14 | 在本地读取课程表及学业缓存 | 支持单页、多页和跨周课表。授权为空时不得推断真实成绩。 | PdfLayoutTest、JwTimetableParserTest、AssistantAdvancedQueriesTest |
 
-答辩优先演示 R09–R12。R01–R08 描述在线助手和平台能力，其中手机个人工具依赖外部宿主，公开版可查阅适配器源码与模拟评测。演示余额、电量和题目来自本机样例，真实校园卡、宿舍电表与学校题库接口仍需对接。充电桩空闲与宿舍剩余电量属于不同查询。
+演示优先选择 R09–R14。R01–R08 描述在线助手与平台能力。真实校园卡、宿舍电表和学校题库仍需授权对接，充电桩空闲与宿舍电量为不同查询。
 
 ## 质量约束
 

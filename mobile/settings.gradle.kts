@@ -22,3 +22,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "XHAgentMobile"
 include(":app")
+
+// Shared pure-Kotlin core (parsing / domain / colour math), used by Android and, later, iOS.
+include(":core")
+
+// Baseline Profile 生成器（Macrobenchmark）：在 API 33+ 设备/模拟器上跑一遍启动 + 翻周 + 切页，
+// 把用到的代码写进 app 的 baseline-prof.txt，release 包安装后这些代码直接 AOT 编译。见 HANDOFF 第 74 节。
+include(":baselineprofile")

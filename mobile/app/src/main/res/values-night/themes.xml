@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      深色模式下的原生控件主题。
+
+      浅色那份 parent 是 android:Theme.Material.Light（见 values/themes.xml），
+      文字是深色。深色模式下 values-night/colors.xml 把 window_background 换成了
+      近黑色，但那个浅色主题的文字还是深色 —— 教务导入页（唯一用原生 View 的页面）
+      就变成黑字黑底，勾选框、账号密码、状态提示全看不见（模拟器实测）。
+      这里把同一套 style 换成深色 Material 父主题，原生控件自动用浅色文字。
+      Compose 界面自己定颜色，不受影响。
+    -->
+    <style name="Theme.CourseTable" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+</resources>

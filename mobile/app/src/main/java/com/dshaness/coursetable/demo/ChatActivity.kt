@@ -39,9 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModel
-import android.net.Uri
-import android.content.ActivityNotFoundException
-import android.widget.Toast
+import com.dshaness.coursetable.MainActivity
 import com.dshaness.coursetable.ui.assistant.AssistantIcons as Icons
 
 class ChatActivity : ComponentActivity() {
@@ -65,12 +63,11 @@ class ChatActivity : ComponentActivity() {
                 primaryContainer = Color(0xffdff2ed), outlineVariant = Color(0xffdce6e6)
             )
             MaterialTheme(colorScheme = colors) {
-                ChatHome(session) {
-                    try {
-                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("http://127.0.0.1:5173/")))
-                    } catch (_: ActivityNotFoundException) {
-                        Toast.makeText(this, "未找到可用浏览器", Toast.LENGTH_SHORT).show()
-                    }
+                ChatHome(session, openPage = { page ->
+                    startActivity(Intent(this, MainActivity::class.java)
+                        .putExtra(MainActivity.EXTRA_COURSE_PAGE, page.name))
+                }) {
+                    startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_ONLINE_CHAT, true))
                 }
             }
         }
@@ -128,13 +125,13 @@ internal val prompts by lazy {
     )
 }
 internal val examples = listOf("查校园卡余额、宿舍电量和明天的课表", "按近期考试安排复习", "软件工程提前10分钟提醒")
-internal val more = listOf("找小组开会的空闲教室", "我的错题", "查询班车", "查充电桩", "转专业有什么条件", "蓝桥杯是什么级别",
+internal val more = CampusPage.entries.map { "打开" + it.label } + listOf("找小组开会的空闲教室", "我的错题", "查询班车", "查充电桩", "转专业有什么条件", "蓝桥杯是什么级别",
     "查选课余量", "查评教进度", "查看提醒", "明天第一节提前15分钟提醒")
 
 private val colors @Composable get() = MaterialTheme.colorScheme
 
 @Composable
-private fun ChatHome(session: ChatSession, online: () -> Unit) {
+private fun ChatHome(session: ChatSession, openPage: (CampusPage) -> Unit, online: () -> Unit) {
     var modal by remember { mutableStateOf("") }
     var draft by rememberSaveable { mutableStateOf("") }
     val focus = LocalFocusManager.current
@@ -176,6 +173,11 @@ private fun ChatHome(session: ChatSession, online: () -> Unit) {
                         for (answer in turn.results) {
                             ResultCard(answer, index == turns.lastIndex && session.live, send) { id, approved ->
                                 session.submit(if (approved) "确认修改" else "取消", id)
+                            }
+                            if (index == turns.lastIndex && session.live) {
+                                answer.page?.let { page ->
+                                    Button(onClick = { openPage(page) }) { Text("进入" + page.label) }
+                                }
                             }
                         }
                     }
@@ -221,7 +223,7 @@ private fun ChatHome(session: ChatSession, online: () -> Unit) {
                         }
                         "更多提问" -> (examples + more).forEach { q -> TextButton(onClick = { modal = ""; send(q) }) { Text(q) } }
                         "演示设置" -> {
-                            Text("课表、余额、成绩和题目来自本地样例。在线助手在浏览器中打开本地 Web 服务，需先配置模型和端口转发。")
+                            Text("课表、余额、成绩和题目来自本地样例。在线助手需要连接已配置模型的后端。")
                             TextButton(onClick = { modal = ""; online() }) { Text("打开在线助手") }
                             TextButton(onClick = { modal = "重置演示" }) { Text("重置演示数据") }
                         }

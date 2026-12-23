@@ -1,0 +1,5 @@
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 只暴露分享用的那一个子目录；正式的诊断包在 noBackupFilesDir，不对外。 -->
+    <cache-path name="jw_diagnostics" path="jw_diagnostics/" />
+    <cache-path name="app_updates" path="app_updates/" />
+</paths>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      注意这里必须是 Light：框架的 android:Theme.Material 是深色主题，
+      原生控件（TextView / EditText / Button）会继承白色文字，
+      在浅色的 windowBackground 上等于看不见。
+      Compose 界面自己定颜色，不受影响。
+    -->
+    <style name="Theme.CourseTable" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- 仅保留系统必需的背景过渡；不显示品牌图、不额外延长启动时间。 -->
+    <style name="Theme.CourseTable.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_empty</item>
+        <item name="postSplashScreenTheme">@style/Theme.CourseTable</item>
+    </style>
+
+</resources>

@@ -31,20 +31,24 @@ Pop-Location
 2. 从根目录执行 `./backend/scripts/dev.ps1`。脚本返回两个进程的 PID，日志在 backend/.runtime 下。浏览器打开 http://127.0.0.1:5173，检查 http://127.0.0.1:8010/api/health。开发代理把 /api 转给 8010。
 3. 如需手动启动，在 backend 下执行 `..\.venv\Scripts\python.exe -m uvicorn server.app:create_app --factory --host 127.0.0.1 --port 8010`，另一个终端在 backend/frontend 执行 `npm.cmd run dev`。退出用 Ctrl+C，脚本启动的进程按其返回 PID 关闭。
 
-## Android 独立演示
+## Android 聊天与校园工具
 
 演示时直接安装调试 APK，打开“徐小海 Agent”即可使用本地聊天。无需启动开发服务。通过右上角“演示设置”进入在线助手时，先执行上文的后端配置，并连接 USB 调试，执行下方 adb reverse。系统返回键可以回到离线会话。
 
 设置 COURSETABLE_JDK 为本机 JDK 21 安装目录，ANDROID_HOME 为 SDK 目录。首次构建需要获取 Gradle 和 SDK 依赖。运行以下命令。
 
 ```powershell
-.\mobile\build.ps1 :app:testDebugUnitTest :app:assembleDebug
+.\mobile\build.ps1 :core:jvmTest :app:testDebugUnitTest :app:assembleDebug
 adb install -r mobile/app/build/outputs/apk/debug/app-debug.apk
 # 仅在线助手需要端口转发
-adb reverse tcp:5173 tcp:5173
+adb reverse tcp:8010 tcp:8010
 ```
 
-调试包标识为 `me.lovexh.xhagent.course.debug`，使用本机调试签名。在线入口通过浏览器打开 http://127.0.0.1:5173/，需同时运行 Web 和后端。iOS 和共享客户端接入源码位于 [适配器目录](../mobile/integration/README.md)，需在宿主工程中验证。
+调试包标识为 `me.lovexh.xhagent.course.debug`，使用本机调试签名。在线助手默认通过 USB 转发使用 http://127.0.0.1:8010。教务、充电、排名等服务的生产域名已替换为 .invalid 示例地址或关闭，演示无需填写真实账户。
+
+## iOS 接入
+
+在 macOS 准备 Xcode、XcodeGen 和 JDK 21，进入 mobile/iosApp 执行 `xcodegen generate`，用 Xcode 打开生成的 CourseTable.xcodeproj。选择 CourseTable 方案与模拟器。真机调试需自行在本机配置开发团队、应用组和签名，切勿提交证书。服务地址为占位符，iOS 未在本轮 Windows 环境下构建。
 
 ## 服务部署与回滚
 

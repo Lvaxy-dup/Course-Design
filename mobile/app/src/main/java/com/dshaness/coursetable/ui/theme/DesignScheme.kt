@@ -1,0 +1,97 @@
+package com.dshaness.coursetable.ui.theme
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+/** 全局暖纸色与实心表面；浮层、菜单与内容共享同一套明暗层级。 */
+val DesignLightScheme: ColorScheme = lightColorScheme(
+    primary = Color(0xFFA84F32),
+    onPrimary = Color(0xFFFFFEFA),
+    primaryContainer = Color(0xFFF1DFD4),
+    onPrimaryContainer = Color(0xFF63341F),
+    secondary = Color(0xFF596F49),
+    onSecondary = Color(0xFFFFFEFA),
+    secondaryContainer = Color(0xFFE7EBDD),
+    onSecondaryContainer = Color(0xFF34432B),
+    tertiary = Color(0xFF4C7295),
+    onTertiary = Color(0xFFFFFEFA),
+    tertiaryContainer = Color(0xFFE3EBF1),
+    onTertiaryContainer = Color(0xFF2C455D),
+    background = Color(0xFFFAF9F5),
+    onBackground = Color(0xFF141413),
+    surface = Color(0xFFFFFEFA),
+    onSurface = Color(0xFF141413),
+    surfaceVariant = Color(0xFFF0EEE6),
+    onSurfaceVariant = Color(0xFF66645E),
+    surfaceTint = Color(0xFFD97757),
+    surfaceContainerLowest = Color(0xFFFFFEFA),
+    surfaceContainerLow = Color(0xFFF7F5EF),
+    surfaceContainer = Color(0xFFF0EEE6),
+    surfaceContainerHigh = Color(0xFFEAE7DD),
+    surfaceContainerHighest = Color(0xFFE2DFD4),
+    outline = Color(0xFF928F85),
+    outlineVariant = Color(0xFFDCD9CF),
+    error = Color(0xFFAB443B),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFF6E3DE),
+    onErrorContainer = Color(0xFF652C25),
+    inverseSurface = Color(0xFF292824),
+    inverseOnSurface = Color(0xFFFAF9F5),
+    // 提示条（深色底）上「撤销 / 查看」的颜色；不写就是 Material 默认紫色
+    inversePrimary = Color(0xFFE8A083),
+)
+
+val DesignDarkScheme: ColorScheme = darkColorScheme(
+    primary = Color(0xFFE8A083),
+    onPrimary = Color(0xFF3B251B),
+    primaryContainer = Color(0xFF55382B),
+    onPrimaryContainer = Color(0xFFF5DCCF),
+    secondary = Color(0xFFAFBF96),
+    onSecondary = Color(0xFF24321B),
+    secondaryContainer = Color(0xFF394530),
+    onSecondaryContainer = Color(0xFFE5EBD8),
+    tertiary = Color(0xFFADC7DF),
+    onTertiary = Color(0xFF20374B),
+    tertiaryContainer = Color(0xFF344959),
+    onTertiaryContainer = Color(0xFFDCEAF4),
+    background = Color(0xFF22211E),
+    onBackground = Color(0xFFF2F0E8),
+    surface = Color(0xFF2B2A26),
+    onSurface = Color(0xFFF2F0E8),
+    surfaceVariant = Color(0xFF34332E),
+    onSurfaceVariant = Color(0xFFBEBAB0),
+    surfaceTint = Color(0xFFE8A083),
+    surfaceContainerLowest = Color(0xFF272622),
+    surfaceContainerLow = Color(0xFF2B2A26),
+    surfaceContainer = Color(0xFF34332E),
+    surfaceContainerHigh = Color(0xFF3D3B35),
+    surfaceContainerHighest = Color(0xFF46433C),
+    outline = Color(0xFFA5A095),
+    outlineVariant = Color(0xFF4C4941),
+    error = Color(0xFFF1A999),
+    onError = Color(0xFF4A211A),
+    errorContainer = Color(0xFF603229),
+    onErrorContainer = Color(0xFFF9DED6),
+    inverseSurface = Color(0xFFF2F0E8),
+    inverseOnSurface = Color(0xFF22211E),
+    inversePrimary = Color(0xFFA84F32),
+)
+
+/** 用户选择背景图时，仅覆盖强调色；纸面与文字仍使用统一设计。 */
+fun ColorScheme.withImageAccent(image: ColorScheme): ColorScheme = copy(
+    primary = image.primary,
+    onPrimary = image.onPrimary,
+    primaryContainer = image.primaryContainer,
+    onPrimaryContainer = image.onPrimaryContainer,
+    inversePrimary = image.inversePrimary,
+    secondary = image.secondary,
+    onSecondary = image.onSecondary,
+    secondaryContainer = image.secondaryContainer,
+    onSecondaryContainer = image.onSecondaryContainer,
+    tertiary = image.tertiary,
+    onTertiary = image.onTertiary,
+    tertiaryContainer = image.tertiaryContainer,
+    onTertiaryContainer = image.onTertiaryContainer,
+)

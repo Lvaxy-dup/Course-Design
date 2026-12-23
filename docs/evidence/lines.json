@@ -20,27 +20,38 @@
     "test": 1879
   },
   "mobile/app": {
-    "files": 5,
-    "nonblank": 844,
-    "source": 727,
-    "test": 171
+    "files": 128,
+    "nonblank": 22463,
+    "source": 20801,
+    "test": 3161
   },
-  "mobile/integration": {
-    "files": 37,
-    "nonblank": 6389,
-    "source": 5575,
-    "test": 1271
+  "mobile/baselineprofile": {
+    "files": 1,
+    "nonblank": 61,
+    "source": 69
+  },
+  "mobile/core": {
+    "files": 152,
+    "nonblank": 17675,
+    "source": 12490,
+    "test": 7191
+  },
+  "mobile/iosApp": {
+    "files": 58,
+    "nonblank": 17556,
+    "source": 17107,
+    "test": 1957
   },
   "tools": {
-    "files": 18,
-    "nonblank": 1303,
-    "source": 539,
+    "files": 23,
+    "nonblank": 2539,
+    "source": 1926,
     "test": 880
   },
   "total": {
-    "files": 104,
-    "nonblank": 14434,
-    "source": 11534,
-    "test": 4201
+    "files": 406,
+    "nonblank": 66192,
+    "source": 57086,
+    "test": 15068
   }
 }
