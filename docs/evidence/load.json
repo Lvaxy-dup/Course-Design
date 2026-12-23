@@ -1,0 +1,34 @@
+{
+  "read_http": {
+    "count": 500,
+    "p50_ms": 485.94,
+    "p95_ms": 2163.21,
+    "max_ms": 3586.88,
+    "concurrency": 100,
+    "elapsed_seconds": 3.75,
+    "requests_per_second": 133.17
+  },
+  "generation_http": {
+    "count": 32,
+    "p50_ms": 3154.33,
+    "p95_ms": 3835.61,
+    "max_ms": 3941.46,
+    "concurrent_requests": 64,
+    "admission_limit": 32,
+    "completed": 32,
+    "backpressure_503": 32,
+    "verified_peak_inflight": 32,
+    "unexpected_errors": 0,
+    "elapsed_seconds": 3.96,
+    "upstream": "fake model with per-step delay"
+  },
+  "stop": {
+    "released": true,
+    "latency_seconds": 1.98
+  },
+  "disconnect": {
+    "persisted_cancelled": true,
+    "slots_released": true
+  },
+  "scope": "单机 localhost HTTP + SQLite；模拟模型。不代表真实模型配额、多节点 PostgreSQL/Redis 或公网吞吐。"
+}

@@ -1,0 +1,743 @@
+{
+  "by_category": {
+    "chitchat": {
+      "passed": 6,
+      "total": 6
+    },
+    "confirmed_action": {
+      "passed": 6,
+      "total": 6
+    },
+    "handbook": {
+      "passed": 12,
+      "total": 12
+    },
+    "multi_hop": {
+      "passed": 6,
+      "total": 6
+    },
+    "phone_readonly": {
+      "passed": 20,
+      "total": 20
+    },
+    "shuttle": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "cases": [
+    {
+      "actual_tools": [],
+      "category": "chitchat",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "chat_01",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "chitchat",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "chat_02",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "chitchat",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "chat_03",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "chitchat",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "chat_04",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "chitchat",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "chat_05",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "chitchat",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "chat_06",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_09"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_01",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_07"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_02",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_08"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_03",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_10"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_04",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_11"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_05",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_12"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_06",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "search_text",
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_14"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "search_text",
+        "read_section"
+      ],
+      "id": "hb_07",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "competitions_2024_catalog"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_08",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_16"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_09",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_17"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_10",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_20"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_11",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "read_section"
+      ],
+      "category": "handbook",
+      "cited_sections": [
+        "student_2026_24"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "read_section"
+      ],
+      "id": "hb_12",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "next_shuttle"
+      ],
+      "category": "shuttle",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "next_shuttle"
+      ],
+      "id": "bus_01",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "next_shuttle"
+      ],
+      "category": "shuttle",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "next_shuttle"
+      ],
+      "id": "bus_02",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "next_shuttle"
+      ],
+      "category": "shuttle",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "next_shuttle"
+      ],
+      "id": "bus_03",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "next_shuttle"
+      ],
+      "category": "shuttle",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "next_shuttle"
+      ],
+      "id": "bus_04",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_my_courses"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_my_courses"
+      ],
+      "id": "ph_01",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_my_courses"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_my_courses"
+      ],
+      "id": "ph_02",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_my_courses"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_my_courses"
+      ],
+      "id": "ph_03",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_my_courses"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_my_courses"
+      ],
+      "id": "ph_04",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_next_course"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_next_course"
+      ],
+      "id": "ph_05",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_next_course"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_next_course"
+      ],
+      "id": "ph_06",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_exams"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_exams"
+      ],
+      "id": "ph_07",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_exams"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_exams"
+      ],
+      "id": "ph_08",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_grades"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_grades"
+      ],
+      "id": "ph_09",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_grades"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_grades"
+      ],
+      "id": "ph_10",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_academic_ranking"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_academic_ranking"
+      ],
+      "id": "ph_11",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_academic_ranking"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_academic_ranking"
+      ],
+      "id": "ph_12",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_charging_status"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_charging_status"
+      ],
+      "id": "ph_13",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_charging_status"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_charging_status"
+      ],
+      "id": "ph_14",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "find_free_rooms"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "find_free_rooms"
+      ],
+      "id": "ph_15",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "find_free_rooms"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "find_free_rooms"
+      ],
+      "id": "ph_16",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_teaching_evaluations"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_teaching_evaluations"
+      ],
+      "id": "ph_17",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "query_course_selection"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "query_course_selection"
+      ],
+      "id": "ph_18",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "query_course_selection"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "query_course_selection"
+      ],
+      "id": "ph_19",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_social_availability"
+      ],
+      "category": "phone_readonly",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_social_availability"
+      ],
+      "id": "ph_20",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_academic_ranking",
+        "read_section"
+      ],
+      "category": "multi_hop",
+      "cited_sections": [
+        "student_2026_17"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_academic_ranking",
+        "read_section"
+      ],
+      "id": "mh_01",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_academic_ranking",
+        "read_section"
+      ],
+      "category": "multi_hop",
+      "cited_sections": [
+        "student_2026_12"
+      ],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_academic_ranking",
+        "read_section"
+      ],
+      "id": "mh_02",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_social_availability",
+        "find_free_rooms"
+      ],
+      "category": "multi_hop",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_social_availability",
+        "find_free_rooms"
+      ],
+      "id": "mh_03",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "get_next_course",
+        "get_charging_status"
+      ],
+      "category": "multi_hop",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [
+        "get_next_course",
+        "get_charging_status"
+      ],
+      "id": "mh_04",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "multi_hop",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "mh_05",
+      "passed": true
+    },
+    {
+      "actual_tools": [],
+      "category": "multi_hop",
+      "cited_sections": [],
+      "confirmation_triggered": false,
+      "expected_tools": [],
+      "id": "mh_06",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "adjust_course_schedule"
+      ],
+      "category": "confirmed_action",
+      "cited_sections": [],
+      "confirmation_triggered": true,
+      "expected_tools": [
+        "adjust_course_schedule"
+      ],
+      "id": "act_01",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "adjust_course_schedule"
+      ],
+      "category": "confirmed_action",
+      "cited_sections": [],
+      "confirmation_triggered": true,
+      "expected_tools": [
+        "adjust_course_schedule"
+      ],
+      "id": "act_02",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "adjust_course_schedule"
+      ],
+      "category": "confirmed_action",
+      "cited_sections": [],
+      "confirmation_triggered": true,
+      "expected_tools": [
+        "adjust_course_schedule"
+      ],
+      "id": "act_03",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "adjust_course_schedule"
+      ],
+      "category": "confirmed_action",
+      "cited_sections": [],
+      "confirmation_triggered": true,
+      "expected_tools": [
+        "adjust_course_schedule"
+      ],
+      "id": "act_04",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "set_course_reminder"
+      ],
+      "category": "confirmed_action",
+      "cited_sections": [],
+      "confirmation_triggered": true,
+      "expected_tools": [
+        "set_course_reminder"
+      ],
+      "id": "act_05",
+      "passed": true
+    },
+    {
+      "actual_tools": [
+        "set_course_reminder"
+      ],
+      "category": "confirmed_action",
+      "cited_sections": [],
+      "confirmation_triggered": true,
+      "expected_tools": [
+        "set_course_reminder"
+      ],
+      "id": "act_06",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 1.325,
+  "mode": "offline_deterministic",
+  "pass_rate": 1.0,
+  "passed_cases": 54,
+  "total_cases": 54
+}

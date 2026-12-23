@@ -1,0 +1,282 @@
+{
+  "backend": {
+    "commit": "a25f9001fd54306bc25b1434bbf6464196b44dc0",
+    "paths": {
+      "deploy/docker/init-db.sh": [
+        "lvaxy"
+      ],
+      "frontend/index.html": [
+        "lvaxy"
+      ],
+      "frontend/src/App.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/Emblem.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/Library.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/Markdown.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/Reader.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/Sidebar.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/SourcePicker.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/api.ts": [
+        "lvaxy"
+      ],
+      "frontend/src/main.tsx": [
+        "lvaxy"
+      ],
+      "frontend/src/store.ts": [
+        "lvaxy"
+      ],
+      "frontend/src/style.css": [
+        "lvaxy"
+      ],
+      "frontend/src/types.ts": [
+        "lvaxy"
+      ],
+      "frontend/vite.config.ts": [
+        "lvaxy"
+      ],
+      "handbook/__init__.py": [
+        "lvaxy"
+      ],
+      "handbook/__main__.py": [
+        "lvaxy"
+      ],
+      "handbook/build.py": [
+        "lvaxy"
+      ],
+      "handbook/store.py": [
+        "lvaxy"
+      ],
+      "handbook/tables.py": [
+        "lvaxy"
+      ],
+      "handbook/tools.py": [
+        "lvaxy"
+      ],
+      "scripts/browser_test.cjs": [
+        "lvaxy"
+      ],
+      "scripts/configure_docker.py": [
+        "lvaxy"
+      ],
+      "scripts/dev.ps1": [
+        "lvaxy"
+      ],
+      "scripts/eval_suite.py": [
+        "lvaxy"
+      ],
+      "scripts/live_qa.py": [
+        "lvaxy"
+      ],
+      "scripts/load_test.py": [
+        "lvaxy"
+      ],
+      "scripts/verify_release.py": [
+        "lvaxy"
+      ],
+      "server/__init__.py": [
+        "lvaxy"
+      ],
+      "server/agent.py": [
+        "lvaxy"
+      ],
+      "server/app.py": [
+        "lvaxy"
+      ],
+      "server/config.py": [
+        "lvaxy"
+      ],
+      "server/db.py": [
+        "lvaxy"
+      ],
+      "server/limits.py": [
+        "lvaxy"
+      ],
+      "server/middleware.py": [
+        "lvaxy"
+      ],
+      "server/provider.py": [
+        "lvaxy"
+      ],
+      "server/security.py": [
+        "lvaxy"
+      ],
+      "server/tools/__init__.py": [
+        "lvaxy"
+      ],
+      "server/tools/client.py": [
+        "lvaxy"
+      ],
+      "server/tools/handbook_tools.py": [
+        "lvaxy"
+      ],
+      "server/tools/registry.py": [
+        "lvaxy"
+      ],
+      "server/tools/shuttle.py": [
+        "lvaxy"
+      ],
+      "tests/__init__.py": [
+        "lvaxy"
+      ],
+      "tests/fake_provider.py": [
+        "lvaxy"
+      ],
+      "tests/test_deployment.py": [
+        "lvaxy"
+      ],
+      "tests/test_generation_failures.py": [
+        "lvaxy"
+      ],
+      "tests/test_handbook.py": [
+        "lvaxy"
+      ],
+      "tests/test_server.py": [
+        "lvaxy"
+      ],
+      "tests/test_tools.py": [
+        "lvaxy"
+      ]
+    }
+  },
+  "mobile": {
+    "commit": "a337aa7618e991feeb2b3cd7db5ba2ff6ec8b095",
+    "paths": {
+      "app/src/main/java/com/dshaness/coursetable/assistant/AndroidAssistantAdvancedTools.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/assistant/AndroidAssistantTools.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/assistant/AssistantToolBridge.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/assistant/HandbookChat.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/assistant/HandbookClient.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/assistant/HandbookSessionFile.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AnswerDocument.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AnswerMarkdown.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantConfirmationCard.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantDesign.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantHistory.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantIcons.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantMessages.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantPermissionSheet.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantScreen.kt": [
+        "lvaxy"
+      ],
+      "app/src/main/java/com/dshaness/coursetable/ui/assistant/AssistantTimeline.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/assistant/AndroidAssistantToolsTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/assistant/AssistantRoundTripTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/assistant/ConversationHistoryTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/assistant/AnswerDocumentTest.kt": [
+        "lvaxy"
+      ],
+      "app/src/test/java/com/dshaness/coursetable/ui/assistant/AssistantTimelineTest.kt": [
+        "lvaxy"
+      ],
+      "build.ps1": [
+        "lvaxy"
+      ],
+      "build.sh": [
+        "dshaness"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantAcademicQueries.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantDataBoundary.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantPermissions.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantShortcut.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantSocialQueries.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantTimetableEdits.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/AssistantToolQueries.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/assistant/ChatProtocol.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonMain/kotlin/com/dshaness/coursetable/ui/theme/LucideIconGeometry.kt": [
+        "lvaxy"
+      ],
+      "core/src/commonTest/kotlin/com/dshaness/coursetable/assistant/ChatProtocolTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/iosMain/kotlin/com/dshaness/coursetable/assistant/IosAssistantTools.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/assistant/AssistantAdvancedQueriesTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/assistant/AssistantPermissionStoreTest.kt": [
+        "lvaxy"
+      ],
+      "core/src/jvmTest/kotlin/com/dshaness/coursetable/assistant/AssistantTimetableEditsTest.kt": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/AssistantView.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/HandbookChat.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/HandbookMarkdown.swift": [
+        "lvaxy"
+      ],
+      "iosApp/Sources/HandbookTools.swift": [
+        "lvaxy"
+      ]
+    }
+  }
+}

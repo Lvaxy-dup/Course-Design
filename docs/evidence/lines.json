@@ -1,0 +1,46 @@
+{
+  "backend/frontend": {
+    "files": 14,
+    "nonblank": 1739,
+    "source": 1872
+  },
+  "backend/handbook": {
+    "files": 6,
+    "nonblank": 789,
+    "source": 875
+  },
+  "backend/server": {
+    "files": 14,
+    "nonblank": 1710,
+    "source": 1946
+  },
+  "backend/tests": {
+    "files": 10,
+    "nonblank": 1660,
+    "test": 1879
+  },
+  "mobile/app": {
+    "files": 5,
+    "nonblank": 844,
+    "source": 727,
+    "test": 171
+  },
+  "mobile/integration": {
+    "files": 37,
+    "nonblank": 6389,
+    "source": 5575,
+    "test": 1271
+  },
+  "tools": {
+    "files": 18,
+    "nonblank": 1303,
+    "source": 539,
+    "test": 880
+  },
+  "total": {
+    "files": 104,
+    "nonblank": 14434,
+    "source": 11534,
+    "test": 4201
+  }
+}

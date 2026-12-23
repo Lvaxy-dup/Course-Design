@@ -1,0 +1,14 @@
+// Instrument the JVM test processes without instrumenting the delivered APK.
+def jacocoRoot = new File(gradle.startParameter.projectProperties['coverageDir'])
+gradle.beforeProject { project ->
+    project.tasks.withType(Test).configureEach { task ->
+        if (task.path == ':app:testDebugUnitTest') {
+            def data = new File(jacocoRoot, project.name + '.exec')
+            def agent = new File(jacocoRoot, 'agent.jar')
+            task.jvmArgs "-javaagent:${agent}=destfile=${data},includes=com.dshaness.coursetable.*,append=true"
+            task.outputs.upToDateWhen { false }
+            task.outputs.cacheIf { false }
+            task.doFirst { data.delete() }
+        }
+    }
+}

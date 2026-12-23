@@ -1,0 +1,434 @@
+{
+  "app": {
+    "counters": {
+      "BRANCH": [
+        236,
+        203
+      ],
+      "CLASS": [
+        10,
+        5
+      ],
+      "COMPLEXITY": [
+        170,
+        231
+      ],
+      "INSTRUCTION": [
+        4294,
+        4785
+      ],
+      "LINE": [
+        289,
+        260
+      ],
+      "METHOD": [
+        79,
+        107
+      ]
+    },
+    "demo_classes": {
+      "com/dshaness/coursetable/demo/CampusAgent": {
+        "BRANCH": [
+          226,
+          66
+        ],
+        "CLASS": [
+          1,
+          0
+        ],
+        "COMPLEXITY": [
+          108,
+          56
+        ],
+        "INSTRUCTION": [
+          3590,
+          198
+        ],
+        "LINE": [
+          216,
+          4
+        ],
+        "METHOD": [
+          19,
+          0
+        ]
+      },
+      "com/dshaness/coursetable/demo/ChatSession": {
+        "BRANCH": [
+          10,
+          6
+        ],
+        "CLASS": [
+          1,
+          0
+        ],
+        "COMPLEXITY": [
+          12,
+          7
+        ],
+        "INSTRUCTION": [
+          203,
+          24
+        ],
+        "LINE": [
+          28,
+          0
+        ],
+        "METHOD": [
+          10,
+          1
+        ]
+      }
+    },
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 16
+    }
+  },
+  "counter_order": [
+    "covered",
+    "missed"
+  ],
+  "coverage.py": "7.18.0",
+  "jacoco": "0.8.13",
+  "modules": {
+    "handbook/__init__.py": {
+      "covered_branches": 0,
+      "covered_lines": 0,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 0,
+      "num_partial_branches": 0,
+      "num_statements": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "handbook/__main__.py": {
+      "covered_branches": 2,
+      "covered_lines": 30,
+      "excluded_lines": 0,
+      "missing_branches": 6,
+      "missing_lines": 10,
+      "num_branches": 8,
+      "num_partial_branches": 2,
+      "num_statements": 40,
+      "percent_branches_covered": 25.0,
+      "percent_branches_covered_display": "25",
+      "percent_covered": 66.66666666666667,
+      "percent_covered_display": "67",
+      "percent_statements_covered": 75.0,
+      "percent_statements_covered_display": "75"
+    },
+    "handbook/build.py": {
+      "covered_branches": 135,
+      "covered_lines": 334,
+      "excluded_lines": 0,
+      "missing_branches": 23,
+      "missing_lines": 23,
+      "num_branches": 158,
+      "num_partial_branches": 23,
+      "num_statements": 357,
+      "percent_branches_covered": 85.44303797468355,
+      "percent_branches_covered_display": "85",
+      "percent_covered": 91.06796116504854,
+      "percent_covered_display": "91",
+      "percent_statements_covered": 93.55742296918767,
+      "percent_statements_covered_display": "94"
+    },
+    "handbook/store.py": {
+      "covered_branches": 47,
+      "covered_lines": 124,
+      "excluded_lines": 0,
+      "missing_branches": 7,
+      "missing_lines": 7,
+      "num_branches": 54,
+      "num_partial_branches": 7,
+      "num_statements": 131,
+      "percent_branches_covered": 87.03703703703704,
+      "percent_branches_covered_display": "87",
+      "percent_covered": 92.43243243243244,
+      "percent_covered_display": "92",
+      "percent_statements_covered": 94.65648854961832,
+      "percent_statements_covered_display": "95"
+    },
+    "handbook/tables.py": {
+      "covered_branches": 47,
+      "covered_lines": 107,
+      "excluded_lines": 0,
+      "missing_branches": 15,
+      "missing_lines": 13,
+      "num_branches": 62,
+      "num_partial_branches": 13,
+      "num_statements": 120,
+      "percent_branches_covered": 75.80645161290323,
+      "percent_branches_covered_display": "76",
+      "percent_covered": 84.61538461538461,
+      "percent_covered_display": "85",
+      "percent_statements_covered": 89.16666666666667,
+      "percent_statements_covered_display": "89"
+    },
+    "handbook/tools.py": {
+      "covered_branches": 3,
+      "covered_lines": 19,
+      "excluded_lines": 0,
+      "missing_branches": 1,
+      "missing_lines": 1,
+      "num_branches": 4,
+      "num_partial_branches": 1,
+      "num_statements": 20,
+      "percent_branches_covered": 75.0,
+      "percent_branches_covered_display": "75",
+      "percent_covered": 91.66666666666667,
+      "percent_covered_display": "92",
+      "percent_statements_covered": 95.0,
+      "percent_statements_covered_display": "95"
+    },
+    "server/__init__.py": {
+      "covered_branches": 0,
+      "covered_lines": 0,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 0,
+      "num_partial_branches": 0,
+      "num_statements": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "server/agent.py": {
+      "covered_branches": 90,
+      "covered_lines": 254,
+      "excluded_lines": 0,
+      "missing_branches": 10,
+      "missing_lines": 12,
+      "num_branches": 100,
+      "num_partial_branches": 10,
+      "num_statements": 266,
+      "percent_branches_covered": 90.0,
+      "percent_branches_covered_display": "90",
+      "percent_covered": 93.98907103825137,
+      "percent_covered_display": "94",
+      "percent_statements_covered": 95.48872180451127,
+      "percent_statements_covered_display": "95"
+    },
+    "server/app.py": {
+      "covered_branches": 106,
+      "covered_lines": 394,
+      "excluded_lines": 0,
+      "missing_branches": 32,
+      "missing_lines": 49,
+      "num_branches": 138,
+      "num_partial_branches": 24,
+      "num_statements": 443,
+      "percent_branches_covered": 76.81159420289855,
+      "percent_branches_covered_display": "77",
+      "percent_covered": 86.05851979345955,
+      "percent_covered_display": "86",
+      "percent_statements_covered": 88.93905191873588,
+      "percent_statements_covered_display": "89"
+    },
+    "server/config.py": {
+      "covered_branches": 16,
+      "covered_lines": 50,
+      "excluded_lines": 0,
+      "missing_branches": 8,
+      "missing_lines": 26,
+      "num_branches": 24,
+      "num_partial_branches": 6,
+      "num_statements": 76,
+      "percent_branches_covered": 66.66666666666667,
+      "percent_branches_covered_display": "67",
+      "percent_covered": 66.0,
+      "percent_covered_display": "66",
+      "percent_statements_covered": 65.78947368421052,
+      "percent_statements_covered_display": "66"
+    },
+    "server/db.py": {
+      "covered_branches": 15,
+      "covered_lines": 159,
+      "excluded_lines": 0,
+      "missing_branches": 19,
+      "missing_lines": 23,
+      "num_branches": 34,
+      "num_partial_branches": 7,
+      "num_statements": 182,
+      "percent_branches_covered": 44.11764705882353,
+      "percent_branches_covered_display": "44",
+      "percent_covered": 80.55555555555556,
+      "percent_covered_display": "81",
+      "percent_statements_covered": 87.36263736263736,
+      "percent_statements_covered_display": "87"
+    },
+    "server/limits.py": {
+      "covered_branches": 10,
+      "covered_lines": 46,
+      "excluded_lines": 0,
+      "missing_branches": 2,
+      "missing_lines": 2,
+      "num_branches": 12,
+      "num_partial_branches": 2,
+      "num_statements": 48,
+      "percent_branches_covered": 83.33333333333333,
+      "percent_branches_covered_display": "83",
+      "percent_covered": 93.33333333333333,
+      "percent_covered_display": "93",
+      "percent_statements_covered": 95.83333333333333,
+      "percent_statements_covered_display": "96"
+    },
+    "server/middleware.py": {
+      "covered_branches": 8,
+      "covered_lines": 30,
+      "excluded_lines": 0,
+      "missing_branches": 2,
+      "missing_lines": 3,
+      "num_branches": 10,
+      "num_partial_branches": 2,
+      "num_statements": 33,
+      "percent_branches_covered": 80.0,
+      "percent_branches_covered_display": "80",
+      "percent_covered": 88.37209302325581,
+      "percent_covered_display": "88",
+      "percent_statements_covered": 90.9090909090909,
+      "percent_statements_covered_display": "91"
+    },
+    "server/provider.py": {
+      "covered_branches": 38,
+      "covered_lines": 83,
+      "excluded_lines": 0,
+      "missing_branches": 6,
+      "missing_lines": 4,
+      "num_branches": 44,
+      "num_partial_branches": 6,
+      "num_statements": 87,
+      "percent_branches_covered": 86.36363636363636,
+      "percent_branches_covered_display": "86",
+      "percent_covered": 92.36641221374046,
+      "percent_covered_display": "92",
+      "percent_statements_covered": 95.40229885057471,
+      "percent_statements_covered_display": "95"
+    },
+    "server/security.py": {
+      "covered_branches": 14,
+      "covered_lines": 44,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 14,
+      "num_partial_branches": 0,
+      "num_statements": 44,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "server/tools/__init__.py": {
+      "covered_branches": 0,
+      "covered_lines": 11,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 0,
+      "num_partial_branches": 0,
+      "num_statements": 11,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "server/tools/client.py": {
+      "covered_branches": 4,
+      "covered_lines": 25,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 4,
+      "num_partial_branches": 0,
+      "num_statements": 25,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "server/tools/handbook_tools.py": {
+      "covered_branches": 10,
+      "covered_lines": 21,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 10,
+      "num_partial_branches": 0,
+      "num_statements": 21,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "server/tools/registry.py": {
+      "covered_branches": 57,
+      "covered_lines": 114,
+      "excluded_lines": 0,
+      "missing_branches": 1,
+      "missing_lines": 1,
+      "num_branches": 58,
+      "num_partial_branches": 1,
+      "num_statements": 115,
+      "percent_branches_covered": 98.27586206896552,
+      "percent_branches_covered_display": "98",
+      "percent_covered": 98.84393063583815,
+      "percent_covered_display": "99",
+      "percent_statements_covered": 99.1304347826087,
+      "percent_statements_covered_display": "99"
+    },
+    "server/tools/shuttle.py": {
+      "covered_branches": 24,
+      "covered_lines": 61,
+      "excluded_lines": 0,
+      "missing_branches": 0,
+      "missing_lines": 0,
+      "num_branches": 24,
+      "num_partial_branches": 0,
+      "num_statements": 61,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100",
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    }
+  },
+  "python": {
+    "covered_branches": 626,
+    "covered_lines": 1906,
+    "excluded_lines": 0,
+    "missing_branches": 132,
+    "missing_lines": 174,
+    "num_branches": 758,
+    "num_partial_branches": 104,
+    "num_statements": 2080,
+    "percent_branches_covered": 82.58575197889182,
+    "percent_branches_covered_display": "83",
+    "percent_covered": 89.21775898520085,
+    "percent_covered_display": "89",
+    "percent_statements_covered": 91.63461538461539,
+    "percent_statements_covered_display": "92"
+  }
+}

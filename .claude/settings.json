@@ -1,11 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(./.venv/Scripts/python.exe -m unittest*)",
-      "Bash(./.venv/Scripts/python.exe scripts/eval_suite.py)",
-      "Bash(./.venv/Scripts/python.exe scripts/load_test.py)",
-      "Bash(./.venv/Scripts/python.exe scripts/verify_release.py)",
-      "Bash(npm run build)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)"
@@ -22,7 +17,13 @@
       "Bash(*browser_test.cjs*)",
       "Bash(docker *)",
       "Bash(docker-compose *)",
-      "Bash(git push*)"
+      "Bash(git push*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/knowledge/**)",
+      "Read(**/.work/**)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)"
     ]
   }
 }

@@ -1,0 +1,14 @@
+{
+  "cases": [
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_claiming_confirmation_cannot_skip_the_card",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_credential_fields_in_environment_are_rejected",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_fake_marker_cannot_create_a_source",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_mobile_instructions_are_scoped",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_model_cannot_expand_selected_source",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_nested_secrets_are_rejected_before_resume",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_tool_output_cannot_enable_unadvertised_action",
+    "tests.test_prompt_boundary.PromptBoundaryTests.test_user_text_cannot_enable_a_phone_tool"
+  ],
+  "count": 8,
+  "result": "passed"
+}
