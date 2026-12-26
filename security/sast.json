@@ -10,13 +10,13 @@
     {
       "filename": "backend/scripts/web_smoke.py",
       "issue_severity": "LOW",
-      "line_number": "37",
+      "line_number": "41",
       "test_id": "B607"
     },
     {
       "filename": "backend/scripts/web_smoke.py",
       "issue_severity": "LOW",
-      "line_number": "37",
+      "line_number": "41",
       "test_id": "B603"
     }
   ],
@@ -29,10 +29,10 @@
     "SEVERITY.LOW": 3,
     "SEVERITY.MEDIUM": 0,
     "SEVERITY.UNDEFINED": 0,
-    "loc": 3307,
+    "loc": 3387,
     "nosec": 0,
     "skipped_tests": 0
   },
-  "timestamp": "2026-12-23T02:21:31Z",
+  "timestamp": "2026-12-25T12:27:50Z",
   "tool": "bandit 1.9.4"
 }

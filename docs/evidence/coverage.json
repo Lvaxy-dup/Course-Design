@@ -2,28 +2,28 @@
   "app": {
     "counters": {
       "BRANCH": [
-        1195,
-        11307
+        4335,
+        8167
       ],
       "CLASS": [
-        122,
-        355
+        283,
+        194
       ],
       "COMPLEXITY": [
-        862,
-        8473
+        2596,
+        6739
       ],
       "INSTRUCTION": [
-        18633,
-        175561
+        97328,
+        96866
       ],
       "LINE": [
-        1531,
-        11506
+        7252,
+        5785
       ],
       "METHOD": [
-        483,
-        2971
+        1627,
+        1827
       ]
     },
     "demo_classes": {
@@ -63,22 +63,159 @@
           0
         ],
         "COMPLEXITY": [
-          12,
-          7
+          13,
+          6
         ],
         "INSTRUCTION": [
-          203,
-          24
+          214,
+          13
         ],
         "LINE": [
           28,
           0
         ],
         "METHOD": [
-          10,
-          1
+          11,
+          0
         ]
       }
+    },
+    "device": {
+      "api": "37",
+      "cases": [
+        "com.dshaness.coursetable.CampusUiTest.appearanceHasIndependentControls",
+        "com.dshaness.coursetable.CampusUiTest.calendarRendersBothClassesAndAllowsWeekNavigation",
+        "com.dshaness.coursetable.CampusUiTest.courseListOpensTheSelectedCourse",
+        "com.dshaness.coursetable.CampusUiTest.editPreservesIdentityAndChangesOnlyTheName",
+        "com.dshaness.coursetable.CampusUiTest.previewSupportsAppendWithoutOverwriting",
+        "com.dshaness.coursetable.CampusUiTest.settingsCancelClearAndInspectPeriod",
+        "com.dshaness.coursetable.CampusUiTest.textImportDoesNotRequestExternalStorage",
+        "com.dshaness.coursetable.CampusUiTest.timetableGenerationRequiresApply",
+        "com.dshaness.coursetable.CampusUiTest.tutorialOffersAnAccountFreePath",
+        "com.dshaness.coursetable.ChatFlowTest.editNeedsApprovalAndCancelKeepsPreviousValue",
+        "com.dshaness.coursetable.ChatFlowTest.multipleServicesReturnAndHistoryCanBeReset",
+        "com.dshaness.coursetable.ChatFlowTest.navigationRequiresAnExplicitTap",
+        "com.dshaness.coursetable.ChatFlowTest.wrongAnswerCanBeReviewedAndCleared",
+        "com.dshaness.coursetable.ServiceUiTest.assistantRendersSuccessfulShortcutsOnly",
+        "com.dshaness.coursetable.ServiceUiTest.cachedGradesAreBoundToOneTerm",
+        "com.dshaness.coursetable.ServiceUiTest.chargingSeparatesIdleAndUnknownPorts",
+        "com.dshaness.coursetable.ServiceUiTest.classroomQueryWaitsForAnExplicitActionWhenInactive",
+        "com.dshaness.coursetable.ServiceUiTest.confirmationDoesNotWriteBeforeApproval",
+        "com.dshaness.coursetable.ServiceUiTest.courseChoiceRequiresLoginBeforeShowingSubmitActions",
+        "com.dshaness.coursetable.ServiceUiTest.createOrganizationRequiresAName",
+        "com.dshaness.coursetable.ServiceUiTest.evaluationDoesNotSubmitOnEntry",
+        "com.dshaness.coursetable.ServiceUiTest.groupAvailabilityAndCancelExit",
+        "com.dshaness.coursetable.ServiceUiTest.noAudioIsRecordedByAnInactiveMeter",
+        "com.dshaness.coursetable.ServiceUiTest.permissionSheetDistinguishesExpiredSessions",
+        "com.dshaness.coursetable.ServiceUiTest.rankingCanBeReviewedWithoutResubmittingCredentials",
+        "com.dshaness.coursetable.ServiceUiTest.sharingUsesTheLocalAlias",
+        "com.dshaness.coursetable.ServiceUiTest.toolsOfferOfflineAndAcademicActions",
+        "com.dshaness.coursetable.ServiceUiTest.weeklyPreviewKeepsUnplacedCourses",
+        "com.dshaness.coursetable.TabDragInstrumentedTest.dragSettlesOnDestinationAfterFingerUp",
+        "com.dshaness.coursetable.TabDragInstrumentedTest.pageDragMovesPillAndHighlightBeforeReleaseAndCanReverse",
+        "com.dshaness.coursetable.TabDragInstrumentedTest.tapAnimationAndInterruptedTapSharePresentedProgress"
+      ],
+      "complete": true,
+      "passed": 31,
+      "selection": "all"
+    },
+    "jvm_only_lines": [
+      1531,
+      11506
+    ],
+    "package_lines": {
+      "com/dshaness/coursetable": [
+        161,
+        275
+      ],
+      "com/dshaness/coursetable/academic": [
+        35,
+        100
+      ],
+      "com/dshaness/coursetable/assistant": [
+        561,
+        100
+      ],
+      "com/dshaness/coursetable/charging": [
+        5,
+        8
+      ],
+      "com/dshaness/coursetable/data": [
+        40,
+        38
+      ],
+      "com/dshaness/coursetable/demo": [
+        484,
+        14
+      ],
+      "com/dshaness/coursetable/management": [
+        162,
+        611
+      ],
+      "com/dshaness/coursetable/parse": [
+        3,
+        34
+      ],
+      "com/dshaness/coursetable/privacy": [
+        0,
+        14
+      ],
+      "com/dshaness/coursetable/ranking": [
+        158,
+        8
+      ],
+      "com/dshaness/coursetable/reminder": [
+        9,
+        199
+      ],
+      "com/dshaness/coursetable/ui": [
+        641,
+        522
+      ],
+      "com/dshaness/coursetable/ui/assistant": [
+        606,
+        386
+      ],
+      "com/dshaness/coursetable/ui/charging": [
+        155,
+        26
+      ],
+      "com/dshaness/coursetable/ui/courses": [
+        346,
+        19
+      ],
+      "com/dshaness/coursetable/ui/imports": [
+        215,
+        33
+      ],
+      "com/dshaness/coursetable/ui/onboarding": [
+        283,
+        1
+      ],
+      "com/dshaness/coursetable/ui/profile": [
+        1212,
+        1357
+      ],
+      "com/dshaness/coursetable/ui/settings": [
+        770,
+        231
+      ],
+      "com/dshaness/coursetable/ui/theme": [
+        338,
+        62
+      ],
+      "com/dshaness/coursetable/ui/timetable": [
+        496,
+        472
+      ],
+      "com/dshaness/coursetable/ui/tools": [
+        567,
+        1195
+      ],
+      "com/dshaness/coursetable/widget": [
+        5,
+        80
+      ]
     },
     "tests": {
       "errors": 0,
@@ -127,6 +264,24 @@
   ],
   "coverage.py": "7.18.0",
   "jacoco": "0.8.13",
+  "measured": {
+    "app": {
+      "covered": 7252,
+      "total": 13037
+    },
+    "core": {
+      "covered": 5136,
+      "total": 6120
+    },
+    "python": {
+      "covered": 1649,
+      "total": 2080
+    },
+    "web": {
+      "covered": 189,
+      "total": 255
+    }
+  },
   "modules": {
     "handbook/__init__.py": {
       "covered_branches": 0,
@@ -161,36 +316,36 @@
       "percent_statements_covered_display": "75"
     },
     "handbook/build.py": {
-      "covered_branches": 135,
-      "covered_lines": 334,
+      "covered_branches": 25,
+      "covered_lines": 95,
       "excluded_lines": 0,
-      "missing_branches": 23,
-      "missing_lines": 23,
+      "missing_branches": 133,
+      "missing_lines": 262,
       "num_branches": 158,
-      "num_partial_branches": 23,
+      "num_partial_branches": 7,
       "num_statements": 357,
-      "percent_branches_covered": 85.44303797468355,
-      "percent_branches_covered_display": "85",
-      "percent_covered": 91.06796116504854,
-      "percent_covered_display": "91",
-      "percent_statements_covered": 93.55742296918767,
-      "percent_statements_covered_display": "94"
+      "percent_branches_covered": 15.822784810126583,
+      "percent_branches_covered_display": "16",
+      "percent_covered": 23.300970873786408,
+      "percent_covered_display": "23",
+      "percent_statements_covered": 26.610644257703083,
+      "percent_statements_covered_display": "27"
     },
     "handbook/store.py": {
-      "covered_branches": 47,
-      "covered_lines": 124,
+      "covered_branches": 37,
+      "covered_lines": 108,
       "excluded_lines": 0,
-      "missing_branches": 7,
-      "missing_lines": 7,
+      "missing_branches": 17,
+      "missing_lines": 23,
       "num_branches": 54,
-      "num_partial_branches": 7,
+      "num_partial_branches": 11,
       "num_statements": 131,
-      "percent_branches_covered": 87.03703703703704,
-      "percent_branches_covered_display": "87",
-      "percent_covered": 92.43243243243244,
-      "percent_covered_display": "92",
-      "percent_statements_covered": 94.65648854961832,
-      "percent_statements_covered_display": "95"
+      "percent_branches_covered": 68.51851851851852,
+      "percent_branches_covered_display": "69",
+      "percent_covered": 78.37837837837837,
+      "percent_covered_display": "78",
+      "percent_statements_covered": 82.44274809160305,
+      "percent_statements_covered_display": "82"
     },
     "handbook/tables.py": {
       "covered_branches": 47,
@@ -209,20 +364,20 @@
       "percent_statements_covered_display": "89"
     },
     "handbook/tools.py": {
-      "covered_branches": 3,
-      "covered_lines": 19,
+      "covered_branches": 2,
+      "covered_lines": 17,
       "excluded_lines": 0,
-      "missing_branches": 1,
-      "missing_lines": 1,
+      "missing_branches": 2,
+      "missing_lines": 3,
       "num_branches": 4,
-      "num_partial_branches": 1,
+      "num_partial_branches": 2,
       "num_statements": 20,
-      "percent_branches_covered": 75.0,
-      "percent_branches_covered_display": "75",
-      "percent_covered": 91.66666666666667,
-      "percent_covered_display": "92",
-      "percent_statements_covered": 95.0,
-      "percent_statements_covered_display": "95"
+      "percent_branches_covered": 50.0,
+      "percent_branches_covered_display": "50",
+      "percent_covered": 79.16666666666667,
+      "percent_covered_display": "79",
+      "percent_statements_covered": 85.0,
+      "percent_statements_covered_display": "85"
     },
     "server/__init__.py": {
       "covered_branches": 0,
@@ -450,19 +605,320 @@
     }
   },
   "python": {
-    "covered_branches": 626,
-    "covered_lines": 1906,
+    "covered_branches": 505,
+    "covered_lines": 1649,
     "excluded_lines": 0,
-    "missing_branches": 132,
-    "missing_lines": 174,
+    "missing_branches": 253,
+    "missing_lines": 431,
     "num_branches": 758,
-    "num_partial_branches": 104,
+    "num_partial_branches": 93,
     "num_statements": 2080,
-    "percent_branches_covered": 82.58575197889182,
-    "percent_branches_covered_display": "83",
-    "percent_covered": 89.21775898520085,
-    "percent_covered_display": "89",
-    "percent_statements_covered": 91.63461538461539,
-    "percent_statements_covered_display": "92"
+    "percent_branches_covered": 66.62269129287598,
+    "percent_branches_covered_display": "67",
+    "percent_covered": 75.8985200845666,
+    "percent_covered_display": "76",
+    "percent_statements_covered": 79.27884615384616,
+    "percent_statements_covered_display": "79"
+  },
+  "unmeasured": [
+    "Swift and Apple targets",
+    "host utilities and build scripts",
+    "CSS and resources"
+  ],
+  "web": {
+    "files": {
+      "src/App.tsx": {
+        "branches": {
+          "covered": 68,
+          "pct": 68,
+          "skipped": 0,
+          "total": 100
+        },
+        "functions": {
+          "covered": 18,
+          "pct": 48.64,
+          "skipped": 0,
+          "total": 37
+        },
+        "lines": {
+          "covered": 28,
+          "pct": 77.77,
+          "skipped": 0,
+          "total": 36
+        },
+        "statements": {
+          "covered": 45,
+          "pct": 60,
+          "skipped": 0,
+          "total": 75
+        }
+      },
+      "src/Emblem.tsx": {
+        "branches": {
+          "covered": 1,
+          "pct": 100,
+          "skipped": 0,
+          "total": 1
+        },
+        "functions": {
+          "covered": 1,
+          "pct": 100,
+          "skipped": 0,
+          "total": 1
+        },
+        "lines": {
+          "covered": 1,
+          "pct": 100,
+          "skipped": 0,
+          "total": 1
+        },
+        "statements": {
+          "covered": 1,
+          "pct": 100,
+          "skipped": 0,
+          "total": 1
+        }
+      },
+      "src/Library.tsx": {
+        "branches": {
+          "covered": 13,
+          "pct": 76.47,
+          "skipped": 0,
+          "total": 17
+        },
+        "functions": {
+          "covered": 11,
+          "pct": 91.66,
+          "skipped": 0,
+          "total": 12
+        },
+        "lines": {
+          "covered": 11,
+          "pct": 100,
+          "skipped": 0,
+          "total": 11
+        },
+        "statements": {
+          "covered": 18,
+          "pct": 94.73,
+          "skipped": 0,
+          "total": 19
+        }
+      },
+      "src/Markdown.tsx": {
+        "branches": {
+          "covered": 1,
+          "pct": 14.28,
+          "skipped": 0,
+          "total": 7
+        },
+        "functions": {
+          "covered": 2,
+          "pct": 25,
+          "skipped": 0,
+          "total": 8
+        },
+        "lines": {
+          "covered": 3,
+          "pct": 50,
+          "skipped": 0,
+          "total": 6
+        },
+        "statements": {
+          "covered": 4,
+          "pct": 36.36,
+          "skipped": 0,
+          "total": 11
+        }
+      },
+      "src/Reader.tsx": {
+        "branches": {
+          "covered": 31,
+          "pct": 67.39,
+          "skipped": 0,
+          "total": 46
+        },
+        "functions": {
+          "covered": 11,
+          "pct": 68.75,
+          "skipped": 0,
+          "total": 16
+        },
+        "lines": {
+          "covered": 19,
+          "pct": 76,
+          "skipped": 0,
+          "total": 25
+        },
+        "statements": {
+          "covered": 34,
+          "pct": 72.34,
+          "skipped": 0,
+          "total": 47
+        }
+      },
+      "src/Sidebar.tsx": {
+        "branches": {
+          "covered": 32,
+          "pct": 80,
+          "skipped": 0,
+          "total": 40
+        },
+        "functions": {
+          "covered": 10,
+          "pct": 58.82,
+          "skipped": 0,
+          "total": 17
+        },
+        "lines": {
+          "covered": 18,
+          "pct": 78.26,
+          "skipped": 0,
+          "total": 23
+        },
+        "statements": {
+          "covered": 23,
+          "pct": 63.88,
+          "skipped": 0,
+          "total": 36
+        }
+      },
+      "src/SourcePicker.tsx": {
+        "branches": {
+          "covered": 24,
+          "pct": 52.17,
+          "skipped": 0,
+          "total": 46
+        },
+        "functions": {
+          "covered": 14,
+          "pct": 87.5,
+          "skipped": 0,
+          "total": 16
+        },
+        "lines": {
+          "covered": 21,
+          "pct": 72.41,
+          "skipped": 0,
+          "total": 29
+        },
+        "statements": {
+          "covered": 38,
+          "pct": 62.29,
+          "skipped": 0,
+          "total": 61
+        }
+      },
+      "src/api.ts": {
+        "branches": {
+          "covered": 15,
+          "pct": 57.69,
+          "skipped": 0,
+          "total": 26
+        },
+        "functions": {
+          "covered": 11,
+          "pct": 68.75,
+          "skipped": 0,
+          "total": 16
+        },
+        "lines": {
+          "covered": 32,
+          "pct": 80,
+          "skipped": 0,
+          "total": 40
+        },
+        "statements": {
+          "covered": 38,
+          "pct": 76,
+          "skipped": 0,
+          "total": 50
+        }
+      },
+      "src/main.tsx": {
+        "branches": {
+          "covered": 0,
+          "pct": 100,
+          "skipped": 0,
+          "total": 0
+        },
+        "functions": {
+          "covered": 0,
+          "pct": 100,
+          "skipped": 0,
+          "total": 0
+        },
+        "lines": {
+          "covered": 1,
+          "pct": 100,
+          "skipped": 0,
+          "total": 1
+        },
+        "statements": {
+          "covered": 1,
+          "pct": 100,
+          "skipped": 0,
+          "total": 1
+        }
+      },
+      "src/store.ts": {
+        "branches": {
+          "covered": 26,
+          "pct": 41.26,
+          "skipped": 0,
+          "total": 63
+        },
+        "functions": {
+          "covered": 16,
+          "pct": 59.25,
+          "skipped": 0,
+          "total": 27
+        },
+        "lines": {
+          "covered": 55,
+          "pct": 66.26,
+          "skipped": 0,
+          "total": 83
+        },
+        "statements": {
+          "covered": 85,
+          "pct": 58.62,
+          "skipped": 0,
+          "total": 145
+        }
+      }
+    },
+    "total": {
+      "branches": {
+        "covered": 211,
+        "pct": 60.98,
+        "skipped": 0,
+        "total": 346
+      },
+      "branchesTrue": {
+        "covered": 0,
+        "pct": "Unknown",
+        "skipped": 0,
+        "total": 0
+      },
+      "functions": {
+        "covered": 94,
+        "pct": 62.66,
+        "skipped": 0,
+        "total": 150
+      },
+      "lines": {
+        "covered": 189,
+        "pct": 74.11,
+        "skipped": 0,
+        "total": 255
+      },
+      "statements": {
+        "covered": 287,
+        "pct": 64.34,
+        "skipped": 0,
+        "total": 446
+      }
+    }
   }
 }

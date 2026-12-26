@@ -8,6 +8,10 @@ try {
     & .\.venv\Scripts\python.exe tools/check_contract.py
     if ($LASTEXITCODE) { throw 'Contract check failed' }
     Set-Location backend
+    if (-not (Test-Path -LiteralPath knowledge)) {
+        & ..\.venv\Scripts\python.exe -m scripts.demo_snapshot
+        if ($LASTEXITCODE) { throw 'Could not initialize local samples' }
+    }
     & ..\.venv\Scripts\python.exe -m coverage run --branch --source=server,handbook -m unittest discover -s tests -v *> ..\.work\tests.log
     Get-Content ..\.work\tests.log -Tail 6
     if ($LASTEXITCODE) { throw 'See .work/tests.log' }
@@ -17,8 +21,14 @@ try {
     if ($LASTEXITCODE) { throw 'Offline evaluation failed' }
     npm.cmd --prefix frontend run build
     if ($LASTEXITCODE) { throw 'Web build failed' }
-    & ..\.venv\Scripts\python.exe -m scripts.web_smoke
-    if ($LASTEXITCODE) { throw 'Web acceptance failed' }
+    npm.cmd --prefix frontend run build:coverage
+    if ($LASTEXITCODE) { throw 'Frontend coverage build failed' }
+    $oldCoverage = $env:CAMPUS_WEB_COVERAGE
+    try {
+        $env:CAMPUS_WEB_COVERAGE = '1'
+        & ..\.venv\Scripts\python.exe -m scripts.web_smoke
+        if ($LASTEXITCODE) { throw 'Web acceptance failed' }
+    } finally { $env:CAMPUS_WEB_COVERAGE = $oldCoverage }
     Set-Location $repo
     & .\mobile\build.ps1 :core:jvmTest :app:testDebugUnitTest :app:assembleDebug
     if ($LASTEXITCODE) { throw 'Mobile build or JVM test failed' }

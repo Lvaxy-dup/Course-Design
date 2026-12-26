@@ -2,6 +2,14 @@
 
 ## 本地准备
 
+### 首次演示
+
+Windows 安装 Python 3.13、Node 22 与 Git，在仓库根目录运行 `./tools/demo.ps1`。脚本创建本项目虚拟环境，安装锁定依赖，初始化模拟知识库并运行快照测试，通过后启动本机开发服务。只准备依赖和样本时加 `-CheckOnly`。Web 地址为 http://127.0.0.1:5173 ，后端健康入口为 http://127.0.0.1:8010/api/health 。已有服务占用端口时脚本会提示冲突，不会停止其他项目。
+
+生成器发现 backend/knowledge 已存在就拒绝覆盖。需要改用实际资料时，先在本机另存演示快照，再按原流程部署已授权快照。禁止将合成条款作为学校政策发布。离线 Android 版可独立启动，不依赖 Python 或 Web 服务。
+
+### 手动安装
+
 Windows 验证环境使用 Python 3.13、Node 22、JDK 21 与 Android SDK 36。后端建议 Python 3.11 以上，Web 使用 Node 20 以上。移动端最低 Android 11。以下 PowerShell 命令从仓库根目录执行。
 
 ```powershell
@@ -10,9 +18,12 @@ python -m venv .venv
 npm.cmd --prefix backend/frontend ci
 npm.cmd --prefix backend/frontend run build
 python tools/check_contract.py
+Push-Location backend
+if (!(Test-Path knowledge)) { ..\.venv\Scripts\python.exe -m scripts.demo_snapshot }
+Pop-Location
 ```
 
-仅运行后端可使用 backend/requirements.lock。Android 本地演示可直接跳到下方构建步骤。在线服务、API 测试和评测需要自行准备获授权的学生知识快照，放在被忽略的 backend/knowledge/，包含 catalog.json、build_manifest.json 和清单对应的文件。三项来源为 student_2026、competitions_2024 和 shuttle_20260907。启动前在 backend 目录执行 `python -m unittest tests.test_course_snapshot` 检验范围与摘要。完整 OCR 测试还需要 SOURCE_ROOT 下的原始资料，缺少原件会跳过相关用例。所有学校资料仅在本机使用。
+仅运行后端可使用 backend/requirements.lock。公开版的 API、测试和评测可读取生成的虚构快照。正式服务需在本机准备授权材料，来源标识为 student_2026、competitions_2024 和 shuttle_20260907。执行 `python -m unittest tests.test_course_snapshot` 复核摘要与访问范围。完整 OCR 测试还需 SOURCE_ROOT 下的原件，缺少时会跳过相应用例。
 
 ## 无模型费用的演示
 

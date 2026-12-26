@@ -8,19 +8,28 @@ Android 版打开即进入聊天。点击“查校园卡余额、宿舍电量和
 
 默认离线演示采用本地规则和虚构校园数据，可在无网络、无账号、无模型密钥的环境下完成。右上角“演示设置”可重置演示，或切换到依赖已配置后端的在线助手。查看 [现场演示脚本和实测截图](docs/demo.md)。
 
-## 阅读与验收
+## 课程设计静态评审索引
 
-| 关注点 | 仓库入口 | 核对内容 |
+下表按八项工程要求列出已提交的文件。无需启动程序即可查看实现、验收用例和机器结果。课程版复用了协作项目的客户端模块，个人负责的对话、检索、跨端工具和确认流程可从 [贡献记录](docs/contributions.md) 逐项追溯。
+
+| 评审项目 | 仓库证据 | 静态核对重点 |
 | --- | --- | --- |
-| 代码规模与归属 | [贡献与范围](docs/contributions.md) · [分类统计](docs/evidence/lines.json) | 迁移来源、署名、统计方法、第三方边界 |
-| 需求与计划 | [需求规格](docs/requirements.md) · [开发计划](docs/plan.md) | 角色、优先级、验收场景和里程碑 |
-| 架构与实现 | [架构决策](docs/architecture.md) · [手机协议](mobile/README.md) | 4 个服务端工具、12 个手机工具和暂停恢复 |
-| 运行与测试 | [环境和部署](docs/deployment.md) · [测试报告](docs/testing.md) | 本地启动、离线场景、覆盖率、构建与压力测试 |
-| 自编技能 | [学习规划](backend/skills/campus-planner/SKILL.md) · [课表操作](backend/skills/schedule-actions/SKILL.md) · [资料查阅](backend/skills/student-handbook/SKILL.md) · [演示验收](skills/course-demo/SKILL.md) | 三项服务端技能与一项开发验收技能 |
-| 工程协作 | [根规约](AGENTS.md) · [评审入口](review/README.md) · [CodeBuddy](CODEBUDDY.md) | 模块规约、专题加载、复核记录 |
-| 安全 | [安全扫描报告](security/README.md) | SAST、SCA、密钥扫描、提示词注入及复测 |
-| 五步开发过程 | [调研](docs/reppit/research.md) · [方案](docs/reppit/proposal.md) · [计划和实现](docs/reppit/plan.md) · [测试](docs/reppit/test.md) | 学生手册引用专题的阶段记录 |
-| 现场演示 | [答辩路线](docs/demo.md) | 可展示路径、取消分支、现场故障备选 |
+| 1. 代码工作量 | [统计结果](docs/evidence/lines.json) · [统计脚本](tools/metrics.py) | 417 个代码文件，源码和工具 57,450 行，测试与评测 15,580 行，共 73,030 行 |
+| 2. 代码测试 | [测试报告](docs/testing.md) · [分模块明细](docs/evidence/coverage.json) · [设备用例](mobile/app/src/androidTest/java/com/dshaness/coursetable/) | 668 项 JVM、31 项模拟器测试通过。后端 113 项通过，25 项缺原件跳过。另有 54 项离线评测 |
+| 3. 规格驱动开发 | [需求](docs/requirements.md) · [计划](docs/plan.md) · [部署](docs/deployment.md) · [架构选型](docs/architecture.md) | [R01–R14 验收矩阵](docs/traceability.md) 将功能与具体测试对应 |
+| 4. 自编技能 | [运行时技能](backend/skills/) · [验收技能](skills/) · [技能调度](backend/server/agent.py) | 5 个 SKILL.md，分别覆盖查阅、规划、课表操作、演示验收和覆盖率复核 |
+| 5. AI 代理规约 | [根规约](AGENTS.md) · [后端](backend/server/AGENTS.md) · [共享核心](mobile/core/AGENTS.md) · [设备测试](mobile/app/src/androidTest/AGENTS.md) | 共 31 份 AGENTS.md，说明数据权限、模块职责、变更范围及验证方式 |
+| 6. 工程评审 | [专题索引](review/README.md) · [覆盖率审查](review/coverage.md) · [迁移记录](review/migration.md) | 按变更路径选择专题，记录风险、修复与复测 |
+| 7. CodeBuddy 配置 | [规则入口](CODEBUDDY.md) · [配置目录](.codebuddy/rules/) | 通用约束常驻，接口、客户端、演示、质量和交付规则按任务选取 |
+| 8. 安全扫描 | [报告](security/README.md) · [SAST](security/sast.json) · [SCA](security/sca.json) · [密钥](security/secrets.json) · [提示词注入](security/injection.json) | 记录工具、扫描范围、候选复查、依赖修复和注入边界测试 |
+
+## 测试范围与复现
+
+本轮按模块采集可执行行。Android 应用 55.63%，Kotlin 共享核心 83.92%，Python 后端和知识层 79.28%，Web 74.12%。四项按分母加权为 **14,226 / 21,492（66.19%）**。Swift、构建脚本和资源未测。详见 [测试范围与复现步骤](docs/testing.md) 和 [机器摘要](docs/evidence/coverage.json)。
+
+在根目录执行 `python tools/check_coverage.py` 可离线复核已提交的计数和各模块门槛。在 Windows 运行 `./tools/demo.ps1` 可初始化本地教学环境。已有资料目录会得到保留，首次生成的 27 个章节均为虚构内容。未提供模型时仍可浏览示例和使用 Android 离线对话。
+
+学生手册引用专题的 RePPIT 记录包含 [调研](docs/reppit/research.md)、[方案](docs/reppit/proposal.md)、[计划和实现](docs/reppit/plan.md) 和 [测试](docs/reppit/test.md)。另见 [手机端功能索引](mobile/README.md) 和 [自动检查配置](.github/workflows/course-checks.yml)。
 
 ## 工程范围
 

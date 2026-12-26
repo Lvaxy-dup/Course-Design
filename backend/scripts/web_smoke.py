@@ -14,17 +14,21 @@ from fastapi.staticfiles import StaticFiles
 from server.app import create_app
 from server.config import ROOT, Settings
 from tests.fake_provider import FakeProvider
+from scripts.demo_snapshot import build
 
 
 def main():
     with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         origin = f"http://127.0.0.1:{sock.getsockname()[1]}"
-        settings = Settings(environment="test", session_secret=secrets.token_hex(32),
+        fixture = Path(tmp) / "knowledge"
+        build(fixture)
+        settings = Settings(environment="test", session_secret=secrets.token_hex(32), knowledge_path=fixture,
                             source_root=Path(tmp), origins=(origin,),
                             database_url=f"sqlite+aiosqlite:///{Path(tmp).as_posix()}/smoke.db")
         app = create_app(settings, FakeProvider(direct=True))
-        app.mount("/", StaticFiles(directory=ROOT / "frontend/dist", html=True))
+        bundle = "artifacts/coverage-web" if os.environ.get("CAMPUS_WEB_COVERAGE") == "1" else "frontend/dist"
+        app.mount("/", StaticFiles(directory=ROOT / bundle, html=True))
         service = uvicorn.Server(uvicorn.Config(app, log_level="error"))
         thread = threading.Thread(target=service.run, kwargs={"sockets": [sock]}, daemon=True)
         thread.start()

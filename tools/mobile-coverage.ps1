@@ -1,3 +1,5 @@
+param([Parameter(Mandatory = $true)][ValidatePattern('^emulator-[0-9]+$')][string]$Serial,
+      [string]$Adb = 'adb')
 $ErrorActionPreference = 'Stop'
 $projectDir = Split-Path $PSScriptRoot -Parent
 $coverageDir = Join-Path $projectDir '.work\jacoco'
@@ -16,11 +18,15 @@ foreach ($kind in 'agent','cli') {
 }
 Push-Location $projectDir
 try {
-    & .\mobile\build.ps1 --console=plain --max-workers=3 --offline --no-build-cache -I "$PSScriptRoot\coverage.init.gradle" "-PcoverageDir=$coverageDir" :core:jvmTest :app:testDebugUnitTest
+    & .\mobile\build.ps1 --console=plain --max-workers=3 --no-build-cache -PcampusCoverage=true -I "$PSScriptRoot\coverage.init.gradle" "-PcoverageDir=$coverageDir" :core:jvmTest :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
     if ($LASTEXITCODE -ne 0) { throw 'JVM tests failed' }
+    & .\.venv\Scripts\python.exe tools/device_coverage.py --serial $Serial --adb $Adb
+    if ($LASTEXITCODE) { throw 'Device suite failed' }
     foreach ($mod in 'app','core') {
         $classes = if ($mod -eq 'app') {'mobile\app\build\tmp\kotlin-classes\debug'} else {'mobile\core\build\classes\kotlin\jvm\main'}
         & "$jdkRoot\bin\java.exe" -jar "$coverageDir\cli.jar" report "$coverageDir\$mod.exec" --classfiles $classes --xml "$coverageDir\$mod.xml"
         if ($LASTEXITCODE -ne 0) { throw "JaCoCo reporting failed for $mod" }
     }
+    & "$jdkRoot\bin\java.exe" -jar "$coverageDir\cli.jar" report "$coverageDir\app.exec" "$coverageDir\device.ec" --classfiles mobile\app\build\tmp\kotlin-classes\debug --xml "$coverageDir\app-device.xml"
+    if ($LASTEXITCODE) { throw 'Could not merge device and JVM execution data' }
 } finally { Pop-Location }

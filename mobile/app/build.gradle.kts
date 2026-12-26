@@ -22,6 +22,7 @@ if (managementBase.isNotBlank()) {
 }
 
 android {
+    testCoverage { jacocoVersion = "0.8.13" }
     namespace = "com.dshaness.coursetable"
     compileSdk = 36
 
@@ -46,6 +47,7 @@ android {
 
     buildTypes {
         debug {
+            enableAndroidTestCoverage = providers.gradleProperty("campusCoverage").orNull == "true"
             if (!localManagementTest) applicationIdSuffix = ".debug"
             versionNameSuffix = if (localManagementTest) "-management-local" else "-debug"
             // 调试通过 adb reverse 连接课程版后端。

@@ -1,35 +1,52 @@
 # 测试报告
 
-## 本次结果
+## 当前验收结果
 
-| 对象 | 结果 | 实测覆盖范围 |
-| --- | --- | --- |
-| Python 后端和知识层 | 最近可用环境 110 项通过，25 项缺原件跳过。此前完整环境 135 项通过 | 完整环境语句 1906/2080（91.63%），分支 626/758（82.59%），合计 89.22% |
-| Kotlin 共享核心 | 506 项 JVM 测试通过 | JaCoCo 行覆盖 5136/6120（83.92%） |
-| Android 应用 | 162 项 JVM 测试通过，APK 构建成功 | JaCoCo 行覆盖 1531/13037（11.74%），主要缺口为 Compose 视图和设备交互 |
-| Android 离线对话 | 18 项用例已计入 Android 总数 | CampusAgent 223/229（97.38%），ChatSession 28/28（100%）。仅统计这两个类 |
-| Web | TypeScript 和 Vite 构建成功，浏览器回归通过 | 桌面资料筛选、问候与删除、390 像素深色视图、表格局部滚动、缺 PDF 降级 |
-| 工具契约与离线评测 | 12 个名字匹配，2 个动作声明确认，54/54 场景通过 | 模拟模型和合成客户端，验证调度与状态转移 |
+四个实测模块的可执行行合计 **14,226 / 21,492（66.19%）**。模块分别按自身工具统计，再对已覆盖行与可执行行求和。不同工具对可执行行的定义存在差异。该汇总仅覆盖下表范围，未测 iOS 原生 Swift、Apple 专属目标、开发脚本和静态资源。代码规模按物理行计算，不能直接用作覆盖率分母。
 
-Python 完整测试在外部 SOURCE_ROOT 可读时跑通。另以默认目录运行，发现 135 项，110 项执行通过、25 项缺源文件跳过。JVM 测试运行使用 JaCoCo 0.8.13，通过 Gradle 测试进程采集行计数。Web、iOS 和设备仪器测试未采集行覆盖率。各模块使用不同统计器，不能把核心层百分比外推为全仓覆盖率。
+| 测量范围 | 覆盖行 / 可执行行 | 行覆盖率 | 本轮测试 |
+| --- | ---: | ---: | --- |
+| Android app | 7,252 / 13,037 | **55.63%** | 162 项 JVM 和 31 项模拟器测试通过 |
+| 共享 Kotlin 核心的 JVM 目标 | 5,136 / 6,120 | **83.92%** | 506 项 JVM 测试通过 |
+| Python server、handbook | 1,649 / 2,080 | **79.28%** | 138 项中 113 项通过，25 项缺学校原始材料跳过 |
+| Web 可执行 TS/TSX | 189 / 255 | **74.12%** | 10 个源模块，桌面与移动浏览器回归通过 |
 
-## 聊天入口专项回归
+Android 与共享核心合计 12,388 / 19,157 行。JaCoCo 0.8.13 的 LINE 数组按已覆盖、未覆盖排列。应用在同一调试构建下只运行 JVM 测试时覆盖 1,531 行（11.74%），再把模拟器探针与 JVM 探针按类合并，净增 5,721 行。CampusAgent 覆盖 223/229 行，ChatSession 覆盖 28/28 行，这两个类已经计入 app。
 
-本次迁移执行共享核心和 Android 的 JVM 测试、工具契约、静态检查、密钥扫描和 Android 模拟器操作。首次增量构建遇到新页面枚举尚未编入旧类文件，重新构建后两组 JVM 测试共 668 项通过，无失败、错误和跳过。后端没有代码改动，沿用同一后端版本的 Python、Web、依赖、注入、模拟评测和压力记录。[覆盖明细](evidence/coverage.json) 的 LINE 数组依次为已覆盖行和未覆盖行。
+Python 使用 coverage.py，条件分支覆盖 505/758，语句与分支综合为 75.90%。本次使用代码生成的虚构知识库。缺少 OCR 原件的用例已在 [后端清单](evidence/backend.json) 中单列。Web 用 Istanbul 在 TypeScript 转译前插桩，合并浏览器上下文的计数。无运行代码的 types.ts 和样式文件不计入。原始百分比采取工具自身显示规则，表内百分比按分子分母四舍五入。
 
-Android API 37 只读模拟器上已验证从聊天卡片分别进入校园工具、本地课表、成绩页和个人中心，均能通过系统返回键回到原会话，之后组合查询仍可显示三项结果。演示图只含示例数据。用户点击卡片前不会触发页面跳转。设备交互不计入 JVM 行覆盖。真实模型、教务账号及 iOS 需独立验证。
+## 回归过程与失败处理
 
-查看 [现场操作与截图](demo.md)、[离线回归用例](../mobile/app/src/test/java/com/dshaness/coursetable/demo/CampusAgentTest.kt) 和 [专项评审](../review/demo.md)。用例包含临时调课冲突、重复确认、切换对话、跨年查询和错题随复习计划变化。
+- 首轮设备回归暴露了滚动容器中按钮未进入视口、课程地点分行、设置项文案不匹配等问题。调整为滚动到实际控件、检查变化后的周数与保存回调。选课页无会话时核验登录提示与提交入口不可见。
+- 聊天历史保留“确认修改”文字，测试改为检查是否仍存在可点击的确认控件。练习用例从实际快捷入口答错、重练并检查错题本清空。最终完整套件在 API 37 专用模拟器上 31 项全部通过。
+- 首版样本缺少分节范围，搜索回读和一个离线场景失败。补齐分节元数据，并增加防覆盖、可重复生成、全文检索和篡改拒绝测试。复跑 54 个模拟场景全部通过，12 个工具名称与两项写入确认契约匹配。
+- 历史设备演示与脚本见 [现场流程](demo.md)。本轮未使用真实教务、付费模型或个人账户。[需求追踪](traceability.md) 包含实现和验证入口。
 
-## 复现与证据
+## 静态复核与重跑
 
-- [后端用例](evidence/backend.json) 与 [覆盖率明细](evidence/coverage.json)。在 backend 运行 `python -m coverage run --branch --source=server,handbook -m unittest discover -s tests -v` 和 `python -m coverage report`，使用根虚拟环境解释器。
+[机器摘要](evidence/coverage.json) 保存各模块计数、Android 包明细、完整设备测试名和 Web 文件范围。静态阅读时先查 measured，再对照各工具分项。仅需核验提交的数据时运行 `python tools/check_coverage.py`。它要求四项分别严格超过 50%，同时检查移动端分母和测试完整性。负向测试命令为 `python -m unittest discover -s tools/tests -v`。
+
+需要重新采集时，按 [部署指南](deployment.md) 安装 Python、Node、JDK 和 Android SDK，准备一台干净的专用模拟器。下列命令从根目录执行。把示例序列号替换成 adb devices 中的测试模拟器。
+
+```powershell
+./tools/demo.ps1 -CheckOnly
+Push-Location backend/frontend
+npx playwright install chromium
+Pop-Location
+./tools/verify.ps1
+./tools/mobile-coverage.ps1 -Serial emulator-5582
+.\.venv\Scripts\python.exe tools/evidence.py --coverage-only
+python tools/check_coverage.py
+```
+
+设备脚本会在指定模拟器安装带插桩的调试包和测试包，不得用于个人手机。中途失败时停止交付，保留 .work 下的本地记录。正式演示包按部署指南重新构建，不启用 campusCoverage。GitHub 工作流重跑后端与 Web，静态校验已提交的设备结果，云端不代替本机模拟器。
+
+## 补充证据
+
 - [场景明细](evidence/eval.json)。包含闲聊 6、制度 12、班车 4、手机只读 20、确认动作 6、多工具组合 6。提供者沿固定计划发出工具调用，真实模型的意图识别和政策语义需另测。
 - [浏览器回归](evidence/browser.json)。使用临时 API 与固定问候回复，浏览器错误列表为空。目录测试同时验证原始 PDF 缺失时返回 404。
-- [本机压力记录](evidence/load.json)。执行 `python -O scripts/load_test.py`。100 并发、500 次读取，P95 约 2163 毫秒。64 个并发生成请求中 32 个完成，32 个按准入限制返回 503。主动停止约 1.98 秒，断线后取消状态落库。使用模拟模型、SQLite 与回环网络。
+- [此前版本的本机压力记录](evidence/load.json)。执行 `python -O scripts/load_test.py`。100 并发、500 次读取，P95 约 2163 毫秒。64 个并发生成请求中 32 个完成，32 个按准入限制返回 503。主动停止约 1.98 秒，断线后取消状态落库。使用模拟模型、SQLite 与回环网络。
 - [提示词边界](../security/injection.json)。脚本模拟不合规工具请求以验证执行层约束，详见 [安全报告](../security/README.md)。
-
-按 [运行步骤](deployment.md) 准备依赖与浏览器后，根目录运行 `./tools/verify.ps1` 可依次检查协议、后端、离线样本、Web 和 JVM。已缓存 Android 构建依赖时，运行 `./tools/mobile-coverage.ps1` 可生成 .work/jacoco/app.xml 和 core.xml。首次采集需访问 Maven Central 下载代理和 CLI。
 
 ## 回归重点
 

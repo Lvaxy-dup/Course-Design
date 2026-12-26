@@ -2,6 +2,9 @@
   "cases": [
     "test_course_snapshot.SnapshotTests.test_public_artifacts_and_revision",
     "test_course_snapshot.SnapshotTests.test_public_search_round_trip",
+    "test_demo_snapshot.DemoSnapshotTests.test_demo_is_repeatable_labelled_and_searchable",
+    "test_demo_snapshot.DemoSnapshotTests.test_modified_document_cannot_be_loaded",
+    "test_demo_snapshot.DemoSnapshotTests.test_never_overwrite_an_existing_snapshot",
     "test_deployment.DeploymentConfigTests.test_api_secure_defaults_and_bounded_proxy_trust",
     "test_deployment.DeploymentConfigTests.test_build_context_uses_allowlist_and_excludes_secrets",
     "test_deployment.DeploymentConfigTests.test_caddy_preserves_api_prefix_and_disconnects",
@@ -136,6 +139,33 @@
     "test_tools.ToolRegistryTests.test_sync_tool_timeout_returns_an_error",
     "test_tools.ToolRegistryTests.test_validate_arguments_before_execution"
   ],
-  "count": 135,
-  "result": "passed"
+  "count": 138,
+  "passed": 113,
+  "skipped": [
+    "test_handbook.PreparedDataTests.test_allowlist_applies_to_all_tools_and_metadata",
+    "test_handbook.PreparedDataTests.test_bad_shuttle_row_is_not_silently_skipped",
+    "test_handbook.PreparedDataTests.test_catalog_navigation_and_pagination",
+    "test_handbook.PreparedDataTests.test_changed_shuttle_period_cannot_reuse_old_version_id",
+    "test_handbook.PreparedDataTests.test_checksum_detects_modified_output",
+    "test_handbook.PreparedDataTests.test_competition_versions_and_duplicate_names_retained",
+    "test_handbook.PreparedDataTests.test_counts_and_toc_boundaries",
+    "test_handbook.PreparedDataTests.test_deterministic_rebuild",
+    "test_handbook.PreparedDataTests.test_generated_markdown_line_references",
+    "test_handbook.PreparedDataTests.test_invalid_arguments_and_path_traversal",
+    "test_handbook.PreparedDataTests.test_keyword_search_provides_readable_locations",
+    "test_handbook.PreparedDataTests.test_large_table_is_not_truncated",
+    "test_handbook.PreparedDataTests.test_md_json_disagreement_fails",
+    "test_handbook.PreparedDataTests.test_merge_continuations_not_lost_or_double_counted",
+    "test_handbook.PreparedDataTests.test_no_output_over_source_or_untracked_file",
+    "test_handbook.PreparedDataTests.test_originals_unchanged",
+    "test_handbook.PreparedDataTests.test_read_cursor_reconstructs_every_block",
+    "test_handbook.PreparedDataTests.test_regex_is_not_executed",
+    "test_handbook.PreparedDataTests.test_search_rejects_section_from_another_source",
+    "test_handbook.PreparedDataTests.test_shuttle_date_boundaries_and_unknown_handbook_validity",
+    "test_handbook.PreparedDataTests.test_shuttle_directions_and_counts",
+    "test_handbook.PreparedDataTests.test_subsection_selection_and_resume",
+    "test_handbook.PreparedDataTests.test_toc_wrapped_title_and_reordered_numbers",
+    "test_handbook.PreparedDataTests.test_tool_call_does_not_treat_internal_key_error_as_missing_file",
+    "test_handbook.PreparedDataTests.test_tool_definitions_match_dispatcher"
+  ]
 }

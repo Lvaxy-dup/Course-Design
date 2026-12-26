@@ -1,8 +1,8 @@
 {
   "backend/frontend": {
-    "files": 14,
-    "nonblank": 1739,
-    "source": 1872
+    "files": 15,
+    "nonblank": 1765,
+    "source": 1900
   },
   "backend/handbook": {
     "files": 6,
@@ -15,15 +15,15 @@
     "source": 1946
   },
   "backend/tests": {
-    "files": 10,
-    "nonblank": 1660,
-    "test": 1879
+    "files": 11,
+    "nonblank": 1699,
+    "test": 1924
   },
   "mobile/app": {
-    "files": 128,
-    "nonblank": 22463,
+    "files": 131,
+    "nonblank": 22842,
     "source": 20801,
-    "test": 3161
+    "test": 3577
   },
   "mobile/baselineprofile": {
     "files": 1,
@@ -43,15 +43,15 @@
     "test": 1957
   },
   "tools": {
-    "files": 23,
-    "nonblank": 2539,
-    "source": 1926,
-    "test": 880
+    "files": 29,
+    "nonblank": 2893,
+    "source": 2262,
+    "test": 931
   },
   "total": {
-    "files": 406,
-    "nonblank": 66192,
-    "source": 57086,
-    "test": 15068
+    "files": 417,
+    "nonblank": 66990,
+    "source": 57450,
+    "test": 15580
   }
 }

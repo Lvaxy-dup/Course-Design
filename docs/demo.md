@@ -1,5 +1,7 @@
 # 徐小海 Agent 现场演示
 
+现场展示协作开发的正式 App 时，先说明版本与个人负责的模块。课程仓库可追溯对话入口、工具协议、读写权限和测试结果。演示版余额、电量、题库及知识快照均为合成数据。正式版的在线数据和部署环境另行管理，避免现场展示真实账号、成绩或他人的个人资料。
+
 安装 Android 调试包，打开“徐小海 Agent”。确认标题旁显示“离线演示”。本流程不需要联网、登录或配置模型。使用前若已试过几次，从右上角“演示设置”选“重置演示数据”，再点“确认重置”。
 
 [聊天首页](evidence/android/demo-home.png) · [组合查询](evidence/android/demo-multi.png) · [余额与电量](evidence/android/demo-balance.png) · [随堂练习](evidence/android/demo-quiz.png) · [答对反馈](evidence/android/demo-correct.png) · [调课](evidence/android/demo-move.png) · [考试范围](evidence/android/demo-exam.png)

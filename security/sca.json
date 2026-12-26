@@ -2,12 +2,12 @@
   "after": {
     "npm": {
       "dependencies": {
-        "dev": 111,
+        "dev": 115,
         "optional": 53,
         "peer": 0,
         "peerOptional": 0,
         "prod": 111,
-        "total": 221
+        "total": 225
       },
       "vulnerabilities": {
         "critical": 0,

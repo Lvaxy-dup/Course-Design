@@ -11,6 +11,8 @@
 
 ## 快速定位
 
+- 测试修改先读 [验收矩阵](docs/traceability.md) 和 [覆盖率评审规范](review/coverage.md)。交付时必须区分本次实测、静态复核和未测平台。发布前执行 `python tools/check_coverage.py` 和 `git diff --cached --check`。
+
 - backend/server 和 backend/handbook 分别负责接口、模型与资料读取。backend/frontend 是浏览器入口。
 - mobile/app、mobile/core、mobile/iosApp 分别负责 Android、共享业务与 SwiftUI。演示会话与客户端本地数据隔离。保持学校知识库、真实身份信息、签名和生产配置不入库。
 - docs/evidence 与 security 保存机器结果摘要。更新时使用 tools 中的采集脚本，保留失败记录和修复依据。

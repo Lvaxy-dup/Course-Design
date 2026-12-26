@@ -7,7 +7,7 @@ try {
     $env:PYTHONUTF8 = '1'
     & .\.venv\Scripts\python.exe -m bandit -r backend/server backend/handbook backend/scripts -f json -o .work/bandit.json
     if ($LASTEXITCODE -gt 1) { throw 'Bandit failed' }
-    & .\.venv\Scripts\detect-secrets.exe scan --no-verify --exclude-files '\.(pdf|png|jar|otf)$' | Out-File .work/secrets.json -Encoding utf8
+    & .\.venv\Scripts\python.exe -X utf8 tools/scan_secrets.py
     if ($LASTEXITCODE -ne 0) { throw 'Secret scan failed' }
     & .\.venv\Scripts\python.exe -m pip_audit --disable-pip --no-deps -r backend/requirements.lock -f json -o .work/pip-after.json
     if ($LASTEXITCODE -gt 1) { throw 'Python audit failed' }

@@ -13,6 +13,14 @@ async function main() {
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {}) });
   const errors = [];
   const results = {};
+  const measure = process.env.CAMPUS_WEB_COVERAGE === '1';
+  const coverage = measure ? require('../frontend/node_modules/istanbul-lib-coverage').createCoverageMap({}) : null;
+  async function capture(tab) {
+    if (!coverage) return;
+    const counters = await tab.evaluate(() => globalThis.__coverage__);
+    assert(counters && Object.keys(counters).length, 'Coverage bundle required');
+    coverage.merge(counters);
+  }
   try {
     const context = await browser.newContext({ baseURL: base, viewport: { width: 1440, height: 950 }, permissions: ['clipboard-read', 'clipboard-write'] });
     const page = await context.newPage();
@@ -141,6 +149,7 @@ async function main() {
     await mobile.waitForFunction(() => !document.querySelector('.sidebar')?.classList.contains('is-open'));
     await mobile.screenshot({ path: path.join(output, 'home-mobile-dark.png'), fullPage: true });
     assert.equal(await mobile.evaluate(() => document.documentElement.dataset.theme), 'dark');
+    await capture(mobile);
     await mobile.reload();
     await mobile.getByRole('textbox', { name: '输入你的校园问题' }).waitFor();
     assert.equal(await mobile.evaluate(() => document.documentElement.dataset.theme), 'dark');
@@ -154,6 +163,17 @@ async function main() {
     results.mobile_dark_tables_no_horizontal_overflow = true;
     results.browser_errors = errors;
     assert.deepEqual(errors, []);
+    if (coverage) {
+      await capture(page);
+      await capture(mobile);
+      const files = Object.fromEntries(coverage.files().sort().map(name => {
+        assert(/^src\/[\w./-]+\.tsx?$/.test(name));
+        return [name, coverage.fileCoverageFor(name).toSummary().toJSON()];
+      }));
+      fs.writeFileSync(path.join(output, 'web-coverage.json'), JSON.stringify({
+        total: coverage.getCoverageSummary().toJSON(), files
+      }, null, 2));
+    }
     fs.writeFileSync(path.join(output, 'browser-test.json'), JSON.stringify(results, null, 2));
     console.log(JSON.stringify(results, null, 2));
   } finally { await browser.close(); }

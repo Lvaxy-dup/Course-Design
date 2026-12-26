@@ -1,0 +1,51 @@
+name: Course checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check committed module evidence and API contracts
+        run: |
+          python tools/check_contract.py
+          python tools/check_coverage.py
+          python -m unittest discover -s tools/tests -v
+      - name: Prepare isolated public data
+        working-directory: backend
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m scripts.demo_snapshot
+      - name: Backend tests without external accounts
+        working-directory: backend
+        run: |
+          python -m coverage run --branch --source=server,handbook -m unittest discover -s tests -v
+          python -m coverage report --fail-under=50
+          python scripts/eval_suite.py --output artifacts/eval-report.json
+      - name: Build Web and install test browser
+        working-directory: backend/frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run build:coverage
+          npx playwright install --with-deps chromium
+      - name: Web regression with an isolated model and database
+        working-directory: backend
+        env:
+          CAMPUS_WEB_COVERAGE: "1"
+        run: |
+          python -m scripts.web_smoke
+          python -c "import json; t=json.load(open('artifacts/web-coverage.json'))['total']['lines']; raise SystemExit(2*t['covered'] <= t['total'])"
